@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامه جامع ۳۰ روزه تغذیه و تمرین مصور مانوس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ff-sans: "Vazirmatn", "Google Sans Flex", -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+  --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --surface: #faf9f9;
+  --surface-bright: #ffffff;
+  --surface-dim: #f2f0f0;
+  --surface-high: #e6e6e6;
+  --on-surface: #000000;
+  --on-surface-variant: rgba(0, 0, 0, 0.58);
+  --on-surface-low: rgba(0, 0, 0, 0.08);
+  --stroke: rgba(0, 0, 0, 0.12);
+  --accent: #3186ff;     --accent-bg: #f0f5fa;
+  --positive: #008052;   --positive-bg: #eef6f0;
+  --warning: #7a5200;    --warning-bg: #f8f5ec;
+  --error: #c52824;      --error-bg: #faf1f1;
+  --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+    --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.62); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+    --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+    --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+  margin: 0; background: var(--surface); color: var(--on-surface);
+  font: 400 16px/26px var(--ff-sans); -webkit-font-smoothing: antialiased;
+}
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%; max-width: 680px; margin-inline: auto;
+  padding: 64px var(--page-px) 56px;
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+  container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+  main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 64px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+
+h1 { font-size: 26px; line-height: 36px; font-weight: 500; margin: 0 0 10px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 25px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 20px; line-height: 28px; font-weight: 500; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0 0 4px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b { font-weight: 600; }
+.tnum { font-variant-numeric: tabular-nums; }
+.ltr { direction: ltr; unicode-bidi: embed; display: inline-block; }
+
+.lumi-card {
+  width: 100%; margin: 0;
+  background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+  display: flex; flex-direction: column; gap: var(--sp-l);
+}
+@container lumi (max-width: 420px) {
+  .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 14px; }
+}
+.meta { font-size: 13px; line-height: 20px; color: var(--on-surface-variant); }
+
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 20px; line-height: 27px; font-weight: 500; font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.fact span { font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 460px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 18px 20px; min-width: 0; overflow-wrap: anywhere; }
+
+.callout {
+  width: 100%; margin: 0;
+  background: var(--surface-dim); border-radius: var(--r-well); padding: 16px 18px;
+  font-size: 14px; line-height: 22px; display: flex; flex-direction: column; gap: 6px;
+}
+.callout--warn { background: var(--warning-bg); }
+.callout--warn .callout-title { color: var(--warning); }
+.callout--error { background: var(--error-bg); }
+.callout--error .callout-title { color: var(--error); }
+.callout--positive { background: var(--positive-bg); }
+.callout--positive .callout-title { color: var(--positive); }
+.callout-title { font-size: 15px; line-height: 22px; font-weight: 600; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+  font-size: 13px; line-height: 18px; font-weight: 500;
+  padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+}
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+.tag--warn { background: var(--warning-bg); color: var(--warning); }
+
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; line-height: 19px; }
+.bar-fill { height: 8px; border-radius: var(--r-pill); background: var(--data-1); }
+
+svg.lumi-chart, svg.ex-svg { display: block; width: 100%; height: auto; max-width: 100%; }
+.svg-anno { font-size: 12px; font-weight: 600; fill: var(--on-surface); font-variant-numeric: tabular-nums; }
+.svg-lbl { font-size: 12px; font-weight: 600; fill: var(--on-surface); }
+.svg-sub { font-size: 11px; fill: var(--on-surface-variant); }
+.svg-pos { font-size: 11px; font-weight: 600; fill: var(--positive); }
+.svg-warn { font-size: 11px; font-weight: 600; fill: var(--warning); }
+.svg-err { font-size: 11px; font-weight: 600; fill: var(--error); }
+
+.pan-container {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+  width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 22px; }
+th, td { text-align: start; padding: 10px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 600; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); white-space: nowrap; }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td:first-child { font-weight: 600; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@container lumi (max-width: 460px) {
+  th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+
+details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold:first-of-type { border-top: 0; }
+details.lumi-fold > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; min-height: 48px; padding: 12px 0; font-size: 15px; line-height: 22px; font-weight: 500;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+.fold-body { padding: 0 0 14px; font-size: 14px; line-height: 23px; color: var(--on-surface); }
+.fold-body p { margin-bottom: 7px; }
+.fold-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.mistake-line { color: var(--error); margin-top: 6px; }
+.chev { color: var(--on-surface-variant); font-size: 14px; flex-shrink: 0; transition: transform 150ms var(--ease); }
+details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+
+.week-body { display: flex; flex-direction: column; padding-bottom: 6px; }
+.day-block { padding: 14px 0; border-top: 1px solid var(--on-surface-low); }
+.day-block:first-child { border-top: 0; padding-top: 4px; }
+.day-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.day-title-wrap { display: flex; align-items: center; gap: 8px; }
+.day-macro { font-size: 13px; color: var(--on-surface-variant); font-weight: 500; }
+.meal-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.meal-list li { display: grid; grid-template-columns: 94px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 22px; margin: 0; }
+@container lumi (max-width: 420px) { .meal-list li { grid-template-columns: 82px minmax(0, 1fr); } }
+.m-lbl { font-size: 13px; font-weight: 600; color: var(--on-surface-variant); }
+.m-txt { color: var(--on-surface); }
+
+.timeline .slot { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
+.timeline .slot + .slot { border-top: 1px solid var(--on-surface-low); }
+.timeline time { font-size: 13px; line-height: 21px; color: var(--on-surface-variant); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.check { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.check li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; margin: 0; }
+.check li + li { border-top: 1px solid var(--on-surface-low); }
+.check-box { width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid var(--stroke); }
+.check-main { flex: 1; min-width: 0; }
+.check-title { font-size: 15px; line-height: 22px; font-weight: 600; }
+.check-sub { font-size: 14px; line-height: 21px; color: var(--on-surface-variant); }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+  <header>
+    <h1>برنامه جامع ۳۰ روزه تغذیه و تمرین مصور مانوس</h1>
+    <p class="intro">رژیم کامل ایرانی (بدون گوشت گوسفند، با غذاهای محبوب گوساله کم‌چرب و مرغ)، ناهارهای قابل گرم‌کردن اداری، میان‌وعده ۵ عصر، شام سبک ۹ شب و راهنمای مصور گام‌به‌گام دستگاه‌های باشگاه.</p>
+  </header>
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">نقشه کالری، ماکروها و ریتم روزانه</h2>
+    <div class="facts">
+      <div class="fact"><b>۱,۵۰۰–۱,۵۵۰</b><span>کالری روزهای استراحت (۵ روز/هفته)</span></div>
+      <div class="fact"><b>۱,۶۲۰–۱,۶۸۰</b><span>کالری روزهای باشگاه (۲ روز/هفته)</span></div>
+      <div class="fact"><b>۹۵–۱۱۰ گرم</b><span>پروتئین روزانه برای سفتی بدن</span></div>
+      <div class="fact"><b>۰.۴–۰.۶ کیلو</b><span>ریتم کاهش وزن ایمن در هفته</span></div>
+    </div>
+
+    <div class="lumi-card" style="margin-top:14px;">
+      <h3>زمان‌بندی یک روز عادی (سفر ۳۰ روزه)</h3>
+      
+<svg class="lumi-chart" viewBox="0 0 420 128" role="img" aria-label="زمان‌بندی یک روز عادی">
+  <line x1="28" y1="54" x2="392" y2="54" stroke="var(--stroke)" stroke-width="2"/>
+  <!-- 5 slots: right-to-left order for Persian reading -->
+  <!-- 1: Breakfast 07:30 (x=378) -->
+  <circle cx="378" cy="54" r="7" fill="var(--data-3)"/>
+  <text x="378" y="34" text-anchor="middle" class="svg-anno">۰۷:۳۰</text>
+  <text x="378" y="80" text-anchor="middle" class="svg-lbl">صبحانه</text>
+  <text x="378" y="96" text-anchor="middle" class="svg-sub">پروتئین + نان جو</text>
+
+  <!-- 2: Mid-morning 10:30 (x=296) -->
+  <circle cx="296" cy="54" r="6" fill="var(--data-1)"/>
+  <text x="296" y="34" text-anchor="middle" class="svg-anno">۱۰:۳۰</text>
+  <text x="296" y="80" text-anchor="middle" class="svg-lbl">میان‌وعده</text>
+  <text x="296" y="96" text-anchor="middle" class="svg-sub">میوه + مغز خام</text>
+
+  <!-- 3: Office Lunch 13:30 (x=210) -->
+  <circle cx="210" cy="54" r="8" fill="var(--positive)"/>
+  <text x="210" y="34" text-anchor="middle" class="svg-anno">۱۳:۳۰</text>
+  <text x="210" y="80" text-anchor="middle" class="svg-lbl">ناهار اداری</text>
+  <text x="210" y="96" text-anchor="middle" class="svg-sub">قابل گرم‌کردن</text>
+
+  <!-- 4: 5 PM Anti-binge bridge (x=122) -->
+  <rect x="92" y="14" width="60" height="20" rx="10" fill="var(--warning-bg)"/>
+  <text x="122" y="28" text-anchor="middle" class="svg-warn">کلیدی</text>
+  <circle cx="122" cy="54" r="8" fill="var(--warning)"/>
+  <text x="122" y="80" text-anchor="middle" class="svg-lbl">۱۷:۰۰</text>
+  <text x="122" y="96" text-anchor="middle" class="svg-sub">پل ضد پرخوری</text>
+
+  <!-- 5: Late Light Dinner 21:00 (x=42) -->
+  <circle cx="42" cy="54" r="7" fill="var(--data-2)"/>
+  <text x="42" y="34" text-anchor="middle" class="svg-anno">۲۱:۰۰</text>
+  <text x="42" y="80" text-anchor="middle" class="svg-lbl">شام سبک</text>
+  <text x="42" y="96" text-anchor="middle" class="svg-sub">هضم آسان</text>
+
+  <text x="210" y="118" text-anchor="middle" class="svg-sub">آب در طول روز: ۲ تا ۲.۵ لیتر · هر ۶۰ دقیقه: ۲ دقیقه ایستادن و کشش آرام</text>
+</svg>
+      <p style="font-size:14px; line-height:23px; margin-top:4px;">فرمول پایه (<span class="ltr">Mifflin-St Jeor</span>) برای خانم ۴۴ ساله، ۸۶ کیلوگرم و قد ۱۷۵ سانتی‌متر: متابولیسم پایه <strong>۱,۵۷۳ کیلوکالری</strong> و کالری نگهداری (TDEE) حدود <strong>۱,۹۵۰ تا ۲,۰۵۰ کیلوکالری</strong> است. مسیر از BMI فعلی <strong>۲۸.۱</strong> تا وزن هدف ۷۵ کیلوگرم (BMI <strong>۲۴.۵</strong>) حدود <strong>۵ تا ۶ ماه</strong> زمان می‌برد.</p>
+      <div class="bars">
+        <div class="bar-item">
+          <div class="bar-head"><span>کربوهیدرات هوشمند (نان جو، سنگک، برنج کنترل‌شده، حبوبات)</span><span class="tnum"><strong>۱۴۰–۱۶۵ گرم</strong> (~۶۰۰ کالری)</span></div>
+          <div class="bar-fill" style="width: 100%; background: var(--data-3);"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>پروتئین (گوساله کم‌چرب، مرغ، ماهی، تخم‌مرغ، ماست یونانی)</span><span class="tnum"><strong>۹۵–۱۱۰ گرم</strong> (~۴۱۰ کالری)</span></div>
+          <div class="bar-fill" style="width: 68%; background: var(--positive);"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>چربی سالم دوست‌دار چربی خون (زیتون، گردو، بادام)</span><span class="tnum"><strong>۴۵–۵۵ گرم</strong> (~۴۵۰ کالری)</span></div>
+          <div class="bar-fill" style="width: 74%; background: var(--data-2);"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>فیبر روزانه (کنترل چربی خون و سیری طولانی)</span><span class="tnum"><strong>۲۵–۳۰ گرم</strong></span></div>
+          <div class="bar-fill" style="width: 48%; background: var(--data-1);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout--positive" style="margin-top:14px;">
+      <div class="callout-title">تضمین سلیقه غذایی در تمام ۳۰ روز</div>
+      <div>این برنامه مخصوص افراد خوش‌سلیقه و <strong>بدغذا</strong> طراحی شده: هیچ غذایی شامل <strong>گوشت گوسفند یا بره نیست</strong>. به‌جای آن از <strong>گوشت گوساله کم‌چرب</strong> (خورشتی، فیله، چرخ‌کرده)، مرغ زعفرانی و غذاهای جاافتاده خانگی استفاده شده است.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">قانون روغن، سس و برنج ایرانی</h2>
+    <div class="dual">
+      <div>
+        <span class="tag tag--warn" style="margin-bottom:8px;">سقف روغن و چربی خون</span>
+        <h3>حداکثر ۲ قاشق چای‌خوری</h3>
+        <p style="font-size:14px; line-height:22px;">در کل پخت یا سالاد هر وعده از <strong>روغن زیتون یا کانولا</strong> در حد ۱ تا ۲ قاشق چای‌خوری استفاده کنید. سس مایونز، کره زیاد و سرخ‌کردنی عمیق حذف می‌شوند؛ آبغوره، آبلیمو، سماق، رب انار ملس و ماست سیر و نعناع جایگزین خوش‌طعمی هستند.</p>
+      </div>
+      <div>
+        <span class="tag" style="margin-bottom:8px;">فرمول تعویض نان و برنج</span>
+        <h3>معادل‌های سریع و دقیق</h3>
+        <p style="font-size:14px; line-height:22px;">هر <strong>۳ قاشق غذاخوری برنج پخته</strong> تقریباً معادل <strong>۱ کف دست نان سنگک یا بربری سبوس‌دار</strong> است. اگر یک روز هوس برنج بیشتری داشتید، ۱ کف دست نان شام را حذف کنید تا کالری روز ثابت بماند.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">برنامه غذایی کامل ۳۰ روزه (روز به روز)</h2>
+    <p>هر هفته به‌صورت بازشونده مرتب شده تا روی موبایل راحت مرور شود. <strong>میان‌وعده ۵ عصر</strong> هر روز ثابت و پروتئینی است تا ساعت ۹ شب گرسنه و خسته سراغ شیرینی یا غذای سنگین نروید.</p>
+    <div class="lumi-card">
+      
+    <details class="lumi-fold week-fold" open>
+      <summary>
+        <span><strong>هفته اول · روزهای ۱ تا ۷</strong><br><span class="meta">شروع نرم با غذاهای محبوب خانگی و تنظیم ریتم میان‌وعده ۵ عصر</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="week-body">
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 1</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه A</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۵۰ کالری · ۱۰۴ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ آب‌پز + ۲ کف دست سنگک + خیار، گوجه و ۲ گردو</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ سیب متوسط + چای دارچین</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">قرمه‌سبزی جاافتاده با ۱۰۰ گرم گوشت گوساله کم‌چرب (لوبیا قرمز ۱ پیمانه پخته، کم‌روغن) + ۶ قاشق برنج + ۱ کاسه کوچک ماست و خیار (پخت عالی برای مایکروفر)</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی کم‌چرب + ۱۰ بادام خام + ۱ قاشق چای‌خوری دانه چیا</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک مرغ و فلفل دلمه‌ای با لیمو و زعفران (۱۲۰ گرم سینه مرغ + ۱ قاشق چای‌خوری روغن زیتون) + ۱ کف دست سنگک</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 2</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۳۰ کالری · ۹۸ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">املت گوجه با ۲ تخم‌مرغ (۱ زرده + ۱ سفیده اضافی) + ۱.۵ کف دست بربری سبوس‌دار</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ گلابی + ۱ عدد پنیر کوچک کم‌چرب</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">لوبیاپلو با ۱۱۰ گرم چرخ‌کرده گوساله کم‌چرب (۷ قاشق غذاخوری) + سالاد شیرازی با آبغوره</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ تخم‌مرغ آب‌پز + ۵ عدد زیتون + خیار و هویج</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">سوپ جو و سینه مرغ خانگی (۱ کاسه پر، ۱۱۰ گرم مرغ ریش‌ریش، هویج و جعفری بدون خامه)</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 3</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۲۰ کالری · ۱۰۱ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">اوتمیل سریع: ۴ قاشق جو دوسر پرک + ۱ لیوان شیر کم‌چرب + دارچین + ۴ نیم‌گردو</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ نارنگی + ۱۲ بادام خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت قیمه با ۹۵ گرم گوشت گوساله کم‌چرب و ۲ قاشق لپه (بدون سیب‌زمینی سرخ‌کرده، با ۴ خلال تنوری) + ۶ قاشق برنج + سبزی خوردن</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست ایسلندی + نصف موز کوچک + ۱ قاشق پودر کنجد</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">تن ماهی در آب نمک (تصفیه‌شده، ۱ قوطی کوچک) + سالاد کاهو، گوجه، ذرت ۲ قاشق و آبلیمو + ۱ کف دست نان جو</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 4</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه B</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۶۰ کالری · ۱۰۷ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ کف دست سنگک + ۴۵ گرم پنیر سفید کم‌چرب + ۱ تخم‌مرغ آب‌پز + گوجه و گردو</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ عدد سیب + ۱۰ پسته خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">جوجه تابه‌ای خانگی با ۱۴۰ گرم فیله مرغ زعفرانی + ۷ قاشق برنج + ۱ کاسه ماست و نعناع</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان کفیر یا دوغ کم‌نمک + ۱ مشت نخودچی/بادام + ۱ میوه فصل</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک لوبیا چیتی کم‌روغن (۶ قاشق) + ۱ تخم‌مرغ آب‌پز کنارش + لیمو و گلپر (سریع و سیرکننده)</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 5</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۴۰ کالری · ۱۰۰ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">نیمرو در تابه نچسب (۱ قاشق چای‌خوری روغن زیتون) با ۲ تخم‌مرغ + ۱.۵ کف دست سنگک</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ عدد کیوی + ۱۰ بادام خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">عدس‌پلو مجلسی با ۹۰ گرم چرخ‌کرده گوساله کم‌چرب و ۲ قاشق کشمش (۷ قاشق غذاخوری) + ۳ قاشق ماست چکیده کم‌چرب</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی + ۱ قاشق چای‌خوری عسل و دارچین</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">کوکوسبزی کم‌روغن تنوری/هواپز (۲ تکه متوسط) + ۳ قاشق ماست + ۱ کف دست سنگک</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 6</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۱۰ کالری · ۹۷ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ کف دست نان جو + ۲ قاشق ارده کم‌شیرین و ۱ قاشق شیره خرما + ۱ لیوان شیر کم‌چرب</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ سیب + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">تاس‌کباب گوشت گوساله کم‌چرب (۱۰۰ گرم گوشت، هویج، به/سیب، گوجه، پیاز، کم‌روغن) + ۱.۵ کف دست سنگک</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ تخم‌مرغ آب‌پز + ۱ کاسه کوچک خیار و گوجه گیلاسی</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک ماهی سفید یا قزل‌آلا تنوری (۱۳۰ گرم) با شوید و لیمو + سالاد فصل</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 7</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۵۰ کالری · ۹۹ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">نان تست جو ۲ عدد + پنیر لبنه کم‌چرب ۲ قاشق + ۱ تخم‌مرغ آب‌پز + ریحان و گوجه</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ پرتقال + ۴ نیم‌گردو</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">زرشک‌پلو با مرغ خانگی (۱۳۰ گرم سینه/ران بدون پوست، ۶ قاشق برنج با زعفران و زرشک کم‌روغن) + سالاد فصل</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست کم‌چرب + ۲ قاشق جو پرک تفت‌داده + دارچین</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">شامی کباب گوساله کم‌چرب تنوری (۲ عدد کوچک، ۱۰۰ گرم گوشت و لپه) + ۱ کف دست سنگک + گوجه کبابی</span></li>
+        </ul>
+      </div>
+      </div>
+    </details>
+
+    <details class="lumi-fold week-fold">
+      <summary>
+        <span><strong>هفته دوم · روزهای ۸ تا ۱۴</strong><br><span class="meta">تنوع طعم‌های زعفران، رب انار، سماق و خورشت‌های جاافتاده برای محل کار</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="week-body">
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 8</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه A</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۴۰ کالری · ۱۰۵ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ آب‌پز + ۲ کف دست سنگک + سبزی تازه و ۲ گردو</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ موز کوچک + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت کرفس با ۱۰۰ گرم گوشت گوساله کم‌چرب (جاافتاده با نعنا و جعفری کم‌روغن) + ۶ قاشق برنج + ماست و خیار</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی + ۱ قاشق دانه چیا + ۵ عدد توت‌فرنگی یا ۱ سیب</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک فیله گوساله و قارچ سریع با فلفل دلمه‌ای (۱۱۰ گرم گوشت گوساله) + ۱ کف دست نان جو</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 9</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۳۰ کالری · ۱۰۰ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۱.۵ کف دست بربری سبوس‌دار + ۴۵ گرم پنیر کم‌چرب + خیار و گوجه + ۱ لیوان شیر کم‌چرب</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ گلابی + ۱۰ پسته خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">ماکارونی سبوس‌دار کنترل‌شده با سس چرخ‌کرده گوساله کم‌چرب (۱۰۰ گرم گوشت، قارچ، فلفل دلمه‌ای، ۱ کاسه کوچک ~۶ قاشق) + سالاد کاهو و آبغوره</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ تخم‌مرغ آب‌پز + ۶ عدد بادام + خیار شور خیلی کم‌نمک</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک مرغ لیمویی و جعفری (۱۲۰ گرم سینه مرغ گریل) + ۱ کاسه سالاد شیرازی با ۱ قاشق چای‌خوری روغن زیتون</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 10</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۲۰ کالری · ۱۰۲ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">اوتمیل سیب و دارچین (۴ قاشق جو پرک + شیر کم‌چرب + نصف سیب رنده‌شده + ۱ قاشق چیا)</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ نارنگی + ۱ تکه کوچک پنیر کم‌چرب</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت فسنجان سبک کم‌شیرین با ۱۲۰ گرم مرغ و ۲ قاشق گردو آسیاب‌شده + ۵ قاشق برنج + سبزی خوردن</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست ایسلندی + ۱ قاشق کنجد + خیار</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">عدسی جاافتاده خانگی (۱ کاسه پر، لیموترش و کمی گلپر) + ۱ کف دست سنگک + ۱ سفیده تخم‌مرغ</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 11</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه B</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۷۰ کالری · ۱۰۸ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">املت قارچ و اسفناج با ۲ تخم‌مرغ + ۲ کف دست سنگک</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ سیب + ۴ نیم‌گردو</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">باقالی‌پلو با ۱۴۰ گرم ماهیچه مرغ/سینه و ران بدون پوست (۶ قاشق برنج شویددار) + ماست موسیر خانگی کم‌چرب</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان شیر کم‌چرب یا ماست یونانی + ۱۰ بادام + ۱ خرما</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">کباب تابه‌ای گوشت گوساله کم‌چرب با سماق و گوجه کبابی (۱۱۰ گرم گوشت) + ۱ کف دست نان جو</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 12</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۴۰ کالری · ۹۹ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ کف دست نان جو + ۲ قاشق پنیر کاتیج/لبنه + گردو ۲ عدد + چای و دارچین</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ کیوی + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت بامیه کم‌روغن با ۱۰۰ گرم گوشت گوساله کم‌چرب + ۶ قاشق برنج + سالاد فصل</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست کم‌چرب + ۱ قاشق تخم کتان آسیاب‌شده + ۱ میوه کوچک</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">سوپ سبزیجات و عدس با ۱۰۰ گرم مرغ ریش‌ریش (گرم و سبک، بدون خامه)</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 13</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۲۰ کالری · ۱۰۳ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ عسلی/آب‌پز + ۱.۵ کف دست سنگک + خیار و ریحان</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ پرتقال + ۱۰ پسته خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">کتلت گوشت گوساله کم‌چرب تنوری (۲ عدد متوسط با ۱۱۰ گرم گوشت و ۱ سیب‌زمینی کوچک رنده‌شده) + ۱.۵ کف دست سنگک + گوجه و جعفری</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی + نصف سیب خردشده + دارچین</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">سالاد تن ماهی در آب نمک + لوبیا چیتی ۳ قاشق + کاهو، گوجه و آبلیمو</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 14</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۵۰ کالری · ۹۸ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">نان سنگک ۱.۵ کف دست + کره بادام‌زمینی طبیعی ۱ قاشق مرباخوری + ۱ لیوان شیر کم‌چرب</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ سیب + ۵ عدد زیتون</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">آلبالوپلو سبک کم‌شکر با ۱۳۰ گرم فیله مرغ زعفرانی (۶ قاشق برنج) + ماست کم‌چرب</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ تخم‌مرغ آب‌پز + ۱۰ بادام خام + هویج خردشده</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">املت گوجه‌فرنگی و فلفل دلمه‌ای با ۱ زرده + ۲ سفیده تخم‌مرغ + ۱ کف دست نان جو</span></li>
+        </ul>
+      </div>
+      </div>
+    </details>
+
+    <details class="lumi-fold week-fold">
+      <summary>
+        <span><strong>هفته سوم · روزهای ۱۵ تا ۲۱</strong><br><span class="meta">تثبیت عادت‌های اداری با پخت‌های سریع و بدون تکرار خسته‌کننده</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="week-body">
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 15</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه A</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۵۰ کالری · ۱۰۶ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ آب‌پز + ۲ کف دست سنگک + ۲ گردو + خیار و گوجه</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ گلابی + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت آلو اسفناج با ۱۳۰ گرم مرغ کم‌چرب (طعم ملس خانگی) + ۶ قاشق برنج + ماست و خیار</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی + ۱ قاشق دانه چیا + ۱ عدد میوه کوچک</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">تاس‌کباب سبک گوساله و سبزیجات (۱۰۰ گرم گوشت گوساله کم‌چرب + کدو و هویج) + ۱ کف دست سنگک</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 16</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۳۰ کالری · ۹۹ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۱.۵ کف دست بربری + ۴۵ گرم پنیر کم‌چرب + کنجد ۱ قاشق چای‌خوری + گوجه و سبزی</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ نارنگی + ۱۲ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">استامبولی‌پلو با ۱۱۰ گرم چرخ‌کرده گوساله کم‌چرب و رب گوجه خانگی (۷ قاشق غذاخوری) + ۳ قاشق ماست چکیده</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ تخم‌مرغ آب‌پز + خیار و ۵ عدد زیتون</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">فیله ماهی قزل‌آلا تنوری (۱۳۰ گرم) با سیر و آبلیمو + سبزیجات بخارپز کمی چرب‌شده با روغن زیتون</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 17</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۲۰ کالری · ۱۰۱ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">اوتمیل ماستی (۴ قاشق جو پرک + ۳ قاشق ماست یونانی + دارچین + ۴ نیم‌گردو)</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ سیب + ۱۰ پسته خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت بادمجان کم‌روغن (بادمجان گریل/تنوری) با ۱۰۰ گرم گوشت گوساله کم‌چرب و غوره + ۶ قاشق برنج</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان دوغ کم‌نمک + ۱ عدد تخم‌مرغ آب‌پز + ۱ کف دست نان جو کوچک</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک مرغ و لوبیاسبز و قارچ (۱۲۰ گرم سینه مرغ + ۱ قاشق چای‌خوری روغن زیتون)</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 18</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه B</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۶۰ کالری · ۱۰۷ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ + اسفناج تازه (نیمرو کم‌روغن) + ۲ کف دست سنگک</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ موز کوچک + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">ته‌چین مرغ سبک در ظرف کوچک (۱۳۰ گرم سینه مرغ زعفرانی، ۶ قاشق برنج، ماست کم‌چرب، بدون کره اضافه) + سالاد شیرازی</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست ایسلندی + ۱ قاشق کنجد + ۱ سیب</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">کوبیده مرغ/سینه مرغ خانگی تابه‌ای با سماق و پیاز (۱۳۰ گرم) + گوجه کبابی + ۱ کف دست نان جو</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 19</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۳۰ کالری · ۱۰۰ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">نان جو ۲ کف دست + پنیر لبنه ۲ قاشق + گردو ۲ عدد + چای تازه</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ پرتقال + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت لوبیا سبز با ۱۰۰ گرم گوشت گوساله کم‌چرب (رب گوجه و دارچین) + ۶ قاشق برنج + سبزی خوردن</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست کم‌چرب + ۱ قاشق تخم کتان + چند عدد توت یا نصف گلابی</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک نخود و قارچ کم‌روغن با آبلیمو و جعفری + ۱ تخم‌مرغ آب‌پز کنارش</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 20</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۱۰ کالری · ۹۸ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ آب‌پز + ۱.۵ کف دست سنگک + خیار و سبزی</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ کیوی + ۱۰ پسته خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">کوفته‌تبریزی سبک با چرخ‌کرده گوساله کم‌چرب و لپه (۱۱۰ گرم گوشت، ۱ عدد درشت با سس رب کم‌روغن) + ۱.۵ کف دست سنگک</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی + ۵ بادام + دارچین</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">سالاد سزار خانگی سالم (۱۲۰ گرم سینه مرغ گریل + کاهو + سس ماست، لیمو، سیر و ۱ قاشق چای‌خوری روغن زیتون)</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 21</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۵۰ کالری · ۱۰۲ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۱.۵ کف دست نان جو + ۲ قاشق ارده + ۱ قاشق چای‌خوری عسل + شیر کم‌چرب</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ سیب + ۲ گردو</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">کلم‌پلو شیرازی سبک با قلقلی‌های گوساله کم‌چرب (۱۱۰ گرم گوشت، ۶ قاشق برنج) + ماست و خیار</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ تخم‌مرغ آب‌پز + ۱۰ بادام خام</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">سوپ جو و سبزیجات با سینه مرغ (۱۱۰ گرم مرغ) + ۱ کف دست سنگک</span></li>
+        </ul>
+      </div>
+      </div>
+    </details>
+
+    <details class="lumi-fold week-fold">
+      <summary>
+        <span><strong>هفته چهارم · روزهای ۲۲ تا ۲۸</strong><br><span class="meta">تثبیت وزن، چربی‌سوزی پیوسته و آمادگی برای بازبینی ماه اول</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="week-body">
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 22</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه A</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۵۰ کالری · ۱۰۵ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ آب‌پز + ۲ کف دست سنگک + پنیر کم‌چرب ۲۰ گرم + گوجه و خیار</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ سیب + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">چلوخورش قرمه‌سبزی با ۱۰۰ گرم گوشت گوساله کم‌چرب + ۶ قاشق برنج + سبزی تازه</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی + ۱ قاشق دانه چیا + نصف گلابی</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک مرغ زعفرانی با هویج و نخودفرنگی (۱۳۰ گرم سینه مرغ) + ۱ کف دست نان جو</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 23</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۲۰ کالری · ۹۹ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">اوتمیل دارچین و گردو (۴ قاشق جو پرک + شیر کم‌چرب + ۴ نیم‌گردو)</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ نارنگی + ۱۰ پسته خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">لوبیاپلو با ۱۱۰ گرم گوشت چرخ‌کرده گوساله کم‌چرب (۷ قاشق) + سالاد شیرازی با آبغوره</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ تخم‌مرغ آب‌پز + خیار و ۶ بادام</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک تن ماهی در آب نمک + ۲ قاشق ذرت + سالاد کاهو و گوجه + ۱ کف دست سنگک</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 24</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۳۰ کالری · ۱۰۱ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۱.۵ کف دست بربری + ۴۵ گرم پنیر سفید کم‌چرب + گوجه و گردو</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ گلابی + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">مرغ ترش یا مرغ رب‌انار خانگی (۱۳۰ گرم سینه مرغ با سبزی معطر و ۱ قاشق گردو) + ۶ قاشق برنج + ماست</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست ایسلندی + ۱ قاشق کنجد + ۱ میوه فصل</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">شامی پوک گوساله کم‌چرب تنوری (۲ عدد کوچک، ۱۰۰ گرم گوشت) + ۱ کف دست سنگک + سبزی</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 25</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه B</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۷۰ کالری · ۱۰۸ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">املت گوجه و جعفری با ۲ تخم‌مرغ + ۲ کف دست سنگک</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ موز کوچک + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">قیمه نثار سبک کم‌روغن با ۱۰۰ گرم گوشت گوساله کم‌چرب + ۶ قاشق برنج زعفرانی (با خلال پسته و زرشک ملایم) + ماست</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان کفیر یا ماست یونانی + ۱۰ پسته + ۱ خرما</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک فیله مرغ گریل با لیمو و فلفل سیاه (۱۲۰ گرم) + ۱ کاسه سالاد فصل با روغن زیتون</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 26</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۳۰ کالری · ۱۰۰ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ کف دست نان جو + ۲ قاشق پنیر لبنه کم‌چرب + ریحان و خیار + چای</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ کیوی + ۴ نیم‌گردو</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">عدس‌پلو با ۱۰۰ گرم چرخ‌کرده گوساله کم‌چرب (۷ قاشق غذاخوری) + ماست و خیار کم‌چرب</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست کم‌چرب + ۱ قاشق تخم کتان + ۱ سیب کوچک</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">خوراک قارچ و اسفناج با ۲ سفیده + ۱ زرده تخم‌مرغ + ۱ کف دست نان جو</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 27</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۱۰ کالری · ۹۷ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ آب‌پز + ۱.۵ کف دست سنگک + ۲ گردو</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ پرتقال + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت کرفس جاافتاده با ۱۰۰ گرم گوشت گوساله کم‌چرب + ۶ قاشق برنج + سبزی خوردن</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ تخم‌مرغ آب‌پز + هویج و ۵ عدد زیتون</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">ماهی سفید یا قزل‌آلا تنوری (۱۳۰ گرم) با سماق و لیمو + سالاد کلم و هویج بدون مایونز</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 28</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۴۰ کالری · ۱۰۲ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">نان سنگک ۱.۵ کف دست + پنیر سفید کم‌چرب ۴۵ گرم + شیر کم‌چرب</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ سیب + ۱۰ پسته خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">جوجه تابه‌ای زعفرانی (۱۴۰ گرم فیله مرغ) + ۶ قاشق برنج + گوجه کبابی و ماست</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی + دارچین + ۶ بادام</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">عدسی خانگی گرم و سبک (۱ کاسه متوسط) + ۱ کف دست سنگک + لیموترش</span></li>
+        </ul>
+      </div>
+      </div>
+    </details>
+
+    <details class="lumi-fold week-fold">
+      <summary>
+        <span><strong>روزهای پایانی ماه · ۲۹ و ۳۰</strong><br><span class="meta">جمع‌بندی ۳۰ روز، سایزگیری و مرور الگوی راحت‌تر برای ماه دوم</span></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="week-body">
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 29</strong>
+            <span class="tag tag--pos">روز باشگاه · جلسه A</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۶۵۰ کالری · ۱۰۵ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">۲ تخم‌مرغ آب‌پز + ۲ کف دست سنگک + خیار و گوجه + ۲ گردو</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ گلابی + ۱۰ بادام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">خورشت قیمه بادمجان تنوری با ۱۰۰ گرم گوشت گوساله کم‌چرب + ۶ قاشق برنج + ماست و خیار</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست ایسلندی + ۱ قاشق دانه چیا + ۱ سیب کوچک</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">کباب تابه‌ای گوساله کم‌چرب (۱۱۰ گرم گوشت) با گوجه و سماق + ۱ کف دست نان جو</span></li>
+        </ul>
+      </div>
+      <div class="day-block">
+        <div class="day-head">
+          <div class="day-title-wrap">
+            <strong>روز 30</strong>
+            <span class="tag">روز استراحت</span>
+          </div>
+          <span class="day-macro tnum">≈ ۱,۵۳۰ کالری · ۱۰۰ گرم پروتئین</span>
+        </div>
+        <ul class="meal-list">
+          <li><span class="m-lbl">صبحانه</span><span class="m-txt">اوتمیل سیب و دارچین (۴ قاشق جو پرک + شیر کم‌چرب + ۴ نیم‌گردو)</span></li>
+          <li><span class="m-lbl">میان‌وعده صبح</span><span class="m-txt">۱ نارنگی + ۱۰ پسته خام</span></li>
+          <li><span class="m-lbl">ناهار اداری</span><span class="m-txt">زرشک‌پلو با مرغ خانگی (۱۳۰ گرم سینه/ران بدون پوست، ۶ قاشق برنج) + سالاد فصل با آبغوره</span></li>
+          <li><span class="m-lbl">۵ عصر</span><span class="m-txt">۱ لیوان ماست یونانی + ۱ قاشق کنجد + خیار</span></li>
+          <li><span class="m-lbl">شام ۹ شب</span><span class="m-txt">سوپ سبک مرغ و سبزیجات خانگی (۱ کاسه پر، ۱۱۰ گرم مرغ) + ۱ کف دست سنگک</span></li>
+        </ul>
+      </div>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">آماده‌سازی هفتگی و جایگزین‌های ۵ دقیقه‌ای</h2>
+    <div class="timeline">
+      <div class="slot">
+        <time>۱. پروتئین</time>
+        <div><strong>پخت دسته‌جمعی گوساله و مرغ:</strong> ۵۰۰ گرم گوشت گوساله خورشتی/چرخ‌کرده کم‌چرب را با پیاز و زردچوبه بپزید و به ۳ ظرف تقسیم کنید. یک سینی مرغ زعفرانی هم در هواپز یا فر آماده بگذارید.</div>
+      </div>
+      <div class="slot">
+        <time>۲. حبوبات</time>
+        <div><strong>ظرف آماده در یخچال:</strong> یک پیمانه عدس یا لوبیا چیتی پخته برای عدس‌پلو، عدسی شام و سالادها + ۶ عدد تخم‌مرغ آب‌پز با پوست (تا ۴ روز تازه می‌ماند).</div>
+      </div>
+      <div class="slot">
+        <time>۳. ظروف اداری</time>
+        <div><strong>ظرف شیشه‌ای درب‌دار:</strong> برنج (۵–۷ قاشق) و خورشت جاافتاده را جدا بگذارید؛ هنگام گرم‌کردن در مایکروفر، ۱ قاشق آب روی برنج بپاشید تا خشک نشود.</div>
+      </div>
+    </div>
+
+    <div class="pan-container" style="margin-top:12px;">
+      <table>
+        <thead>
+          <tr><th>اگر فرصت یا میل ندارید...</th><th>جایگزین ۵ دقیقه‌ای (هم‌کالری، بدون گوشت گوسفند)</th><th>پروتئین</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>ناهار خورشتی آماده نیست</td><td>۱ قوطی کوچک تن ماهی در آب نمک (تصفیه‌شده) + ۵ قاشق لوبیا یا ذرت + سالاد فصل با آبلیمو</td><td class="num">~۳۰ گرم</td></tr>
+          <tr><td>هوس کباب یا غذای گوشتی</td><td>۱۱۰ گرم فیله یا کباب تابه‌ای گوساله کم‌چرب در تابه نچسب + گوجه کبابی + ۱.۵ کف دست سنگک</td><td class="num">~۲۶ گرم</td></tr>
+          <tr><td>شام ساعت ۹ شب حوصله ندارید</td><td>۱ لیوان ماست یونانی کم‌چرب + ۲ تخم‌مرغ آب‌پز + خیار و ۱ کف دست نان جو</td><td class="num">~۲۸ گرم</td></tr>
+          <tr><td>میان‌وعده ۵ عصر شیرینی می‌خواهید</td><td>۱ لیوان ماست ایسلندی + ۱ قاشق چای‌خوری عسل و دارچین + ۱ سیب کوچک</td><td class="num">~۱۶ گرم</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s5">
+    <h2 id="s5">نکات شام ساعت ۹ شب و داروهای مصرفی</h2>
+    <div class="dual">
+      <div>
+        <span class="tag tag--warn" style="margin-bottom:8px;">روزوواستاتین (چربی خون)</span>
+        <h3>مراقب عضلات و زمان شام باشید</h3>
+        <p style="font-size:14px; line-height:22px;">شام کم‌چرب و پرفیبر ساعت ۹ شب به کنترل کلسترول و خواب راحت کمک می‌کند. اگر دچار <strong>درد/ضعف عضلانی گسترده، غیرعادی یا تیرگی ادرار</strong> شدید، بدون قطع خودسرانه دارو با پزشک تماس بگیرید.</p>
+      </div>
+      <div>
+        <span class="tag tag--warn" style="margin-bottom:8px;">پرگابالین (دیسک کمر)</span>
+        <h3>اشتها، ورم و تعادل</h3>
+        <p style="font-size:14px; line-height:22px;">پرگابالین ممکن است میل به شیرینی، ورم ملایم پا یا خواب‌آلودگی بدهد. میان‌وعده ۵ عصر جلوی پرخوری شبانه را می‌گیرد؛ نمک پنهان را کم کنید و در ساعت اوج خواب‌آلودگی دارو تمرین نکنید.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s6">
+    <h2 id="s6">نمودار زوایای اسکنوگرام (۱۴۰۳/۰۲/۰۹)</h2>
+    <p>این تصویر ایستاده مربوط به بیش از ۲.۵ سال پیش (سن ۴۲ سال) است و <strong>تشخیص قطعی پزشکی نیست</strong>. پیش از افزایش تدریجی وزنه‌ها، ارزیابی به‌روز ارتوپد یا فیزیوتراپیست توصیه می‌شود.</p>
+    <div class="lumi-card">
+      
+<svg class="lumi-chart" viewBox="0 0 420 218" role="img" aria-label="شماتیک زوایای اسکنوگرام راست و چپ">
+  <!-- Background subtle panel -->
+  <rect x="4" y="4" width="412" height="210" rx="18" fill="var(--surface-dim)"/>
+  <text x="115" y="26" text-anchor="middle" class="svg-lbl">پای راست (RIGHT)</text>
+  <text x="305" y="26" text-anchor="middle" class="svg-lbl">پای چپ (LEFT)</text>
+  <line x1="210" y1="18" x2="210" y2="196" stroke="var(--on-surface-low)" stroke-width="1"/>
+
+  <!-- RIGHT LEG schematic (viewer left side, standard X-ray convention) -->
+  <!-- Hip circle -->
+  <circle cx="115" cy="48" r="10" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"/>
+  <!-- Femur shaft -->
+  <line x1="115" y1="58" x2="112" y2="112" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Mechanical axis line -->
+  <line x1="115" y1="48" x2="117" y2="178" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Knee joint line (exaggerated tilt to show JLCA 4.6° visually) -->
+  <line x1="88" y1="110" x2="138" y2="115" stroke="var(--warning)" stroke-width="2.5"/>
+  <line x1="88" y1="118" x2="138" y2="116" stroke="var(--positive)" stroke-width="2" stroke-dasharray="3 2"/>
+  <!-- Tibia shaft -->
+  <line x1="112" y1="117" x2="117" y2="176" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Ankle joint line (slightly valgus tilt LDTA 83.4°) -->
+  <line x1="94" y1="173" x2="140" y2="181" stroke="var(--warning)" stroke-width="2.5"/>
+  <!-- Labels RIGHT -->
+  <text x="64" y="116" text-anchor="end" class="svg-warn">JLCA 4.6°</text>
+  <line x1="68" y1="112" x2="86" y2="112" stroke="var(--warning)" stroke-width="1"/>
+  <text x="64" y="178" text-anchor="end" class="svg-warn">LDTA 83.4°</text>
+  <line x1="68" y1="175" x2="92" y2="175" stroke="var(--warning)" stroke-width="1"/>
+  <text x="150" y="84" text-anchor="start" class="svg-sub">LDFA 85.1°</text>
+  <text x="150" y="142" text-anchor="start" class="svg-sub">MPTA 90.3°</text>
+
+  <!-- LEFT LEG schematic -->
+  <circle cx="305" cy="48" r="10" fill="none" stroke="var(--on-surface-variant)" stroke-width="2"/>
+  <line x1="305" y1="58" x2="308" y2="112" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="305" y1="48" x2="304" y2="178" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Knee joint line (JLCA 3.1°) -->
+  <line x1="282" y1="111" x2="332" y2="114" stroke="var(--warning)" stroke-width="2.5"/>
+  <line x1="282" y1="117" x2="332" y2="116" stroke="var(--positive)" stroke-width="2" stroke-dasharray="3 2"/>
+  <!-- Tibia -->
+  <line x1="308" y1="117" x2="304" y2="176" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Ankle (LDTA 86.7°) -->
+  <line x1="282" y1="177" x2="326" y2="177" stroke="var(--positive)" stroke-width="2.5"/>
+  <!-- Labels LEFT -->
+  <text x="354" y="116" text-anchor="start" class="svg-warn">JLCA 3.1°</text>
+  <line x1="334" y1="113" x2="350" y2="113" stroke="var(--warning)" stroke-width="1"/>
+  <text x="354" y="180" text-anchor="start" class="svg-pos">LDTA 86.7°</text>
+  <line x1="328" y1="177" x2="350" y2="177" stroke="var(--positive)" stroke-width="1"/>
+  <text x="272" y="84" text-anchor="end" class="svg-sub">LDFA 85.9°</text>
+  <text x="272" y="142" text-anchor="end" class="svg-sub">MPTA 89.7°</text>
+
+  <!-- Legend bar -->
+  <text x="210" y="203" text-anchor="middle" class="svg-sub">نارنجی: نیازمند پایش/ارزیابی جدید · سبز: نزدیک به محدوده معمول (JLCA معمول ≈ ۰–۲°)</text>
+</svg>
+    </div>
+    <div class="pan-container" style="margin-top:12px;">
+      <table>
+        <thead><tr><th>شاخص</th><th>راست</th><th>چپ</th><th>توضیح ساده</th></tr></thead>
+        <tbody>
+          <tr><td><span class="ltr">JLCA</span></td><td class="num"><span class="tag tag--warn">۴.۶°</span></td><td class="num"><span class="tag tag--warn">۳.۱°</span></td><td>بالاتر از بازه معمول (۰–۲°)؛ احتمال فشار نامتقارن روی مفصل زانو، به‌ویژه راست.</td></tr>
+          <tr><td><span class="ltr">LDTA</span></td><td class="num"><span class="tag tag--warn">۸۳.۴°</span></td><td class="num">۸۶.۷°</td><td>سمت راست کمی پایین‌تر است و گرایش جزئی به والگوس مچ پا دارد.</td></tr>
+          <tr><td><span class="ltr">LDFA / MPTA</span></td><td class="num">۸۵.۱° / ۹۰.۳°</td><td class="num">۸۵.۹° / ۸۹.۷°</td><td>نزدیک به محدوده معمول و متقارن.</td></tr>
+          <tr><td><span class="ltr">IMA / MFMTA</span></td><td class="num">۴.۷° / ۰.۵°</td><td class="num">۵.۴° / ۰.۵°</td><td>در هر دو سمت تقریباً متقارن.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="s7">
+    <h2 id="s7">برنامه مصور باشگاه ۲ روز در هفته</h2>
+    <p>حداقل <strong>۷۲ ساعت فاصله</strong> بین جلسه A و B بگذارید. تمام حرکات نشسته یا دارای تکیه‌گاه‌اند تا تعادل، زانو و دیسک کمر کاملاً ایمن بماند. هر حرکت را باز کنید تا نمودار فرم، ناحیه سبز ایمن و خط قرمز را ببینید.</p>
+
+    <div class="lumi-card">
+      <div>
+        <span class="tag tag--pos">جلسه A · حدود ۵۵ دقیقه</span>
+        <h3 style="margin-top:6px;">چهارسر دامنه کوتاه، سینه، میان‌تنه و پشت‌بازو</h3>
+      </div>
+      <div>
+        
+        <details class="lumi-fold" open>
+          <summary><span>گرم‌کردن: دوچرخه ثابت پشتی‌دار (<span class="ltr">Recumbent Bike</span>)</span><span class="meta tnum">۸ دقیقه · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="دوچرخه ثابت پشتی‌دار">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Seat with backrest -->
+  <line x1="92" y1="62" x2="108" y2="104" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="108" y1="104" x2="146" y2="104" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bike wheel & pedal -->
+  <circle cx="242" cy="108" r="24" fill="none" stroke="var(--stroke)" stroke-width="3"/>
+  <line x1="146" y1="104" x2="242" y2="108" stroke="var(--stroke)" stroke-width="2"/>
+  <!-- Stick person -->
+  <circle cx="106" cy="48" r="10" fill="var(--on-surface)"/>
+  <line x1="109" y1="58" x2="128" y2="96" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Active leg bent 25° (green zone) -->
+  <polyline points="128,96 184,82 238,104" fill="none" stroke="var(--positive)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Forbidden lock indicator -->
+  <circle cx="184" cy="82" r="12" fill="none" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <!-- Direction arrow around pedal -->
+  <path d="M 248 78 A 30 30 0 0 1 272 108" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="272,112 267,104 277,104" fill="var(--accent)"/>
+  <text x="184" y="56" text-anchor="middle" class="svg-pos">زانو ۲۰–۳۰° خم (قفل نشود)</text>
+  <text x="278" y="138" text-anchor="middle" class="svg-sub">مقاومت کم</text>
+  <text x="72" y="138" text-anchor="middle" class="svg-sub">کمر کامل روی پشتی</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۱ نوبت پیوسته</span>
+              <span class="tag">استراحت: —</span>
+              <span class="tag">سرعت: آرام و یکنواخت</span>
+              <span class="tag">زمان: ۸ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> صندلی را طوری جلو/عقب ببرید که در دورترین نقطه پدال، زانو ۲۰ تا ۳۰ درجه خم بماند.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع با مقاومت بسیار کم و رکاب آرام یکنواخت تا گرمای ملایم در زانو و لگن حس شود.</p>
+            <p><strong>دامنه امن:</strong> بدون قفل‌کردن کامل زانو و بدون خم‌شدن به جلو.</p>
+            <p><strong>دم و بازدم:</strong> تنفس آزاد و منظم؛ باید بتوانید راحت صحبت کنید.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> تنظیم خیلی نزدیک صندلی که زانو را زیاد خم کند و روی کشکک فشار بیندازد.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۱. جلو پا دستگاه دامنه کوتاه (<span class="ltr">Short-Arc Leg Extension</span>)</span><span class="meta tnum">۲×۱۲–۱۵ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="جلو پا دستگاه دامنه کوتاه">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Chair -->
+  <line x1="88" y1="42" x2="88" y2="102" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="88" y1="102" x2="152" y2="102" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Safe green arc (45° to 5°) -->
+  <path d="M 192 124 A 46 46 0 0 0 210 92" fill="none" stroke="var(--positive)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Forbidden deep bend red zone -->
+  <path d="M 152 138 A 46 46 0 0 0 184 128" fill="none" stroke="var(--error)" stroke-width="4" stroke-dasharray="4 3"/>
+  <!-- Forbidden 0° lock marker -->
+  <circle cx="212" cy="84" r="5" fill="var(--error)"/>
+  <!-- Person -->
+  <circle cx="102" cy="36" r="10" fill="var(--on-surface)"/>
+  <line x1="102" y1="46" x2="102" y2="96" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="102" y1="96" x2="152" y2="96" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Start leg (dashed 45°) -->
+  <line x1="152" y1="96" x2="184" y2="128" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- End leg (safe 5° shy of lock) -->
+  <line x1="152" y1="96" x2="202" y2="99" stroke="var(--positive)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Arrow -->
+  <path d="M 196 122 Q 214 114 214 102" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="214,98 209,105 219,105" fill="var(--accent)"/>
+  <!-- Labels -->
+  <text x="275" y="68" text-anchor="middle" class="svg-err">قفل کامل زانو ممنوع</text>
+  <text x="275" y="96" text-anchor="middle" class="svg-pos">دامنه ایمن: ۴۵° تا ۵°</text>
+  <text x="275" y="128" text-anchor="middle" class="svg-err">خم عمیق‌تر از ۴۵° ممنوع</text>
+  <text x="72" y="138" text-anchor="middle" class="svg-sub">کمر صاف روی پشتی</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۲ ست × ۱۲–۱۵</span>
+              <span class="tag">استراحت: ۷۵ ثانیه</span>
+              <span class="tag">سرعت: ۲-۱-۲ ثانیه</span>
+              <span class="tag">زمان: ۶ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> پشتی را طوری بچسبانید که گودی زانو دقیقاً روی لبه صندلی و محور چرخش دستگاه هم‌راستای مرکز زانو باشد.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع از زاویه ۴۵ درجه خم و پایان در ۵ درجه مانده به صاف کامل.</p>
+            <p><strong>دامنه امن:</strong> فقط دامنه کوتاه ۴۵° تا ۵° مانده به قفل؛ کمترین فشار روی غضروف کشکک.</p>
+            <p><strong>دم و بازدم:</strong> هنگام بالا آوردن بازدم، هنگام برگشت آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> قفل کردن کامل زانو در بالا یا شروع از خم عمیق زیر ۴۵ درجه با وزنه سنگین.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۲. پرس سینه نشسته (<span class="ltr">Seated Chest Press</span>)</span><span class="meta tnum">۳×۱۰–۱۲ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="پرس سینه نشسته">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Chair -->
+  <line x1="94" y1="40" x2="94" y2="108" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="94" y1="108" x2="146" y2="108" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Person -->
+  <circle cx="108" cy="36" r="10" fill="var(--on-surface)"/>
+  <line x1="108" y1="46" x2="108" y2="100" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="108,100 148,100 148,136" fill="none" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Start arm (dashed) -->
+  <polyline points="108,64 128,74 148,66" fill="none" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- End arm (green, soft elbow) -->
+  <polyline points="108,64 152,66 190,62" fill="none" stroke="var(--positive)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Handle bar -->
+  <line x1="194" y1="50" x2="194" y2="76" stroke="var(--data-3)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Push arrow -->
+  <line x1="158" y1="46" x2="198" y2="46" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="204,46 196,42 196,50" fill="var(--accent)"/>
+  <!-- Labels -->
+  <text x="276" y="54" text-anchor="middle" class="svg-pos">آرنج نرم، قفل نشود</text>
+  <text x="276" y="78" text-anchor="middle" class="svg-sub">دستگیره هم‌سطح میانه سینه</text>
+  <text x="276" y="102" text-anchor="middle" class="svg-err">شانه‌ها بالا نیایند</text>
+  <text x="80" y="136" text-anchor="middle" class="svg-sub">کمر کامل روی پشتی</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۳ ست × ۱۰–۱۲</span>
+              <span class="tag">استراحت: ۷۵ ثانیه</span>
+              <span class="tag">سرعت: ۲-۱-۳ ثانیه</span>
+              <span class="tag">زمان: ۸ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> ارتفاع صندلی را جوری بگذارید که دستگیره‌ها هم‌سطح میانه سینه باشند؛ کمر و سر کامل روی پشتی.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع با آرنج نزدیک به خط تنه و پایان با بازوی کشیده نرم جلو سینه.</p>
+            <p><strong>دامنه امن:</strong> بدون عقب‌رفتن زیاد آرنج پشت تنه و بدون قفل آرنج در جلو.</p>
+            <p><strong>دم و بازدم:</strong> هل دادن به جلو بازدم، برگشت آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> بالا انداختن شانه‌ها سمت گردن و گوش یا جدا کردن کمر از پشتی.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۳. پشت‌ران نشسته (<span class="ltr">Seated Leg Curl</span>)</span><span class="meta tnum">۳×۱۰–۱۲ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="پشت‌ران نشسته">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Chair -->
+  <line x1="88" y1="42" x2="88" y2="100" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="88" y1="100" x2="152" y2="100" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Thigh pad -->
+  <rect x="128" y="80" width="26" height="8" rx="4" fill="var(--data-3)"/>
+  <!-- Person -->
+  <circle cx="102" cy="36" r="10" fill="var(--on-surface)"/>
+  <line x1="102" y1="46" x2="102" y2="94" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="102" y1="94" x2="154" y2="94" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Start leg (extended dashed) -->
+  <line x1="154" y1="94" x2="206" y2="108" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- End leg (curled safe) -->
+  <line x1="154" y1="94" x2="146" y2="136" stroke="var(--positive)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Curl arrow -->
+  <path d="M 206 116 Q 190 138 158 138" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="154,138 162,134 162,142" fill="var(--accent)"/>
+  <!-- Labels -->
+  <text x="274" y="64" text-anchor="middle" class="svg-pos">مدل نشسته: امن برای دیسک</text>
+  <text x="274" y="88" text-anchor="middle" class="svg-sub">پد بالای ران قفل شود</text>
+  <text x="274" y="114" text-anchor="middle" class="svg-err">کشش تیز پشت‌ران ممنوع</text>
+  <text x="72" y="136" text-anchor="middle" class="svg-sub">کمر جدا نشود</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۳ ست × ۱۰–۱۲</span>
+              <span class="tag">استراحت: ۷۵ ثانیه</span>
+              <span class="tag">سرعت: ۲-۱-۳ ثانیه</span>
+              <span class="tag">زمان: ۷ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> پد بالایی روی ران و پد پایینی پشت ساق (بالاتر از پاشنه) قفل شود؛ مدل نشسته ایمن‌تر از خوابیده است.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع با پای کشیده نرم و پایان با جمع‌کردن پاشنه زیر صندلی و مکث ۱ ثانیه.</p>
+            <p><strong>دامنه امن:</strong> تا جایی که پشت‌ران کشش تیز نگیرد و لگن از صندلی بلند نشود.</p>
+            <p><strong>دم و بازدم:</strong> جمع کردن پا بازدم، باز کردن آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> رها کردن سریع وزنه یا قوس‌دادن به کمر هنگام جمع‌کردن پا.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۴. پشت‌بازو سیم‌کش نشسته (<span class="ltr">Seated Cable Triceps Pushdown</span>)</span><span class="meta tnum">۳×۱۲ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="پشت بازو سیم‌کش نشسته">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Cable tower -->
+  <line x1="210" y1="22" x2="210" y2="138" stroke="var(--stroke)" stroke-width="4"/>
+  <circle cx="198" cy="28" r="5" fill="var(--on-surface-variant)"/>
+  <!-- Bench / seat -->
+  <line x1="104" y1="104" x2="142" y2="104" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Seated person -->
+  <circle cx="122" cy="40" r="10" fill="var(--on-surface)"/>
+  <line x1="122" y1="50" x2="122" y2="98" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="122,98 154,98 154,134" fill="none" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Upper arm pinned to side -->
+  <line x1="122" y1="60" x2="128" y2="82" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cable -->
+  <line x1="198" y1="33" x2="158" y2="92" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="3 2"/>
+  <!-- Start forearm dashed -->
+  <line x1="128" y1="82" x2="160" y2="70" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- End forearm green -->
+  <line x1="128" y1="82" x2="158" y2="96" stroke="var(--positive)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Down arrow -->
+  <line x1="176" y1="68" x2="176" y2="96" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="176,102 172,94 180,94" fill="var(--accent)"/>
+  <!-- Labels -->
+  <text x="284" y="56" text-anchor="middle" class="svg-pos">آرنج چسبیده به پهلو</text>
+  <text x="284" y="80" text-anchor="middle" class="svg-sub">فقط ساعد حرکت کند</text>
+  <text x="284" y="106" text-anchor="middle" class="svg-err">خم‌کردن کمر ممنوع</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۳ ست × ۱۲</span>
+              <span class="tag">استراحت: ۶۰ ثانیه</span>
+              <span class="tag">سرعت: ۲-۰-۲ ثانیه</span>
+              <span class="tag">زمان: ۶ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> روی نیمکت یا صندلی تکیه‌دار کنار سیم‌کش بنشینید؛ قرقره در بالاترین نقطه باشد.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع از زاویه ۹۰ درجه آرنج و پایان با صاف‌شدن نرم بازو به پایین.</p>
+            <p><strong>دامنه امن:</strong> آرنج کاملاً چسبیده به پهلو؛ فقط ساعد حرکت کند.</p>
+            <p><strong>دم و بازدم:</strong> فشار به پایین بازدم، برگشت آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> خم‌کردن کمر به جلو یا تکان‌دادن شانه‌ها برای پایین‌بردن طناب.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۵. پالوف پرس نشسته (<span class="ltr">Seated Pallof Press</span>)</span><span class="meta tnum">۳×۸–۱۰ هر سمت · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="پالوف پرس نشسته">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Cable pulling from side -->
+  <line x1="36" y1="22" x2="36" y2="138" stroke="var(--stroke)" stroke-width="4"/>
+  <line x1="36" y1="74" x2="134" y2="74" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="48,74 56,70 56,78" fill="var(--error)"/>
+  <!-- Seat -->
+  <line x1="118" y1="108" x2="162" y2="108" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Person facing front -->
+  <circle cx="140" cy="40" r="10" fill="var(--on-surface)"/>
+  <line x1="140" y1="50" x2="140" y2="102" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Straight arms holding handle -->
+  <line x1="126" y1="64" x2="140" y2="74" stroke="var(--positive)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="154" y1="64" x2="140" y2="74" stroke="var(--positive)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="140" cy="74" r="5" fill="var(--data-3)"/>
+  <!-- Anti-rotation box -->
+  <rect x="120" y="54" width="40" height="44" rx="8" fill="none" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="258" y="56" text-anchor="middle" class="svg-pos">تنه کاملاً ثابت و صاف</text>
+  <text x="258" y="80" text-anchor="middle" class="svg-sub">۲ ثانیه مکث جلو سینه</text>
+  <text x="258" y="106" text-anchor="middle" class="svg-err">چرخش یا کرانچ ممنوع</text>
+  <text x="80" y="132" text-anchor="middle" class="svg-sub">مقاومت جانبی</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۳ ست × ۸–۱۰ هر سمت</span>
+              <span class="tag">استراحت: ۶۰ ثانیه</span>
+              <span class="tag">سرعت: کنترل‌شده (مکث ۲ ثانیه)</span>
+              <span class="tag">زمان: ۸ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> دستگیره سیم‌کش هم‌سطح سینه؛ به‌صورت جانبی کنار دستگاه روی نیمکت بنشینید.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع جلو سینه، دست را صاف جلو ببرید و ۲ ثانیه جلوی چرخش تنه را بگیرید.</p>
+            <p><strong>دامنه امن:</strong> ثبات کامل تنه و ستون فقرات (بدون هیچ چرخش یا کرانچ).</p>
+            <p><strong>دم و بازدم:</strong> دم آرام در سینه، بازدم پیوسته هنگام صاف‌کردن دست.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> چرخاندن تنه به سمت سیم‌کش یا حبس طولانی نفس.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="lumi-card" style="margin-top:14px;">
+      <div>
+        <span class="tag tag--pos">جلسه B · حدود ۵۵ دقیقه</span>
+        <h3 style="margin-top:6px;">پرس پا کنترل‌شده، پشت، باسن، خارج ران و بازو</h3>
+      </div>
+      <div>
+        
+        <details class="lumi-fold">
+          <summary><span>گرم‌کردن: دوچرخه ثابت پشتی‌دار یا تردمیل صاف</span><span class="meta tnum">۸ دقیقه · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="دوچرخه ثابت پشتی‌دار">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Seat with backrest -->
+  <line x1="92" y1="62" x2="108" y2="104" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="108" y1="104" x2="146" y2="104" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Bike wheel & pedal -->
+  <circle cx="242" cy="108" r="24" fill="none" stroke="var(--stroke)" stroke-width="3"/>
+  <line x1="146" y1="104" x2="242" y2="108" stroke="var(--stroke)" stroke-width="2"/>
+  <!-- Stick person -->
+  <circle cx="106" cy="48" r="10" fill="var(--on-surface)"/>
+  <line x1="109" y1="58" x2="128" y2="96" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Active leg bent 25° (green zone) -->
+  <polyline points="128,96 184,82 238,104" fill="none" stroke="var(--positive)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Forbidden lock indicator -->
+  <circle cx="184" cy="82" r="12" fill="none" stroke="var(--positive)" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <!-- Direction arrow around pedal -->
+  <path d="M 248 78 A 30 30 0 0 1 272 108" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="272,112 267,104 277,104" fill="var(--accent)"/>
+  <text x="184" y="56" text-anchor="middle" class="svg-pos">زانو ۲۰–۳۰° خم (قفل نشود)</text>
+  <text x="278" y="138" text-anchor="middle" class="svg-sub">مقاومت کم</text>
+  <text x="72" y="138" text-anchor="middle" class="svg-sub">کمر کامل روی پشتی</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۱ نوبت پیوسته</span>
+              <span class="tag">استراحت: —</span>
+              <span class="tag">سرعت: یکنواخت و آرام</span>
+              <span class="tag">زمان: ۸ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> بدون شیب و با مقاومت بسیار کم تا مفصل زانو و لگن نرم آماده شوند.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع و پایان با ریتم آرام بدون نفس‌نفس زدن شدید.</p>
+            <p><strong>دامنه امن:</strong> زانو در دورترین نقطه ۲۰ تا ۳۰ درجه خم بماند.</p>
+            <p><strong>دم و بازدم:</strong> تنفس راحت و منظم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> راه‌رفتن با شیب زیاد یا تند دویدن روی تردمیل.</p>
+          </div>
+        </details>
+        <details class="lumi-fold" open>
+          <summary><span>۱. پرس پای نشسته محدود (<span class="ltr">Seated Leg Press</span>)</span><span class="meta tnum">۲×۱۰–۱۲ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="پرس پای نشسته زاویه محدود">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Reclined seat -->
+  <line x1="76" y1="66" x2="102" y2="112" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="102" y1="112" x2="144" y2="112" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Foot plate (angled) -->
+  <line x1="214" y1="42" x2="214" y2="112" stroke="var(--stroke)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Person -->
+  <circle cx="88" cy="52" r="10" fill="var(--on-surface)"/>
+  <line x1="92" y1="62" x2="116" y2="106" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Safe leg (feet high on plate, ~80-90° bend) -->
+  <polyline points="116,106 164,74 208,68" fill="none" stroke="var(--positive)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Safe zone arc -->
+  <circle cx="164" cy="74" r="11" fill="none" stroke="var(--positive)" stroke-width="1.5"/>
+  <!-- Push arrow -->
+  <line x1="172" y1="54" x2="202" y2="54" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="208,54 200,50 200,58" fill="var(--accent)"/>
+  <!-- Labels -->
+  <text x="292" y="54" text-anchor="middle" class="svg-pos">پاها کمی بالاتر روی صفحه</text>
+  <text x="292" y="78" text-anchor="middle" class="svg-sub">خم‌شدن حداکثر ۹۰°</text>
+  <text x="292" y="102" text-anchor="middle" class="svg-err">قفل کامل زانو ممنوع</text>
+  <text x="90" y="138" text-anchor="middle" class="svg-sub">لگن کامل به پشتی چسبیده</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۲ ست × ۱۰–۱۲</span>
+              <span class="tag">استراحت: ۹۰ ثانیه</span>
+              <span class="tag">سرعت: ۳-۱-۲ ثانیه</span>
+              <span class="tag">زمان: ۸ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> کمر و لگن کامل به پشتی بچسبند. پاها عرض شانه و کمی بالاتر روی صفحه قرار گیرند.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع از خم‌شدن ۷۰ تا ۸۵ درجه و پایان در ۵ درجه مانده به صاف کامل.</p>
+            <p><strong>دامنه امن:</strong> خم‌شدن حداکثر تا ۹۰ درجه؛ فشار از کشکک کم شده و به باسن و ران می‌رود.</p>
+            <p><strong>دم و بازدم:</strong> هل‌دادن بازدم، برگشت آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> خم‌کردن عمیق‌تر از ۹۰ درجه، قفل‌کردن کامل زانو در بالا یا جدا شدن باسن از پشتی.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۲. زیربغل از جلو (<span class="ltr">Lat Pulldown</span>)</span><span class="meta tnum">۳×۱۰–۱۲ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="زیربغل از جلو سیم‌کش">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Pulley bar top -->
+  <line x1="118" y1="24" x2="196" y2="24" stroke="var(--stroke)" stroke-width="3"/>
+  <line x1="158" y1="24" x2="158" y2="52" stroke="var(--data-3)" stroke-width="2"/>
+  <!-- Bar (pulled to front green) -->
+  <line x1="130" y1="58" x2="186" y2="58" stroke="var(--positive)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Seat + thigh pad -->
+  <line x1="134" y1="108" x2="180" y2="108" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Person front/slight side -->
+  <circle cx="152" cy="48" r="10" fill="var(--on-surface)"/>
+  <line x1="152" y1="58" x2="152" y2="102" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Green pull arrow IN FRONT -->
+  <line x1="188" y1="36" x2="188" y2="68" stroke="var(--positive)" stroke-width="2"/>
+  <polygon points="188,74 184,66 192,66" fill="var(--positive)"/>
+  <!-- Forbidden red X behind neck -->
+  <line x1="112" y1="40" x2="124" y2="52" stroke="var(--error)" stroke-width="2.5"/>
+  <line x1="124" y1="40" x2="112" y2="52" stroke="var(--error)" stroke-width="2.5"/>
+  <text x="64" y="48" text-anchor="middle" class="svg-err">پشت گردن</text>
+  <text x="64" y="64" text-anchor="middle" class="svg-err">ممنوع</text>
+  <text x="278" y="54" text-anchor="middle" class="svg-pos">فقط از جلو تا زیر چانه</text>
+  <text x="278" y="78" text-anchor="middle" class="svg-sub">شانه‌ها دور از گوش</text>
+  <text x="278" y="102" text-anchor="middle" class="svg-sub">عالی برای گردن و سینه</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۳ ست × ۱۰–۱۲</span>
+              <span class="tag">استراحت: ۷۵ ثانیه</span>
+              <span class="tag">سرعت: ۲-۱-۳ ثانیه</span>
+              <span class="tag">زمان: ۸ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> پد ران محکم روی پا؛ میله را کمی بازتر از عرض شانه بگیرید.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع با دست کشیده در بالا و پایان با کشیدن میله فقط از جلو تا زیر چانه.</p>
+            <p><strong>دامنه امن:</strong> شانه‌ها پایین و دور از گوش؛ بدون کشش سر به جلو.</p>
+            <p><strong>دم و بازدم:</strong> کشیدن به پایین بازدم، برگشت آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> کشیدن میله پشت گردن (تشدید گردن‌درد) یا پرتاب‌کردن تنه به عقب.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۳. قایقی نشسته با تکیه‌گاه سینه (<span class="ltr">Chest-Supported Row</span>)</span><span class="meta tnum">۳×۱۰–۱۲ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="قایقی نشسته با تکیه‌گاه سینه">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Seat -->
+  <line x1="88" y1="108" x2="132" y2="108" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Chest pad vertical support -->
+  <rect x="136" y="56" width="10" height="36" rx="5" fill="var(--data-3)"/>
+  <line x1="141" y1="92" x2="141" y2="134" stroke="var(--on-surface-variant)" stroke-width="4"/>
+  <!-- Person leaning slightly forward on pad -->
+  <circle cx="132" cy="40" r="10" fill="var(--on-surface)"/>
+  <line x1="128" y1="50" x2="114" y2="102" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Pulled arm green -->
+  <polyline points="128,60 112,78 96,70" fill="none" stroke="var(--positive)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Extended start arm dashed -->
+  <line x1="128" y1="60" x2="178" y2="68" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- Pull arrow -->
+  <line x1="176" y1="48" x2="136" y2="48" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="130,48 138,44 138,52" fill="var(--accent)"/>
+  <text x="268" y="54" text-anchor="middle" class="svg-pos">پد جلوی سینه: محافظ دیسک</text>
+  <text x="268" y="78" text-anchor="middle" class="svg-sub">کتف‌ها ۱ ثانیه به هم نزدیک</text>
+  <text x="268" y="102" text-anchor="middle" class="svg-err">خم‌کردن کمر ممنوع</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۳ ست × ۱۰–۱۲</span>
+              <span class="tag">استراحت: ۷۵ ثانیه</span>
+              <span class="tag">سرعت: ۲-۱-۳ ثانیه</span>
+              <span class="tag">زمان: ۸ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> ارتفاع صندلی طوری باشد که پد دقیقاً جلوی سینه قرار گیرد تا کمر صفر بار خمشی بگیرد.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع با دست کشیده جلو و پایان با کشیدن آرنج به پهلو و نزدیک‌کردن کتف‌ها.</p>
+            <p><strong>دامنه امن:</strong> ۱ ثانیه مکث در انقباض پشت؛ سینه چسبیده به پد بماند.</p>
+            <p><strong>دم و بازدم:</strong> کشیدن به عقب بازدم، بازکردن آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> جداکردن سینه از پد و کمک‌گرفتن از کمر برای کشیدن وزنه.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۴. خیاطه خارج ران نشسته (<span class="ltr">Seated Hip Abduction</span>)</span><span class="meta tnum">۳×۱۲–۱۵ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="خیاطه خارج ران نشسته">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Seat front view -->
+  <rect x="86" y="102" width="84" height="10" rx="5" fill="var(--on-surface-variant)"/>
+  <!-- Head & torso upright -->
+  <circle cx="128" cy="36" r="10" fill="var(--on-surface)"/>
+  <line x1="128" y1="46" x2="128" y2="96" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Knees closed dashed -->
+  <line x1="120" y1="96" x2="112" y2="126" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="4 3"/>
+  <line x1="136" y1="96" x2="144" y2="126" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="4 3"/>
+  <!-- Knees open green -->
+  <line x1="120" y1="96" x2="88" y2="126" stroke="var(--positive)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="136" y1="96" x2="168" y2="126" stroke="var(--positive)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Outward arrows -->
+  <line x1="106" y1="118" x2="76" y2="118" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="72,118 79,114 79,122" fill="var(--accent)"/>
+  <line x1="150" y1="118" x2="180" y2="118" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="184,118 177,114 177,122" fill="var(--accent)"/>
+  <text x="276" y="54" text-anchor="middle" class="svg-pos">تقویت ثبات لگن و زانو</text>
+  <text x="276" y="78" text-anchor="middle" class="svg-sub">کمر چسبیده به پشتی</text>
+  <text x="276" y="102" text-anchor="middle" class="svg-err">بستن با ضربه ممنوع</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۳ ست × ۱۲–۱۵</span>
+              <span class="tag">استراحت: ۶۰ ثانیه</span>
+              <span class="tag">سرعت: ۲-۱-۲ ثانیه</span>
+              <span class="tag">زمان: ۶ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> کمر و سر کامل روی پشتی؛ پاها آرام روی پدها قرار بگیرند.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع از حالت بسته و بازکردن آرام و کنترل‌شده زانوها به بیرون.</p>
+            <p><strong>دامنه امن:</strong> تا جایی که داخل یا خارج لگن تیر نکشد.</p>
+            <p><strong>دم و بازدم:</strong> بازکردن بازدم، بستن آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> خم‌شدن به جلو برای کمک‌گرفتن از کمر یا رهاکردن ناگهانی وزنه.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۵. پلانک تکیه‌گاهی (<span class="ltr">Incline Plank</span>)</span><span class="meta tnum">۲×۲۰ ثانیه · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="پلانک تکیه‌گاهی روی نیمکت">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- High bench / table -->
+  <rect x="206" y="64" width="38" height="72" rx="4" fill="var(--surface-high)"/>
+  <!-- Safe straight body line -->
+  <circle cx="192" cy="48" r="9" fill="var(--on-surface)"/>
+  <line x1="184" y1="56" x2="86" y2="128" stroke="var(--positive)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Forearm on bench -->
+  <polyline points="184,56 196,68 214,64" fill="none" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Red sagging line warning -->
+  <path d="M 184 56 Q 135 104 86 128" fill="none" stroke="var(--error)" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="114" y="46" text-anchor="middle" class="svg-pos">بدن در یک خط صاف</text>
+  <text x="114" y="68" text-anchor="middle" class="svg-err">خط‌چین: گودی کمر ممنوع</text>
+  <text x="292" y="88" text-anchor="middle" class="svg-sub">نیمکت بلند</text>
+  <text x="292" y="108" text-anchor="middle" class="svg-sub">یا دیوار ایمن</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۲ ست × ۲۰ ثانیه</span>
+              <span class="tag">استراحت: ۴۵ ثانیه</span>
+              <span class="tag">سرعت: ایستا (مکث)</span>
+              <span class="tag">زمان: ۳ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> ساعدها روی نیمکت بلند یا میز ثابت با زاویه حدود ۴۵ درجه قرار گیرند.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شکم و باسن منقبض؛ بدن از سر تا پاشنه در یک خط صاف.</p>
+            <p><strong>دامنه امن:</strong> حالت ایستاده/شیب‌دار برای شروع ایمن‌تر از زمین است.</p>
+            <p><strong>دم و بازدم:</strong> تنفس کوتاه و یکنواخت (نفس را حبس نکنید).</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> گود کردن کمر یا افتادن شکم به پایین.</p>
+          </div>
+        </details>
+        <details class="lumi-fold">
+          <summary><span>۶. جلوبازو نشسته (<span class="ltr">Seated Bicep Curl</span>)</span><span class="meta tnum">۲×۱۲ · ▾</span></summary>
+          <div class="fold-body">
+            <svg class="ex-svg" viewBox="0 0 360 156" role="img" aria-label="جلوبازو نشسته">
+  <rect x="2" y="2" width="356" height="152" rx="16" fill="var(--surface-dim)"/>
+  
+  <!-- Seat -->
+  <line x1="88" y1="44" x2="88" y2="108" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <line x1="88" y1="108" x2="142" y2="108" stroke="var(--on-surface-variant)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Person -->
+  <circle cx="104" cy="36" r="10" fill="var(--on-surface)"/>
+  <line x1="104" y1="46" x2="104" y2="102" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <polyline points="104,102 142,102 142,136" fill="none" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Upper arm vertical fixed -->
+  <line x1="104" y1="58" x2="114" y2="86" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Start forearm dashed -->
+  <line x1="114" y1="86" x2="144" y2="96" stroke="var(--on-surface-variant)" stroke-width="4" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- End forearm curled green -->
+  <line x1="114" y1="86" x2="132" y2="56" stroke="var(--positive)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="132" cy="54" r="5" fill="var(--data-3)"/>
+  <!-- Arc arrow -->
+  <path d="M 148 92 Q 154 74 140 58" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <polygon points="137,54 145,58 139,63" fill="var(--accent)"/>
+  <text x="268" y="54" text-anchor="middle" class="svg-pos">آرنج ثابت در پهلو</text>
+  <text x="268" y="78" text-anchor="middle" class="svg-sub">وزنه سبک و کنترل‌شده</text>
+  <text x="268" y="102" text-anchor="middle" class="svg-err">تاب‌دادن کمر ممنوع</text>
+
+</svg>
+            <div class="fold-meta" style="margin-top:10px;">
+              <span class="tag">۲ ست × ۱۲</span>
+              <span class="tag">استراحت: ۶۰ ثانیه</span>
+              <span class="tag">سرعت: ۲-۰-۲ ثانیه</span>
+              <span class="tag">زمان: ۴ دقیقه</span>
+            </div>
+            <p><strong>تنظیم صندلی و پد:</strong> روی صندلی تکیه‌دار بنشینید، دمبل سبک در دست و کمر چسبیده به پشتی.</p>
+            <p><strong>نقطه شروع و پایان:</strong> شروع با آرنج نرم در پهلو و بالا آوردن ساعد بدون تاب‌دادن شانه.</p>
+            <p><strong>دامنه امن:</strong> فقط مفصل آرنج حرکت کند.</p>
+            <p><strong>دم و بازدم:</strong> بالا آوردن بازدم، پایین آوردن آرام دم.</p>
+            <p class="mistake-line"><strong>اشتباه رایج ممنوعه:</strong> تاب دادن کمر یا بالا آوردن آرنج‌ها سمت جلو.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="callout callout--error" style="margin-top:14px;">
+      <div class="callout-title">حرکات ممنوعه و قانون توقف فوری</div>
+      <ul style="margin:0; padding-inline-start:18px;">
+        <li>اسکوات عمیق، لانچ پرفشار، دویدن، پرش و پله‌نوردی سریع.</li>
+        <li>پرس پای سنگین، خم‌شدن زانو کمتر از ۹۰ درجه و قفل کامل زانو.</li>
+        <li>ددلیفت، گودمورنینگ، درازنشست، کرانچ و چرخش روسی.</li>
+        <li>لت‌کش از پشت گردن.</li>
+        <li><strong>توقف فوری:</strong> درد تیز مفصلی، گزگز/تیرکشیدن به پا، سرگیجه یا تشدید درد فردای تمرین.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s8">
+    <h2 id="s8">شاخص‌های پیشرفت به‌جز ترازو</h2>
+    <div class="lumi-card">
+      <ul class="check">
+        <li><span class="check-box" aria-hidden="true"></span><div class="check-main"><div class="check-title">سایزگیری هر ۳ تا ۴ هفته</div><div class="check-sub">دور کمر (۱۰۴)، باسن (۱۱۹)، ران (۶۹) و بازو (۳۲). همراه با پرگابالین، متر خیلی واقعی‌تر از ترازو است.</div></div></li>
+        <li><span class="check-box" aria-hidden="true"></span><div class="check-main"><div class="check-title">ثبت درد ۰ تا ۱۰ بعد از تمرین</div><div class="check-sub">وضعیت زانو، لگن، گردن و کمر صبح روز بعد را یادداشت کنید تا در ویزیت بعدی به پزشک نشان دهید.</div></div></li>
+        <li><span class="check-box" aria-hidden="true"></span><div class="check-main"><div class="check-title">سطح انرژی و کیفیت خواب شبانه</div><div class="check-sub">کاهش هوس شیرینی شبانه به کمک میان‌وعده ۵ عصر و راحت‌تر شدن راه رفتن روزانه.</div></div></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
