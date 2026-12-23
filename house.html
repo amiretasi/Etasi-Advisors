@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ترازملک | محاسبه‌گر هوشمند قیمت تراز شده مسکن (بازار ایران)</title>
+
+    <!-- فونت استاندارد فارسی وزیرمتن -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Tahoma', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', Tahoma, system-ui, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        /* اسکرول‌بار ظریف */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- هدر اصلی و نوار ابزار -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <!-- لوگو و عنوان -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">ترازملک</h1>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">بازار مسکن ایران</span>
+                    </div>
+                    <p class="text-xs text-slate-500 hidden sm:block">محاسبه قیمت واقعی و تراز شده خانه‌ها بر اساس طبقه، آسانسور، امکانات و محلیت</p>
+                </div>
+            </div>
+
+            <!-- دکمه‌های ابزار بالای صفحه -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button id="btn-open-cloud" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 active:scale-[0.98] transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
+                    </svg>
+                    <span>اتصال به گوگل شیت</span>
+                </button>
+
+                <button id="btn-load-demo" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 active:scale-[0.98] transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                    </svg>
+                    <span>مثال مقایسه‌ای</span>
+                </button>
+
+                <button id="btn-open-settings" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 active:scale-[0.98] transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/>
+                    </svg>
+                    <span>ضرایب بازار</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+        <!-- نوار توضیح کوتاه منطق محاسبه -->
+        <div class="bg-gradient-to-l from-emerald-50 via-white to-sky-50 border border-emerald-200/70 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z"/>
+                    </svg>
+                </div>
+                <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <strong class="text-slate-900">منطق قیمت تراز شده:</strong>
+                    هر خانه با یک <strong>«واحد استاندارد معیار»</strong> (طبقه دوم با آسانسور، پارکینگ، انباری، تراس، نوساز و محلیت متوسط) مقایسه می‌شود. هرچه <strong>قیمت متری تراز شده</strong> کمتر باشد، آن خانه ارزش خرید بالاتری دارد.
+                </div>
+            </div>
+            <div id="sync-status-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 shrink-0 self-start sm:self-center">
+                <span id="sync-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                <span id="sync-status-text">ذخیره‌سازی محلی (مرورگر)</span>
+            </div>
+        </div>
+
+        <!-- بخش فرم ورودی + کارت نتیجه زنده -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- ستون فرم مشخصات ملک -->
+            <section class="lg:col-span-7 bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-6">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">مشخصات خانه مورد بررسی</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">اطلاعات ملک را وارد کنید تا قیمت تراز شده به‌صورت آنی محاسبه شود.</p>
+                    </div>
+                    <button id="btn-reset-form" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                        بازنشانی فرم
+                    </button>
+                </div>
+
+                <!-- گروه ۱: عنوان و قیمت و متراژ -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="input-title" class="block text-xs font-bold text-slate-700 mb-1.5">نام یا کد ملک (برای لیست مقایسه)</label>
+                        <input id="input-title" type="text" placeholder="مثلاً: واحد ۸۵ متری خیابان بهار" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition">
+                    </div>
+                    <div>
+                        <label for="input-neighborhood" class="block text-xs font-bold text-slate-700 mb-1.5">نام محله / محدوده (اختیاری)</label>
+                        <input id="input-neighborhood" type="text" placeholder="مثلاً: پونک، نارمک، معالی‌آباد..." class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-price" class="text-xs font-bold text-slate-700">قیمت کل تمام شده (میلیون تومان)</label>
+                            <span id="price-words-hint" class="text-[11px] font-bold text-emerald-700">۶ میلیارد تومان</span>
+                        </div>
+                        <input id="input-price" type="text" inputmode="decimal" value="6000" placeholder="مثلاً 6500" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-base font-bold tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition" dir="ltr">
+                        <p class="text-[11px] text-slate-400 mt-1">مثال: ۶ میلیارد و ۵۰۰ میلیون را به صورت <span class="font-mono">6500</span> وارد کنید.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-area" class="text-xs font-bold text-slate-700">زیربنای مفید (متر مربع)</label>
+                            <span id="raw-ppm-inline" class="text-[11px] font-semibold text-slate-500 tabular-nums">متری ۷۵ میلیون</span>
+                        </div>
+                        <input id="input-area" type="text" inputmode="decimal" value="80" placeholder="مثلاً 85" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-base font-bold tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition" dir="ltr">
+                        <p class="text-[11px] text-slate-400 mt-1">متراژ سندی داخل واحد (بدون احتساب پارکینگ و انباری).</p>
+                    </div>
+                </div>
+
+                <!-- گروه ۲: آسانسور و طبقه (مهم‌ترین عامل ترکیبی بازار ایران) -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800">وضعیت آسانسور و طبقه واحد</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">تاثیر طبقه کاملاً وابسته به داشتن یا نداشتن آسانسور محاسبه می‌شود.</p>
+                        </div>
+                        <span id="floor-elevator-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">اثر طبقه: ۰٪</span>
+                    </div>
+
+                    <!-- دکمه انتخاب آسانسور -->
+                    <div>
+                        <span class="block text-xs font-bold text-slate-700 mb-2">آیا ساختمان آسانسور دارد؟</span>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" data-elevator="true" class="elevator-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition">
+                                <span>بله، آسانسور دارد</span>
+                            </button>
+                            <button type="button" data-elevator="false" class="elevator-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition">
+                                <span>خیر، بدون آسانسور</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- انتخاب طبقه -->
+                    <div>
+                        <span class="block text-xs font-bold text-slate-700 mb-2">طبقه چندم است؟</span>
+                        <div id="floor-buttons" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                            <!-- دکمه‌ها توسط جاوااسکریپت ساخته و به‌روز می‌شوند -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- گروه ۳: امکانات رفاهی (پارکینگ، انباری، تراس) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="select-parking" class="block text-xs font-bold text-slate-700 mb-1.5">وضعیت پارکینگ</label>
+                        <select id="select-parking" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2.5 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition">
+                            <option value="standard">دارد (سندی استاندارد)</option>
+                            <option value="tandem">پارکینگ مزاحم / غیرمسقف</option>
+                            <option value="none">بدون پارکینگ</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="select-storage" class="block text-xs font-bold text-slate-700 mb-1.5">وضعیت انباری</label>
+                        <select id="select-storage" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2.5 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition">
+                            <option value="yes">دارد</option>
+                            <option value="no">ندارد</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="select-balcony" class="block text-xs font-bold text-slate-700 mb-1.5">وضعیت تراس / بالکن</label>
+                        <select id="select-balcony" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2.5 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition">
+                            <option value="standard">دارد (معمولی)</option>
+                            <option value="large">تراس بزرگ و قابل چیدمان</option>
+                            <option value="none">ندارد (تاثیر جزئی)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- گروه ۴: سال ساخت، بازسازی و محلیت -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-3.5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label for="input-year" class="text-xs font-bold text-slate-700">سال ساخت (شمسی)</label>
+                            <span id="building-age-hint" class="text-[11px] font-bold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-lg">۲ سال ساخت</span>
+                        </div>
+                        <input id="input-year" type="text" inputmode="numeric" value="1403" placeholder="مثلاً 1398" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition" dir="ltr">
+                        <label class="flex items-center gap-2.5 cursor-pointer select-none pt-0.5">
+                            <input id="checkbox-renovated" type="checkbox" class="w-4 h-4 rounded text-emerald-600 border-slate-300 focus:ring-emerald-500">
+                            <span class="text-xs font-semibold text-slate-700">واحد بازسازی کامل شده (جبران بخشی از سن بنا)</span>
+                        </label>
+                    </div>
+
+                    <div class="bg-slate-50/80 border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5">
+                        <label class="block text-xs font-bold text-slate-700">ارزش محلیت، کوچه و دسترسی</label>
+                        <div id="location-buttons" class="grid grid-cols-2 gap-2">
+                            <!-- دکمه‌های محلیت توسط جاوااسکریپت رندر می‌شوند -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ستون نتیجه زنده و تحلیل ضرایب -->
+            <aside class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+                <div class="bg-slate-900 text-white rounded-3xl shadow-xl shadow-slate-900/15 p-5 sm:p-6 space-y-5 relative overflow-hidden">
+                    <!-- افکت نوری پس‌زمینه -->
+                    <div class="absolute -top-16 -left-16 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-16 -right-16 w-48 h-48 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-slate-300">قیمت متری تراز شده (معادل واحد استاندارد)</span>
+                        <span id="quality-score-pill" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 tabular-nums">شاخص: ۱۰۰٪</span>
+                    </div>
+
+                    <!-- عدد اصلی قیمت متری تراز شده -->
+                    <div class="relative z-10">
+                        <div class="flex items-baseline gap-2 flex-wrap">
+                            <span id="res-normalized-ppm" class="text-3xl sm:text-4xl font-black tracking-tight tabular-nums text-emerald-400">۷۵.۰</span>
+                            <span class="text-sm font-semibold text-slate-300">میلیون تومان / متر</span>
+                        </div>
+                        <p id="res-interpretation" class="text-xs text-slate-300/90 mt-2 leading-relaxed">
+                            این واحد با امکانات فعلی، دقیقاً معادل خرید یک واحد استاندارد نوساز در طبقه دوم با آسانسور است.
+                        </p>
+                    </div>
+
+                    <!-- مقایسه قیمت خام و تراز شده -->
+                    <div class="relative z-10 grid grid-cols-2 gap-3 pt-1">
+                        <div class="bg-white/10 border border-white/10 rounded-2xl p-3">
+                            <div class="text-[11px] text-slate-300">قیمت متری خام (اعلامی)</div>
+                            <div id="res-raw-ppm" class="text-base sm:text-lg font-extrabold tabular-nums text-white mt-0.5">۷۵.۰ م</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/10 rounded-2xl p-3">
+                            <div class="text-[11px] text-slate-300">اختلاف تراز در هر متر</div>
+                            <div id="res-diff-ppm" class="text-base sm:text-lg font-extrabold tabular-nums text-emerald-300 mt-0.5">۰.۰ م</div>
+                        </div>
+                    </div>
+
+                    <!-- نوار شاخص کیفی ملک -->
+                    <div class="relative z-10 space-y-1.5">
+                        <div class="flex items-center justify-between text-[11px] text-slate-300">
+                            <span>ضریب کل کیفی و امکاناتی ملک</span>
+                            <span id="res-total-impact-pct" class="font-bold tabular-nums">۰٪</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-white/10">
+                            <div id="res-quality-bar" class="h-full bg-gradient-to-l from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width: 60%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- دکمه ثبت در لیست مقایسه -->
+                    <button id="btn-add-compare" type="button" class="relative z-10 w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                        </svg>
+                        <span>افزودن این خانه به لیست مقایسه</span>
+                    </button>
+                </div>
+
+                <!-- کارت ریز تفکیک تاثیر هر ویژگی -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-extrabold text-slate-900">ریز تاثیر هر عامل در قیمت‌گذاری</h3>
+                        <span class="text-[11px] text-slate-400">نسبت به واحد استاندارد پایه</span>
+                    </div>
+                    <div id="breakdown-list" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <!-- آیتم‌های تفکیک توسط جاوااسکریپت پر می‌شوند -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- بخش لیست مقایسه و رتبه‌بندی خانه‌ها -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">لیست مقایسه و رتبه‌بندی خانه‌ها</h2>
+                        <span id="compare-count-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 tabular-nums">۰ ملک</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">خانه‌ها به‌صورت خودکار از <strong>ارزنده‌ترین (کمترین قیمت تراز شده متری)</strong> به گران‌ترین مرتب می‌شوند.</p>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="btn-refresh-list" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-xl border border-sky-200 text-sky-700 bg-sky-50 hover:bg-sky-100 transition hidden inline-flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+                        </svg>
+                        <span>بروزرسانی از شیت</span>
+                    </button>
+                    <button id="btn-clear-compare" type="button" class="text-xs font-semibold px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 bg-rose-50 hover:bg-rose-100 transition hidden">
+                        پاک کردن کل لیست
+                    </button>
+                </div>
+            </div>
+
+            <!-- حالت خالی -->
+            <div id="compare-empty" class="text-center py-10 px-4 bg-slate-50/70 rounded-2xl border border-dashed border-slate-300 space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-slate-200/70 text-slate-500 flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+                    </svg>
+                </div>
+                <p class="text-sm font-bold text-slate-700">هنوز خانه‌ای به لیست مقایسه اضافه نشده است</p>
+                <p class="text-xs text-slate-500 max-w-md mx-auto">مشخصات خانه‌هایی را که بازدید کرده‌اید بالا وارد کرده و دکمه «افزودن به لیست مقایسه» را بزنید، یا روی دکمه <strong>«مثال مقایسه‌ای»</strong> در بالای صفحه کلیک کنید.</p>
+            </div>
+
+            <!-- کانتینر کارت‌های مقایسه -->
+            <div id="compare-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 hidden">
+                <!-- کارت‌ها توسط جاوااسکریپت رندر می‌شوند -->
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="border-t border-slate-200 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>ترازملک — دستیار هوشمند مقایسه و کشف قیمت واقعی مسکن در بازار ایران</span>
+            <span>ضرایب پیش‌فرض بر اساس عرف معاملاتی ایران تنظیم شده و از بخش «ضرایب بازار» کاملاً قابل ویرایش است.</span>
+        </div>
+    </footer>
+
+    <!-- مودال تنظیمات ضرایب بازار -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900">تنظیم ضرایب قیمت‌گذاری بازار</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">درصد تاثیر هر عامل را می‌توانید دقیقاً مطابق عرف شهر و محله خود تغییر دهید.</p>
+                </div>
+                <button id="btn-close-settings" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="settings-body" class="p-5 overflow-y-auto space-y-6 text-xs sm:text-sm">
+                <!-- فرم تنظیمات به‌صورت داینامیک ساخته می‌شود -->
+            </div>
+
+            <div class="px-5 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-3 flex-wrap">
+                <button id="btn-reset-weights" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-white border border-slate-300 hover:bg-slate-100 transition">
+                    بازگشت به ضرایب پیش‌فرض ایران
+                </button>
+                <div class="flex items-center gap-2">
+                    <button id="btn-cancel-settings" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200 transition">
+                        انصراف
+                    </button>
+                    <button id="btn-save-settings" type="button" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition">
+                        ذخیره و اعمال ضرایب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال راهنما و اتصال به گوگل شیت (دیتابیس رایگان و همگانی برای GitHub Pages) -->
+    <div id="cloud-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <div>
+                    <h3 class="text-base font-extrabold text-slate-900">اتصال به گوگل شیت (دیتابیس ابری رایگان)</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">با این اتصال، هر ملکی ثبت شود در گوگل شیت ذخیره شده و برای همه کاربران از هر IP نمایش داده می‌شود.</p>
+                </div>
+                <button id="btn-close-cloud" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5 text-xs sm:text-sm">
+                <!-- فرم وارد کردن لینک Web App -->
+                <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <label for="input-sheet-url" class="text-xs font-bold text-sky-900">آدرس Web App گوگل شیت (لینک پایان یافته با /exec):</label>
+                        <span id="cloud-modal-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-slate-600">متصل نیست</span>
+                    </div>
+                    <input id="input-sheet-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-sky-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-500">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button id="btn-connect-sheet" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 transition">
+                            اتصال و تست گوگل شیت
+                        </button>
+                        <button id="btn-disconnect-sheet" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-rose-600 bg-white border border-rose-200 hover:bg-rose-50 transition hidden">
+                            قطع اتصال
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-sky-900/90 leading-relaxed">
+                        <strong>نکته مهم برای GitHub Pages:</strong> پس از تست موفق در همین پنجره، همان لینک را داخل کد همین فایل مقابل متغیر <code class="bg-white px-1.5 py-0.5 rounded font-mono text-sky-950 border border-sky-200" dir="ltr">GOOGLE_SHEETS_WEB_APP_URL</code> بگذارید تا هر کاربری از هر گوشی و IP وارد سایت گیت‌هاب شما شد، به‌طور خودکار به گوگل شیت وصل باشد.
+                    </p>
+                </div>
+
+                <!-- راهنمای ۵ مرحله‌ای -->
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm">مراحل راه‌اندازی رایگان در ۵ دقیقه:</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-600 leading-relaxed bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <li>وارد <strong class="text-slate-800">sheets.google.com</strong> شوید و یک فایل جدید (Blank spreadsheet) بسازید (مثلاً با نام «ترازملک»).</li>
+                        <li>از منوی بالا وارد <strong class="text-slate-800">Extensions &gt; Apps Script</strong> شوید.</li>
+                        <li>کد پیش‌فرض داخل صفحه را پاک کنید و کد زیر را با دکمه «کپی کد اسکریپت» کپی کرده و آنجا پیست و ذخیره (Ctrl+S) کنید.</li>
+                        <li>دکمه آبی <strong class="text-slate-800">Deploy &gt; New deployment</strong> را بزنید؛ نوع آن را روی <strong class="text-slate-800">Web app</strong> بگذارید، گزینه <em>Execute as</em> را روی <strong class="text-slate-800">Me</strong> و گزینه <em>Who has access</em> را روی <strong class="text-slate-800">Anyone</strong> تنظیم کرده و <strong class="text-slate-800">Deploy</strong> بزنید (در صفحه تایید دسترسی گوگل، روی Advanced و سپس Go to ... کلیک کنید و Allow بزنید).</li>
+                        <li>لینک ساخته‌شده (<span dir="ltr" class="font-mono">Web app URL</span>) را کپی کرده و در کادر بالا وارد کنید.</li>
+                    </ol>
+                </div>
+
+                <!-- کد آماده Google Apps Script -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-800">کد آماده Google Apps Script (ایمن در برابر هم‌زمانی کاربران):</span>
+                        <button id="btn-copy-apps-script" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+                            <span>کپی کد اسکریپت</span>
+                        </button>
+                    </div>
+                    <textarea id="apps-script-code" readonly rows="10" dir="ltr" class="w-full rounded-2xl border border-slate-300 bg-slate-900 text-emerald-300 font-mono text-[11px] p-3.5 focus:outline-none leading-relaxed"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- کانتینر پیام‌های اعلان (Toast) -->
+    <div id="toast-container" class="fixed bottom-5 left-5 right-5 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- اسکریپت اصلی برنامه -->
+    <script>
+        'use strict';
+
+        // =========================================================================
+        // تنظیمات ثابت و لینک دائمی گوگل شیت برای انتشار روی GitHub Pages
+        // =========================================================================
+        const CURRENT_SHAMSI_YEAR = 1405;
+
+        /**
+         * پس از ساخت Web App در Google Apps Script، لینک خروجی (/exec) را داخل
+         * گیومه زیر قرار دهید تا همه کاربران از هر IP به‌صورت خودکار متصل شوند:
+         */
+        const GOOGLE_SHEETS_WEB_APP_URL = '';
+
+        const LOCAL_STORAGE_ITEMS_KEY = 'taraz_melk_items_v1';
+        const LOCAL_STORAGE_WEIGHTS_KEY = 'taraz_melk_weights_v1';
+        const LOCAL_STORAGE_SHEET_URL_KEY = 'taraz_melk_sheet_url_v1';
+
+        // ضرایب پیش‌فرض مطابق عرف بازار مسکن ایران (همه مقادیر به درصد)
+        const DEFAULT_WEIGHTS = {
+            floorNoElevator: {
+                '0': -6,    // همکف بدون آسانسور
+                '1': -2,    // طبقه اول (بهترین طبقه در ساختمان بی‌آسانسور)
+                '2': -8,    // طبقه دوم بدون آسانسور
+                '3': -15,   // طبقه سوم بدون آسانسور
+                '4': -24,   // طبقه چهارم بدون آسانسور (افت شدید قیمت در بازار ایران)
+                '5+': -32   // طبقه پنجم به بالا بدون آسانسور
+            },
+            floorWithElevator: {
+                '0': -7,    // همکف در ساختمان آسانسوردار
+                '1': -2,    // طبقه اول با آسانسور (معمولاً کمی ارزان‌تر از طبقات بالا)
+                '2': 0,     // طبقه دوم با آسانسور (معیار پایه)
+                '3': 2,     // طبقه سوم با آسانسور
+                '4': 4,     // طبقه چهارم با آسانسور (نور بهتر و محبوب‌تر از طبقه اول)
+                '5+': 6     // طبقه پنجم به بالا با آسانسور (ویو و آرامش بیشتر)
+            },
+            parking: {
+                standard: 0,  // پارکینگ سندی استاندارد (پایه)
+                tandem: -4,   // پارکینگ مزاحم یا غیرمسقف
+                none: -10     // بدون پارکینگ
+            },
+            storage: {
+                yes: 0,       // دارای انباری (پایه)
+                no: -3        // بدون انباری
+            },
+            balcony: {
+                large: 1.5,   // تراس بزرگ و قابل چیدمان
+                standard: 0,  // تراس معمولی (پایه)
+                none: -1.5    // بدون تراس (تاثیر اندک)
+            },
+            age: {
+                perYear: -1.2,      // افت قیمت به ازای هر سال سن بنا
+                maxDepreciation: -28, // سقف افت ناشی از سن بنا
+                renovationBonus: 5  // جبران بخشی از افت برای واحدهای بازسازی کامل
+            },
+            location: {
+                excellent: 12, // محلیت عالی / لوکیشن برند و دنج
+                good: 6,       // محلیت خوب و دسترسی مناسب
+                average: 0,    // محلیت متوسط و استاندارد (پایه)
+                weak: -10      // محلیت ضعیف / کوچه تنگ یا بافت فرسوده
+            }
+        };
+
+        const FLOOR_OPTIONS = [
+            { value: '0', label: 'همکف' },
+            { value: '1', label: 'طبقه ۱' },
+            { value: '2', label: 'طبقه ۲' },
+            { value: '3', label: 'طبقه ۳' },
+            { value: '4', label: 'طبقه ۴' },
+            { value: '5+', label: 'طبقه ۵+' }
+        ];
+
+        const LOCATION_OPTIONS = [
+            { value: 'excellent', label: 'عالی (برند/دنج)' },
+            { value: 'good', label: 'خوب و مناسب' },
+            { value: 'average', label: 'متوسط (معیار)' },
+            { value: 'weak', label: 'ضعیف / فرعی تنگ' }
+        ];
+
+        // کد آماده Google Apps Script برای کپی آسان داخل پنجره «اتصال به گوگل شیت»
+        const GOOGLE_APPS_SCRIPT_TEMPLATE = [
+            'const PROP_SHEET_NAME = "Properties";',
+            'const SETTINGS_SHEET_NAME = "Settings";',
+            'const PROP_HEADERS = ["id","title","neighborhood","totalMillions","area","hasElevator","floor","parking","storage","balcony","year","renovated","location","createdAt"];',
+            '',
+            'function getOrCreateSheet_(ss, name, headers) {',
+            '  let sheet = ss.getSheetByName(name);',
+            '  if (!sheet) {',
+            '    sheet = ss.insertSheet(name);',
+            '  }',
+            '  if (sheet.getLastRow() === 0) {',
+            '    sheet.appendRow(headers);',
+            '  }',
+            '  return sheet;',
+            '}',
+            '',
+            'function toBool_(val) {',
+            '  return val === true || String(val).toLowerCase() === "true";',
+            '}',
+            '',
+            'function readAllItems_(sheet) {',
+            '  const lastRow = sheet.getLastRow();',
+            '  if (lastRow < 2) return [];',
+            '  const rows = sheet.getRange(2, 1, lastRow - 1, PROP_HEADERS.length).getValues();',
+            '  return rows.filter(r => String(r[0]).trim() !== "").map(r => ({',
+            '    id: String(r[0]),',
+            '    title: String(r[1] || ""),',
+            '    neighborhood: String(r[2] || ""),',
+            '    totalMillions: Number(r[3]) || 0,',
+            '    area: Number(r[4]) || 0,',
+            '    hasElevator: toBool_(r[5]),',
+            '    floor: String(r[6] || "2"),',
+            '    parking: String(r[7] || "standard"),',
+            '    storage: String(r[8] || "yes"),',
+            '    balcony: String(r[9] || "standard"),',
+            '    year: Number(r[10]) || 1403,',
+            '    renovated: toBool_(r[11]),',
+            '    location: String(r[12] || "average"),',
+            '    createdAt: Number(r[13]) || Date.now()',
+            '  }));',
+            '}',
+            '',
+            'function readWeights_(sheet) {',
+            '  const lastRow = sheet.getLastRow();',
+            '  if (lastRow < 2) return null;',
+            '  const rows = sheet.getRange(2, 1, lastRow - 1, 2).getValues();',
+            '  for (let i = 0; i < rows.length; i++) {',
+            '    if (rows[i][0] === "market_weights" && rows[i][1]) {',
+            '      try { return JSON.parse(rows[i][1]); } catch (e) { return null; }',
+            '    }',
+            '  }',
+            '  return null;',
+            '}',
+            '',
+            'function jsonResponse_(obj) {',
+            '  return ContentService.createTextOutput(JSON.stringify(obj))',
+            '    .setMimeType(ContentService.MimeType.JSON);',
+            '}',
+            '',
+            'function itemToRow_(item) {',
+            '  const id = item.id || ("p_" + Date.now() + "_" + Math.floor(Math.random() * 100000));',
+            '  return [',
+            '    id,',
+            '    item.title || "",',
+            '    item.neighborhood || "",',
+            '    Number(item.totalMillions) || 0,',
+            '    Number(item.area) || 0,',
+            '    Boolean(item.hasElevator),',
+            '    String(item.floor || "2"),',
+            '    String(item.parking || "standard"),',
+            '    String(item.storage || "yes"),',
+            '    String(item.balcony || "standard"),',
+            '    Number(item.year) || 1403,',
+            '    Boolean(item.renovated),',
+            '    String(item.location || "average"),',
+            '    Number(item.createdAt) || Date.now()',
+            '  ];',
+            '}',
+            '',
+            'function doGet(e) {',
+            '  try {',
+            '    const ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '    const propSheet = getOrCreateSheet_(ss, PROP_SHEET_NAME, PROP_HEADERS);',
+            '    const setSheet = getOrCreateSheet_(ss, SETTINGS_SHEET_NAME, ["key", "value"]);',
+            '    return jsonResponse_({',
+            '      ok: true,',
+            '      items: readAllItems_(propSheet),',
+            '      weights: readWeights_(setSheet)',
+            '    });',
+            '  } catch (err) {',
+            '    return jsonResponse_({ ok: false, error: err.message });',
+            '  }',
+            '}',
+            '',
+            'function doPost(e) {',
+            '  const lock = LockService.getScriptLock();',
+            '  try {',
+            '    lock.waitLock(10000);',
+            '    const payload = JSON.parse(e.postData.contents);',
+            '    const ss = SpreadsheetApp.getActiveSpreadsheet();',
+            '    const propSheet = getOrCreateSheet_(ss, PROP_SHEET_NAME, PROP_HEADERS);',
+            '    const setSheet = getOrCreateSheet_(ss, SETTINGS_SHEET_NAME, ["key", "value"]);',
+            '',
+            '    if (payload.action === "add" && payload.item) {',
+            '      const row = itemToRow_(payload.item);',
+            '      propSheet.appendRow(row);',
+            '      return jsonResponse_({ ok: true, id: row[0], items: readAllItems_(propSheet) });',
+            '    }',
+            '',
+            '    if (payload.action === "addBatch" && Array.isArray(payload.items)) {',
+            '      const rows = payload.items.map(itemToRow_);',
+            '      if (rows.length > 0) {',
+            '        propSheet.getRange(propSheet.getLastRow() + 1, 1, rows.length, PROP_HEADERS.length).setValues(rows);',
+            '      }',
+            '      return jsonResponse_({ ok: true, items: readAllItems_(propSheet) });',
+            '    }',
+            '',
+            '    if (payload.action === "delete" && payload.id) {',
+            '      const lastRow = propSheet.getLastRow();',
+            '      if (lastRow >= 2) {',
+            '        const ids = propSheet.getRange(2, 1, lastRow - 1, 1).getValues();',
+            '        for (let i = ids.length - 1; i >= 0; i--) {',
+            '          if (String(ids[i][0]) === String(payload.id)) {',
+            '            propSheet.deleteRow(i + 2);',
+            '            break;',
+            '          }',
+            '        }',
+            '      }',
+            '      return jsonResponse_({ ok: true, items: readAllItems_(propSheet) });',
+            '    }',
+            '',
+            '    if (payload.action === "clear") {',
+            '      const lastRow = propSheet.getLastRow();',
+            '      if (lastRow >= 2) {',
+            '        propSheet.deleteRows(2, lastRow - 1);',
+            '      }',
+            '      return jsonResponse_({ ok: true, items: [] });',
+            '    }',
+            '',
+            '    if (payload.action === "saveWeights" && payload.weights) {',
+            '      const serialized = JSON.stringify(payload.weights);',
+            '      const lastRow = setSheet.getLastRow();',
+            '      let foundRow = -1;',
+            '      if (lastRow >= 2) {',
+            '        const keys = setSheet.getRange(2, 1, lastRow - 1, 1).getValues();',
+            '        for (let i = 0; i < keys.length; i++) {',
+            '          if (keys[i][0] === "market_weights") { foundRow = i + 2; break; }',
+            '        }',
+            '      }',
+            '      if (foundRow > 0) {',
+            '        setSheet.getRange(foundRow, 2).setValue(serialized);',
+            '      } else {',
+            '        setSheet.appendRow(["market_weights", serialized]);',
+            '      }',
+            '      return jsonResponse_({ ok: true });',
+            '    }',
+            '',
+            '    return jsonResponse_({ ok: false, error: "Invalid action" });',
+            '  } catch (err) {',
+            '    return jsonResponse_({ ok: false, error: err.message });',
+            '  } finally {',
+            '    lock.releaseLock();',
+            '  }',
+            '}'
+        ].join('\n');
+
+        // =========================================================================
+        // وضعیت برنامه (Application State)
+        // =========================================================================
+        let weights = deepClone(DEFAULT_WEIGHTS);
+        let compareItems = [];
+
+        let formState = {
+            title: '',
+            neighborhood: '',
+            totalMillions: 6000,
+            area: 80,
+            hasElevator: true,
+            floor: '2',
+            parking: 'standard',
+            storage: 'yes',
+            balcony: 'standard',
+            year: 1403,
+            renovated: false,
+            location: 'average'
+        };
+
+        // وضعیت اتصال به گوگل شیت
+        let isSheetConnected = false;
+        let activeSheetUrl = '';
+        let sheetPollInterval = null;
+        let clearConfirmArmed = false;
+        let clearConfirmTimer = null;
+
+        // =========================================================================
+        // توابع کمکی فرمت و تبدیل اعداد فارسی/انگلیسی
+        // =========================================================================
+        function deepClone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function mergeWeights(saved) {
+            const base = deepClone(DEFAULT_WEIGHTS);
+            if (!saved || typeof saved !== 'object') return base;
+            Object.keys(base).forEach(group => {
+                if (saved[group] && typeof saved[group] === 'object') {
+                    Object.keys(base[group]).forEach(key => {
+                        const val = Number(saved[group][key]);
+                        if (Number.isFinite(val)) {
+                            base[group][key] = val;
+                        }
+                    });
+                }
+            });
+            return base;
+        }
+
+        /** تبدیل ارقام فارسی و عربی به انگلیسی جهت پارس عددی بی‌خطا */
+        function toEnglishDigits(str) {
+            return String(str || '')
+                .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+                .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+                .replace(/٬|,/g, '')
+                .replace(/٫/g, '.')
+                .trim();
+        }
+
+        function parseNumericInput(val, fallback = 0) {
+            const clean = toEnglishDigits(val);
+            const num = parseFloat(clean);
+            return Number.isFinite(num) ? num : fallback;
+        }
+
+        function formatPersianNum(num, decimals = 1) {
+            if (!Number.isFinite(num)) return '۰';
+            return num.toLocaleString('fa-IR', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        }
+
+        function formatSignedPercent(val) {
+            if (!Number.isFinite(val) || Math.abs(val) < 0.05) return '۰٪';
+            const rounded = Math.round(val * 10) / 10;
+            const sign = rounded > 0 ? '+' : '−';
+            const absStr = Math.abs(rounded).toLocaleString('fa-IR', { maximumFractionDigits: 1 });
+            return `${sign}${absStr}٪`;
+        }
+
+        function formatPriceWords(millions) {
+            if (!Number.isFinite(millions) || millions <= 0) return 'قیمت معتبر وارد کنید';
+            const billions = Math.floor(millions / 1000);
+            const remMillions = Math.round(millions % 1000);
+            if (billions > 0 && remMillions > 0) {
+                return `${billions.toLocaleString('fa-IR')} میلیارد و ${remMillions.toLocaleString('fa-IR')} میلیون تومان`;
+            }
+            if (billions > 0) {
+                return `${billions.toLocaleString('fa-IR')} میلیارد تومان`;
+            }
+            return `${Math.round(millions).toLocaleString('fa-IR')} میلیون تومان`;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = String(text || '');
+            return div.innerHTML;
+        }
+
+        // =========================================================================
+        // اعلان‌های Toast (جایگزین ایمن برای alert)
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-rose-900 text-white border-rose-700',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function updateSyncBadge(status, label) {
+            const badge = document.getElementById('sync-status-badge');
+            const dot = document.getElementById('sync-status-dot');
+            const text = document.getElementById('sync-status-text');
+            if (!badge || !dot || !text) return;
+
+            text.textContent = label;
+            if (status === 'connected') {
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0 self-start sm:self-center';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+            } else if (status === 'connecting') {
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 border border-sky-300 shrink-0 self-start sm:self-center';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-500 animate-ping';
+            } else if (status === 'offline') {
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 shrink-0 self-start sm:self-center';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+            } else {
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 shrink-0 self-start sm:self-center';
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+            }
+        }
+
+        // =========================================================================
+        // موتور محاسبه قیمت تراز شده (منطق بازار مسکن ایران)
+        // =========================================================================
+        function evaluateProperty(item, currentWeights = weights) {
+            const totalMillions = Math.max(0, Number(item.totalMillions) || 0);
+            const area = Math.max(1, Number(item.area) || 1);
+            const rawPricePerMeter = totalMillions / area;
+
+            // ۱. تاثیر طبقه و آسانسور
+            const floorMap = item.hasElevator
+                ? currentWeights.floorWithElevator
+                : currentWeights.floorNoElevator;
+            const floorImpact = Number(floorMap[item.floor] ?? 0);
+            const floorLabelObj = FLOOR_OPTIONS.find(f => f.value === String(item.floor));
+            const floorName = floorLabelObj ? floorLabelObj.label : `طبقه ${item.floor}`;
+            const floorDesc = `${floorName} (${item.hasElevator ? 'با آسانسور' : 'بدون آسانسور'})`;
+
+            // ۲. تاثیر پارکینگ
+            const parkingImpact = Number(currentWeights.parking[item.parking] ?? 0);
+            const parkingNames = {
+                standard: 'پارکینگ سندی استاندارد',
+                tandem: 'پارکینگ مزاحم / غیرمسقف',
+                none: 'بدون پارکینگ'
+            };
+
+            // ۳. تاثیر انباری
+            const storageImpact = Number(currentWeights.storage[item.storage] ?? 0);
+            const storageName = item.storage === 'yes' ? 'دارای انباری' : 'بدون انباری';
+
+            // ۴. تاثیر تراس
+            const balconyImpact = Number(currentWeights.balcony[item.balcony] ?? 0);
+            const balconyNames = {
+                large: 'تراس بزرگ قابل چیدمان',
+                standard: 'تراس معمولی',
+                none: 'بدون تراس'
+            };
+
+            // ۵. تاثیر سال ساخت و بازسازی
+            const buildYear = Math.min(CURRENT_SHAMSI_YEAR, Math.max(1340, Number(item.year) || CURRENT_SHAMSI_YEAR));
+            const ageYears = Math.max(0, CURRENT_SHAMSI_YEAR - buildYear);
+            let ageImpact = Math.max(currentWeights.age.maxDepreciation, ageYears * currentWeights.age.perYear);
+            let ageDesc = ageYears === 0 ? `نوساز (${buildYear})` : `${ageYears} سال ساخت (${buildYear})`;
+
+            if (item.renovated && ageYears >= 4) {
+                const bonus = Math.min(Math.abs(ageImpact) * 0.65, currentWeights.age.renovationBonus);
+                ageImpact = Math.min(0, ageImpact + bonus);
+                ageDesc += ' + بازسازی کامل';
+            }
+            ageImpact = Math.round(ageImpact * 10) / 10;
+
+            // ۶. تاثیر محلیت و دسترسی
+            const locationImpact = Number(currentWeights.location[item.location] ?? 0);
+            const locObj = LOCATION_OPTIONS.find(l => l.value === item.location);
+            const locName = locObj ? `محلیت ${locObj.label}` : 'محلیت متوسط';
+
+            // جمع کل درصدها و محاسبه ضریب کیفی
+            const totalImpactPct = Math.round((floorImpact + parkingImpact + storageImpact + balconyImpact + ageImpact + locationImpact) * 10) / 10;
+
+            // کف ایمن برای جلوگیری از تقسیم بر صفر یا عدد منفی
+            const qualityFactor = Math.max(0.42, 1 + totalImpactPct / 100);
+
+            // قیمت تراز شده هر متر = قیمت خام / ضریب کیفی
+            // (وقتی ویژگی‌ها ضعیف‌تر از پایه هستند، ضریب < 1 است و قیمت تراز شده بالاتر نشان داده می‌شود تا ارزش واقعی مشخص شود)
+            const normalizedPricePerMeter = rawPricePerMeter / qualityFactor;
+            const normalizedTotalMillions = normalizedPricePerMeter * area;
+            const diffPerMeter = normalizedPricePerMeter - rawPricePerMeter;
+
+            const breakdown = [
+                { key: 'floor', title: 'طبقه و آسانسور', detail: floorDesc, impact: floorImpact },
+                { key: 'parking', title: 'پارکینگ', detail: parkingNames[item.parking] || '', impact: parkingImpact },
+                { key: 'storage', title: 'انباری', detail: storageName, impact: storageImpact },
+                { key: 'balcony', title: 'تراس / بالکن', detail: balconyNames[item.balcony] || '', impact: balconyImpact },
+                { key: 'age', title: 'سن بنا و بازسازی', detail: ageDesc, impact: ageImpact },
+                { key: 'location', title: 'محلیت و دسترسی', detail: locName, impact: locationImpact }
+            ];
+
+            return {
+                rawPricePerMeter,
+                normalizedPricePerMeter,
+                normalizedTotalMillions,
+                diffPerMeter,
+                totalImpactPct,
+                qualityFactor,
+                ageYears,
+                floorImpact,
+                breakdown
+            };
+        }
+
+        // =========================================================================
+        // ذخیره‌سازی محلی + همگام‌سازی با گوگل شیت
+        // =========================================================================
+        function loadFromLocalStorage() {
+            try {
+                const rawItems = localStorage.getItem(LOCAL_STORAGE_ITEMS_KEY);
+                if (rawItems) {
+                    const parsed = JSON.parse(rawItems);
+                    if (Array.isArray(parsed)) compareItems = parsed;
+                }
+                const rawWeights = localStorage.getItem(LOCAL_STORAGE_WEIGHTS_KEY);
+                if (rawWeights) {
+                    weights = mergeWeights(JSON.parse(rawWeights));
+                }
+            } catch (err) {
+                console.warn('خطا در خواندن حافظه محلی:', err);
+            }
+        }
+
+        function saveItemsToLocalStorage() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(compareItems));
+            } catch (err) {
+                console.warn('خطا در ذخیره لیست در حافظه محلی:', err);
+            }
+        }
+
+        function saveWeightsToLocalStorage() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_WEIGHTS_KEY, JSON.stringify(weights));
+            } catch (err) {
+                console.warn('خطا در ذخیره ضرایب در حافظه محلی:', err);
+            }
+        }
+
+        function getConfiguredSheetUrl() {
+            if (GOOGLE_SHEETS_WEB_APP_URL && GOOGLE_SHEETS_WEB_APP_URL.trim()) {
+                return GOOGLE_SHEETS_WEB_APP_URL.trim();
+            }
+            try {
+                return (localStorage.getItem(LOCAL_STORAGE_SHEET_URL_KEY) || '').trim();
+            } catch (err) {
+                return '';
+            }
+        }
+
+        async function fetchFromGoogleSheet(url, silent = false) {
+            const sep = url.includes('?') ? '&' : '?';
+            const res = await fetch(`${url}${sep}t=${Date.now()}`, {
+                method: 'GET',
+                redirect: 'follow'
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (!data || !data.ok) {
+                throw new Error(data?.error || 'پاسخ نامعتبر از گوگل شیت');
+            }
+            if (Array.isArray(data.items)) {
+                compareItems = data.items;
+            }
+            if (data.weights) {
+                weights = mergeWeights(data.weights);
+            }
+            updateUI();
+            renderCompareList();
+
+            if (!silent) {
+                updateSyncBadge('connected', 'متصل به گوگل شیت (همگانی برای همه IPها)');
+            }
+            return data;
+        }
+
+        async function postToGoogleSheet(url, payload) {
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload),
+                redirect: 'follow'
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (!data || !data.ok) {
+                throw new Error(data?.error || 'خطا در ذخیره اطلاعات در گوگل شیت');
+            }
+            if (Array.isArray(data.items)) {
+                compareItems = data.items;
+                renderCompareList();
+            }
+            return data;
+        }
+
+        async function connectGoogleSheet(url, showSuccessToast = false) {
+            const cleanUrl = (url || '').trim();
+            if (!cleanUrl.startsWith('https://script.google.com/')) {
+                throw new Error('لینک باید با https://script.google.com/ شروع شود.');
+            }
+            updateSyncBadge('connecting', 'در حال اتصال به گوگل شیت...');
+            await fetchFromGoogleSheet(cleanUrl);
+
+            activeSheetUrl = cleanUrl;
+            isSheetConnected = true;
+
+            const refreshBtn = document.getElementById('btn-refresh-list');
+            if (refreshBtn) refreshBtn.classList.remove('hidden');
+
+            if (sheetPollInterval) clearInterval(sheetPollInterval);
+            sheetPollInterval = setInterval(() => {
+                if (isSheetConnected && activeSheetUrl && document.visibilityState === 'visible') {
+                    fetchFromGoogleSheet(activeSheetUrl, true).catch(() => {});
+                }
+            }, 30000);
+
+            if (showSuccessToast) {
+                showToast('اتصال به گوگل شیت با موفقیت برقرار شد!');
+            }
+        }
+
+        async function initStorage() {
+            loadFromLocalStorage();
+            const configuredUrl = getConfiguredSheetUrl();
+            if (configuredUrl) {
+                try {
+                    await connectGoogleSheet(configuredUrl, false);
+                    return;
+                } catch (err) {
+                    console.error('خطا در اتصال خودکار به گوگل شیت:', err);
+                    isSheetConnected = false;
+                    activeSheetUrl = '';
+                    updateSyncBadge('offline', 'خطا در اتصال به گوگل شیت (حالت محلی فعال است)');
+                    showToast('اتصال به گوگل شیت برقرار نشد؛ لطفاً تنظیمات اتصال را بررسی کنید.', 'error');
+                }
+            } else {
+                updateSyncBadge('local', 'حالت محلی (برای عمومی‌سازی به گوگل شیت وصل شوید)');
+            }
+            updateUI();
+            renderCompareList();
+        }
+
+        async function addPropertyToStore(itemData) {
+            if (isSheetConnected && activeSheetUrl) {
+                await postToGoogleSheet(activeSheetUrl, {
+                    action: 'add',
+                    item: { ...itemData, createdAt: Date.now() }
+                });
+            } else {
+                compareItems.push({
+                    id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+                    createdAt: Date.now(),
+                    ...itemData
+                });
+                saveItemsToLocalStorage();
+                renderCompareList();
+            }
+        }
+
+        async function addBatchPropertiesToStore(itemsArray) {
+            if (isSheetConnected && activeSheetUrl) {
+                await postToGoogleSheet(activeSheetUrl, {
+                    action: 'addBatch',
+                    items: itemsArray.map(it => ({ ...it, createdAt: Date.now() }))
+                });
+            } else {
+                itemsArray.forEach((it, idx) => {
+                    compareItems.push({
+                        id: 'p_' + (Date.now() + idx) + '_' + Math.floor(Math.random() * 10000),
+                        createdAt: Date.now() + idx,
+                        ...it
+                    });
+                });
+                saveItemsToLocalStorage();
+                renderCompareList();
+            }
+        }
+
+        async function deletePropertyFromStore(id) {
+            if (isSheetConnected && activeSheetUrl) {
+                await postToGoogleSheet(activeSheetUrl, { action: 'delete', id });
+            } else {
+                compareItems = compareItems.filter(item => String(item.id) !== String(id));
+                saveItemsToLocalStorage();
+                renderCompareList();
+            }
+        }
+
+        async function clearAllPropertiesFromStore() {
+            if (isSheetConnected && activeSheetUrl) {
+                await postToGoogleSheet(activeSheetUrl, { action: 'clear' });
+            } else {
+                compareItems = [];
+                saveItemsToLocalStorage();
+                renderCompareList();
+            }
+        }
+
+        async function saveWeightsToStore(newWeights) {
+            weights = mergeWeights(newWeights);
+            saveWeightsToLocalStorage();
+            if (isSheetConnected && activeSheetUrl) {
+                await postToGoogleSheet(activeSheetUrl, { action: 'saveWeights', weights });
+            }
+        }
+
+        // =========================================================================
+        // رندر رابط کاربری (UI Rendering)
+        // =========================================================================
+        function renderElevatorAndFloorButtons() {
+            // دکمه‌های آسانسور
+            document.querySelectorAll('.elevator-btn').forEach(btn => {
+                const isYes = btn.dataset.elevator === 'true';
+                const active = formState.hasElevator === isYes;
+                if (active) {
+                    btn.className = isYes
+                        ? 'elevator-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-emerald-600 bg-emerald-600 text-white shadow-sm transition'
+                        : 'elevator-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-amber-600 bg-amber-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'elevator-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 transition';
+                }
+            });
+
+            // دکمه‌های طبقه با نمایش درصد تاثیر هر طبقه
+            const floorContainer = document.getElementById('floor-buttons');
+            if (!floorContainer) return;
+            const floorMap = formState.hasElevator ? weights.floorWithElevator : weights.floorNoElevator;
+
+            floorContainer.innerHTML = FLOOR_OPTIONS.map(opt => {
+                const active = String(formState.floor) === opt.value;
+                const pct = Number(floorMap[opt.value] ?? 0);
+                const pctText = formatSignedPercent(pct);
+                const pctColor = active
+                    ? 'text-emerald-100'
+                    : pct > 0 ? 'text-emerald-600' : pct < 0 ? 'text-rose-600' : 'text-slate-400';
+
+                return `
+                    <button type="button" data-floor="${opt.value}" class="floor-btn flex flex-col items-center justify-center py-2 px-1.5 rounded-xl border transition ${
+                        active
+                            ? 'bg-slate-900 border-slate-900 text-white shadow-md'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400 hover:bg-slate-50'
+                    }">
+                        <span class="text-xs font-extrabold">${opt.label}</span>
+                        <span class="text-[10px] font-bold mt-0.5 tabular-nums ${pctColor}">${pctText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            floorContainer.querySelectorAll('.floor-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    formState.floor = btn.dataset.floor;
+                    updateUI();
+                });
+            });
+        }
+
+        function renderLocationButtons() {
+            const locContainer = document.getElementById('location-buttons');
+            if (!locContainer) return;
+
+            locContainer.innerHTML = LOCATION_OPTIONS.map(opt => {
+                const active = formState.location === opt.value;
+                const pct = Number(weights.location[opt.value] ?? 0);
+                const pctText = formatSignedPercent(pct);
+                return `
+                    <button type="button" data-location="${opt.value}" class="location-btn flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl border text-right transition ${
+                        active
+                            ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-300'
+                    }">
+                        <span class="text-[11px] sm:text-xs font-bold truncate">${opt.label}</span>
+                        <span class="text-[10px] font-extrabold tabular-nums shrink-0 ${active ? 'text-emerald-100' : pct > 0 ? 'text-emerald-600' : pct < 0 ? 'text-rose-600' : 'text-slate-400'}">${pctText}</span>
+                    </button>
+                `;
+            }).join('');
+
+            locContainer.querySelectorAll('.location-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    formState.location = btn.dataset.location;
+                    updateUI();
+                });
+            });
+        }
+
+        function updateUI() {
+            renderElevatorAndFloorButtons();
+            renderLocationButtons();
+
+            const result = evaluateProperty(formState, weights);
+
+            // راهنماهای زیر فیلدها
+            document.getElementById('price-words-hint').textContent = formatPriceWords(formState.totalMillions);
+            document.getElementById('raw-ppm-inline').textContent = `متری ${formatPersianNum(result.rawPricePerMeter, 1)} میلیون`;
+            document.getElementById('building-age-hint').textContent = result.ageYears === 0 ? 'نوساز' : `${result.ageYears.toLocaleString('fa-IR')} سال ساخت`;
+
+            // بج اثر طبقه
+            const floorBadge = document.getElementById('floor-elevator-badge');
+            floorBadge.textContent = `اثر طبقه: ${formatSignedPercent(result.floorImpact)}`;
+            if (result.floorImpact > 0) {
+                floorBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 tabular-nums';
+            } else if (result.floorImpact < 0) {
+                floorBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 tabular-nums';
+            } else {
+                floorBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 tabular-nums';
+            }
+
+            // نتایج اصلی کارت تیره
+            document.getElementById('res-normalized-ppm').textContent = formatPersianNum(result.normalizedPricePerMeter, 1);
+            document.getElementById('res-raw-ppm').textContent = `${formatPersianNum(result.rawPricePerMeter, 1)} م`;
+
+            const diffEl = document.getElementById('res-diff-ppm');
+            const absDiff = Math.abs(result.diffPerMeter);
+            if (Math.abs(result.diffPerMeter) < 0.05) {
+                diffEl.textContent = '۰.۰ م';
+                diffEl.className = 'text-base sm:text-lg font-extrabold tabular-nums text-slate-200 mt-0.5';
+            } else if (result.diffPerMeter > 0) {
+                diffEl.textContent = `+${formatPersianNum(absDiff, 1)} م گران‌تر`;
+                diffEl.className = 'text-base sm:text-lg font-extrabold tabular-nums text-rose-300 mt-0.5';
+            } else {
+                diffEl.textContent = `−${formatPersianNum(absDiff, 1)} م به‌صرفه‌تر`;
+                diffEl.className = 'text-base sm:text-lg font-extrabold tabular-nums text-emerald-300 mt-0.5';
+            }
+
+            // شاخص کیفی
+            const scorePct = Math.round(result.qualityFactor * 100);
+            const pillEl = document.getElementById('quality-score-pill');
+            pillEl.textContent = `شاخص کیفی: ${scorePct.toLocaleString('fa-IR')}٪`;
+            if (result.totalImpactPct >= 2) {
+                pillEl.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 tabular-nums';
+            } else if (result.totalImpactPct <= -10) {
+                pillEl.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 tabular-nums';
+            } else {
+                pillEl.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30 tabular-nums';
+            }
+
+            document.getElementById('res-total-impact-pct').textContent = formatSignedPercent(result.totalImpactPct);
+
+            // نوار پیشرفت (بازه‌ی ۵۰٪ تا ۱۳۰٪ نگاشت به ۵٪ تا ۱۰۰٪)
+            const barWidth = Math.max(6, Math.min(100, ((scorePct - 50) / 80) * 100));
+            const barEl = document.getElementById('res-quality-bar');
+            barEl.style.width = `${barWidth}%`;
+            if (result.totalImpactPct >= 0) {
+                barEl.className = 'h-full bg-gradient-to-l from-emerald-400 to-teal-500 rounded-full transition-all duration-300';
+            } else if (result.totalImpactPct > -15) {
+                barEl.className = 'h-full bg-gradient-to-l from-amber-400 to-orange-500 rounded-full transition-all duration-300';
+            } else {
+                barEl.className = 'h-full bg-gradient-to-l from-rose-400 to-red-500 rounded-full transition-all duration-300';
+            }
+
+            // متن تفسیری هوشمند
+            const interpEl = document.getElementById('res-interpretation');
+            if (result.totalImpactPct < -18) {
+                interpEl.textContent = `به دلیل افت شدید ویژگی‌ها (${formatSignedPercent(result.totalImpactPct)})، قیمت ظاهری پایین‌تر به نظر می‌رسد اما در واقع معادل خرید واحد استاندارد به قیمت متری ${formatPersianNum(result.normalizedPricePerMeter, 1)} میلیون است.`;
+            } else if (result.totalImpactPct < -2) {
+                interpEl.textContent = `مجموع کاستی‌های این ملک (${formatSignedPercent(result.totalImpactPct)}) باعث می‌شود قیمت واقعی (تراز شده) آن متری ${formatPersianNum(result.diffPerMeter, 1)} میلیون بالاتر از قیمت اعلامی باشد.`;
+            } else if (result.totalImpactPct > 2) {
+                interpEl.textContent = `امکانات و شرایط این واحد بالاتر از سطح استاندارد است (${formatSignedPercent(result.totalImpactPct)})؛ در نتیجه قیمت تراز شده آن متری ${formatPersianNum(absDiff, 1)} میلیون ارزنده‌تر از قیمت خام است.`;
+            } else {
+                interpEl.textContent = 'این واحد از نظر امکانات و شرایط تقریباً هم‌تراز با یک واحد استاندارد معیار در بازار است.';
+            }
+
+            // ریز تفکیک عوامل
+            const breakdownEl = document.getElementById('breakdown-list');
+            breakdownEl.innerHTML = result.breakdown.map(row => {
+                const badgeClass = row.impact > 0
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : row.impact < 0
+                        ? 'bg-rose-50 text-rose-700 border-rose-200'
+                        : 'bg-slate-50 text-slate-500 border-slate-200';
+                const tomanEffect = (result.rawPricePerMeter * row.impact) / 100;
+                const tomanHint = Math.abs(tomanEffect) >= 0.1
+                    ? `${tomanEffect > 0 ? '+' : '−'}${formatPersianNum(Math.abs(tomanEffect), 1)} م/متر`
+                    : 'خنثی';
+
+                return `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-800">${row.title}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${row.detail}</div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-[11px] text-slate-400 tabular-nums hidden sm:inline">${tomanHint}</span>
+                            <span class="px-2.5 py-0.5 rounded-lg border text-xs font-extrabold tabular-nums ${badgeClass}">${formatSignedPercent(row.impact)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCompareList() {
+            const emptyEl = document.getElementById('compare-empty');
+            const listEl = document.getElementById('compare-list');
+            const countBadge = document.getElementById('compare-count-badge');
+            const clearBtn = document.getElementById('btn-clear-compare');
+
+            countBadge.textContent = `${compareItems.length.toLocaleString('fa-IR')} ملک`;
+
+            if (!compareItems.length) {
+                emptyEl.classList.remove('hidden');
+                listEl.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                listEl.innerHTML = '';
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            listEl.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+
+            // ارزیابی و مرتب‌سازی از کمترین قیمت متری تراز شده (بهترین ارزش خرید)
+            const evaluated = compareItems
+                .map(item => ({ item, evalRes: evaluateProperty(item, weights) }))
+                .sort((a, b) => a.evalRes.normalizedPricePerMeter - b.evalRes.normalizedPricePerMeter);
+
+            const bestPpm = evaluated[0].evalRes.normalizedPricePerMeter;
+
+            listEl.innerHTML = evaluated.map((entry, idx) => {
+                const { item, evalRes } = entry;
+                const rank = idx + 1;
+                const isBest = rank === 1;
+                const pctAboveBest = bestPpm > 0
+                    ? ((evalRes.normalizedPricePerMeter - bestPpm) / bestPpm) * 100
+                    : 0;
+
+                const floorLabel = FLOOR_OPTIONS.find(f => f.value === String(item.floor))?.label || `طبقه ${item.floor}`;
+                const titleText = (item.title || '').trim() || `ملک شماره ${rank.toLocaleString('fa-IR')}`;
+                const neighborhoodText = (item.neighborhood || '').trim();
+
+                return `
+                    <article class="rounded-2xl border p-4 flex flex-col justify-between gap-4 transition ${
+                        isBest
+                            ? 'bg-emerald-50/50 border-emerald-400 ring-2 ring-emerald-500/20 shadow-md shadow-emerald-600/5'
+                            : 'bg-white border-slate-200 hover:border-slate-300 shadow-sm'
+                    }">
+                        <div class="space-y-3">
+                            <!-- هدر کارت -->
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-black tabular-nums ${
+                                            isBest ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'
+                                        }">${rank.toLocaleString('fa-IR')}</span>
+                                        <h3 class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(titleText)}</h3>
+                                    </div>
+                                    ${neighborhoodText ? `<p class="text-[11px] text-slate-500 mt-0.5 pr-7">${escapeHtml(neighborhoodText)}</p>` : ''}
+                                </div>
+
+                                ${isBest
+                                    ? '<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-600 text-white shrink-0">بهترین ارزش خرید</span>'
+                                    : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 shrink-0 tabular-nums">+${formatPersianNum(pctAboveBest, 1)}٪ گران‌تر از رتبه ۱</span>`
+                                }
+                            </div>
+
+                            <!-- ارقام کلیدی -->
+                            <div class="grid grid-cols-2 gap-2.5 bg-white/90 rounded-xl p-3 border border-slate-200/80">
+                                <div>
+                                    <div class="text-[10px] font-semibold text-slate-500">قیمت متری تراز شده</div>
+                                    <div class="text-base font-black tabular-nums ${isBest ? 'text-emerald-700' : 'text-slate-900'}">${formatPersianNum(evalRes.normalizedPricePerMeter, 1)} <span class="text-[11px] font-semibold">م</span></div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-semibold text-slate-500">قیمت متری خام</div>
+                                    <div class="text-sm font-bold tabular-nums text-slate-700">${formatPersianNum(evalRes.rawPricePerMeter, 1)} <span class="text-[11px] font-normal">م</span></div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-semibold text-slate-500">قیمت کل و زیربنا</div>
+                                    <div class="text-xs font-bold tabular-nums text-slate-700">${Number(item.totalMillions).toLocaleString('fa-IR')} م · ${Number(item.area).toLocaleString('fa-IR')} متر</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-semibold text-slate-500">ضریب کیفی کل</div>
+                                    <div class="text-xs font-extrabold tabular-nums ${evalRes.totalImpactPct >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatSignedPercent(evalRes.totalImpactPct)}</div>
+                                </div>
+                            </div>
+
+                            <!-- برچسب‌های ویژگی‌ها -->
+                            <div class="flex flex-wrap gap-1.5 text-[11px]">
+                                <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-semibold">${floorLabel} · ${item.hasElevator ? 'آسانسور دارد' : 'بی‌آسانسور'}</span>
+                                <span class="px-2 py-0.5 rounded-lg ${item.parking === 'none' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-700'} font-semibold">${
+                                    item.parking === 'standard' ? 'پارکینگ دارد' : item.parking === 'tandem' ? 'پارکینگ مزاحم' : 'بی‌پارکینگ'
+                                }</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-semibold">${item.storage === 'yes' ? 'انباری دارد' : 'بی‌انباری'}</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-semibold">ساخت ${Number(item.year).toLocaleString('fa-IR')}${item.renovated ? ' (بازسازی)' : ''}</span>
+                            </div>
+                        </div>
+
+                        <!-- دکمه‌های اقدام کارت -->
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                            <button type="button" data-load-id="${escapeHtml(item.id)}" class="btn-load-item text-xs font-bold text-sky-700 hover:text-sky-900 px-2.5 py-1.5 rounded-lg hover:bg-sky-50 transition">
+                                بررسی در فرم بالا
+                            </button>
+                            <button type="button" data-delete-id="${escapeHtml(item.id)}" class="btn-delete-item text-xs font-bold text-rose-600 hover:text-rose-800 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition">
+                                حذف
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // اتصال رویدادهای بارگذاری و حذف کارت‌ها
+            listEl.querySelectorAll('.btn-load-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = compareItems.find(i => String(i.id) === String(btn.dataset.loadId));
+                    if (target) {
+                        loadStateIntoForm(target);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        showToast('مشخصات ملک در فرم بالا بارگذاری شد.', 'info');
+                    }
+                });
+            });
+
+            listEl.querySelectorAll('.btn-delete-item').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    btn.disabled = true;
+                    try {
+                        await deletePropertyFromStore(btn.dataset.deleteId);
+                        showToast('ملک از لیست مقایسه حذف شد.', 'info');
+                    } catch (err) {
+                        console.error('خطا در حذف ملک:', err);
+                        showToast('خطا در حذف ملک.', 'error');
+                        btn.disabled = false;
+                    }
+                });
+            });
+        }
+
+        function loadStateIntoForm(data) {
+            formState = {
+                title: data.title || '',
+                neighborhood: data.neighborhood || '',
+                totalMillions: Number(data.totalMillions) || 6000,
+                area: Number(data.area) || 80,
+                hasElevator: Boolean(data.hasElevator),
+                floor: String(data.floor || '2'),
+                parking: String(data.parking || 'standard'),
+                storage: String(data.storage || 'yes'),
+                balcony: String(data.balcony || 'standard'),
+                year: Number(data.year) || 1403,
+                renovated: Boolean(data.renovated),
+                location: String(data.location || 'average')
+            };
+
+            document.getElementById('input-title').value = formState.title;
+            document.getElementById('input-neighborhood').value = formState.neighborhood;
+            document.getElementById('input-price').value = String(formState.totalMillions);
+            document.getElementById('input-area').value = String(formState.area);
+            document.getElementById('select-parking').value = formState.parking;
+            document.getElementById('select-storage').value = formState.storage;
+            document.getElementById('select-balcony').value = formState.balcony;
+            document.getElementById('input-year').value = String(formState.year);
+            document.getElementById('checkbox-renovated').checked = formState.renovated;
+
+            updateUI();
+        }
+
+        // =========================================================================
+        // مودال تنظیمات ضرایب بازار
+        // =========================================================================
+        function buildSettingsForm() {
+            const body = document.getElementById('settings-body');
+            if (!body) return;
+
+            const makeNumberRow = (group, key, label, value) => `
+                <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+                    <label class="text-xs font-semibold text-slate-700">${label}</label>
+                    <div class="flex items-center gap-1.5">
+                        <input type="number" step="0.5" data-w-group="${group}" data-w-key="${key}" value="${value}" dir="ltr" class="w-20 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
+                        <span class="text-xs text-slate-500 font-bold">٪</span>
+                    </div>
+                </div>
+            `;
+
+            body.innerHTML = `
+                <div class="space-y-2.5">
+                    <h4 class="font-extrabold text-slate-900">۱. طبقات در ساختمان «بدون آسانسور»</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${FLOOR_OPTIONS.map(f => makeNumberRow('floorNoElevator', f.value, `${f.label} (بی‌آسانسور)`, weights.floorNoElevator[f.value])).join('')}
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="font-extrabold text-slate-900">۲. طبقات در ساختمان «با آسانسور»</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${FLOOR_OPTIONS.map(f => makeNumberRow('floorWithElevator', f.value, `${f.label} (با آسانسور)`, weights.floorWithElevator[f.value])).join('')}
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="font-extrabold text-slate-900">۳. پارکینگ، انباری و تراس</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${makeNumberRow('parking', 'tandem', 'پارکینگ مزاحم / غیرمسقف', weights.parking.tandem)}
+                        ${makeNumberRow('parking', 'none', 'نداشتن پارکینگ', weights.parking.none)}
+                        ${makeNumberRow('storage', 'no', 'نداشتن انباری', weights.storage.no)}
+                        ${makeNumberRow('balcony', 'large', 'تراس بزرگ و قابل چیدمان', weights.balcony.large)}
+                        ${makeNumberRow('balcony', 'none', 'نداشتن تراس', weights.balcony.none)}
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="font-extrabold text-slate-900">۴. سن بنا و محلیت</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${makeNumberRow('age', 'perYear', 'افت به ازای هر سال سن بنا', weights.age.perYear)}
+                        ${makeNumberRow('age', 'maxDepreciation', 'حداکثر افت کل بابت سن بنا', weights.age.maxDepreciation)}
+                        ${makeNumberRow('age', 'renovationBonus', 'جبران افت بابت بازسازی کامل', weights.age.renovationBonus)}
+                        ${makeNumberRow('location', 'excellent', 'محلیت عالی (برند و دنج)', weights.location.excellent)}
+                        ${makeNumberRow('location', 'good', 'محلیت خوب و دسترسی مناسب', weights.location.good)}
+                        ${makeNumberRow('location', 'weak', 'محلیت ضعیف / کوچه تنگ', weights.location.weak)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openSettingsModal() {
+            buildSettingsForm();
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // مودال اتصال به گوگل شیت
+        // =========================================================================
+        function updateCloudModalState() {
+            const inputEl = document.getElementById('input-sheet-url');
+            const statusEl = document.getElementById('cloud-modal-status');
+            const disconnectBtn = document.getElementById('btn-disconnect-sheet');
+            const codeEl = document.getElementById('apps-script-code');
+
+            if (codeEl && !codeEl.value) {
+                codeEl.value = GOOGLE_APPS_SCRIPT_TEMPLATE;
+            }
+            if (inputEl) {
+                inputEl.value = activeSheetUrl || getConfiguredSheetUrl() || '';
+            }
+            if (statusEl) {
+                if (isSheetConnected) {
+                    statusEl.textContent = 'متصل به گوگل شیت';
+                    statusEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800';
+                } else {
+                    statusEl.textContent = 'متصل نیست';
+                    statusEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-slate-600';
+                }
+            }
+            if (disconnectBtn) {
+                if (isSheetConnected && !GOOGLE_SHEETS_WEB_APP_URL.trim()) {
+                    disconnectBtn.classList.remove('hidden');
+                } else {
+                    disconnectBtn.classList.add('hidden');
+                }
+            }
+        }
+
+        function openCloudModal() {
+            updateCloudModalState();
+            const modal = document.getElementById('cloud-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCloudModal() {
+            const modal = document.getElementById('cloud-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // اتصال رویدادها پس از بارگذاری کامل صفحه
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // فیلدهای ورودی فرم
+            document.getElementById('input-title').addEventListener('input', e => {
+                formState.title = e.target.value;
+            });
+
+            document.getElementById('input-neighborhood').addEventListener('input', e => {
+                formState.neighborhood = e.target.value;
+            });
+
+            document.getElementById('input-price').addEventListener('input', e => {
+                formState.totalMillions = Math.max(0, parseNumericInput(e.target.value, 0));
+                updateUI();
+            });
+
+            document.getElementById('input-area').addEventListener('input', e => {
+                formState.area = Math.max(1, parseNumericInput(e.target.value, 1));
+                updateUI();
+            });
+
+            document.querySelectorAll('.elevator-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    formState.hasElevator = btn.dataset.elevator === 'true';
+                    updateUI();
+                });
+            });
+
+            document.getElementById('select-parking').addEventListener('change', e => {
+                formState.parking = e.target.value;
+                updateUI();
+            });
+
+            document.getElementById('select-storage').addEventListener('change', e => {
+                formState.storage = e.target.value;
+                updateUI();
+            });
+
+            document.getElementById('select-balcony').addEventListener('change', e => {
+                formState.balcony = e.target.value;
+                updateUI();
+            });
+
+            document.getElementById('input-year').addEventListener('input', e => {
+                const parsed = parseNumericInput(e.target.value, CURRENT_SHAMSI_YEAR);
+                if (parsed >= 1300 && parsed <= CURRENT_SHAMSI_YEAR + 1) {
+                    formState.year = Math.round(parsed);
+                    updateUI();
+                }
+            });
+
+            document.getElementById('checkbox-renovated').addEventListener('change', e => {
+                formState.renovated = e.target.checked;
+                updateUI();
+            });
+
+            // بازنشانی فرم
+            document.getElementById('btn-reset-form').addEventListener('click', () => {
+                loadStateIntoForm({
+                    title: '',
+                    neighborhood: '',
+                    totalMillions: 6000,
+                    area: 80,
+                    hasElevator: true,
+                    floor: '2',
+                    parking: 'standard',
+                    storage: 'yes',
+                    balcony: 'standard',
+                    year: 1403,
+                    renovated: false,
+                    location: 'average'
+                });
+                showToast('فرم به مقادیر پایه بازنشانی شد.', 'info');
+            });
+
+            // افزودن خانه به لیست مقایسه
+            document.getElementById('btn-add-compare').addEventListener('click', async () => {
+                if (formState.totalMillions <= 0 || formState.area <= 0) {
+                    showToast('لطفاً قیمت کل و زیربنای معتبر وارد کنید.', 'error');
+                    return;
+                }
+
+                const btn = document.getElementById('btn-add-compare');
+                btn.disabled = true;
+
+                const newItem = {
+                    ...formState,
+                    title: formState.title.trim() || `خانه ${formState.area} متری (${FLOOR_OPTIONS.find(f => f.value === String(formState.floor))?.label || ''})`
+                };
+
+                try {
+                    await addPropertyToStore(newItem);
+                    showToast(
+                        isSheetConnected
+                            ? 'ملک در گوگل شیت ذخیره شد و برای تمام کاربران از هر IP قابل مشاهده است.'
+                            : 'ملک با موفقیت به لیست مقایسه اضافه و رتبه‌بندی شد.'
+                    );
+                } catch (err) {
+                    console.error('خطا در ذخیره ملک:', err);
+                    showToast('خطا در ذخیره ملک؛ لطفاً دوباره تلاش کنید.', 'error');
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+
+            // بارگذاری ۳ مثال واقعی از بازار ایران
+            document.getElementById('btn-load-demo').addEventListener('click', async () => {
+                const demos = [
+                    {
+                        title: 'گزینه الف: طبقه ۴ بدون آسانسور',
+                        neighborhood: 'محله نمونه',
+                        totalMillions: 4600,
+                        area: 80,
+                        hasElevator: false,
+                        floor: '4',
+                        parking: 'none',
+                        storage: 'yes',
+                        balcony: 'none',
+                        year: 1394,
+                        renovated: false,
+                        location: 'average'
+                    },
+                    {
+                        title: 'گزینه ب: طبقه ۴ با آسانسور و پارکینگ',
+                        neighborhood: 'محله نمونه',
+                        totalMillions: 6800,
+                        area: 80,
+                        hasElevator: true,
+                        floor: '4',
+                        parking: 'standard',
+                        storage: 'yes',
+                        balcony: 'standard',
+                        year: 1402,
+                        renovated: false,
+                        location: 'average'
+                    },
+                    {
+                        title: 'گزینه ج: طبقه ۱ بدون آسانسور (بازسازی‌شده)',
+                        neighborhood: 'محله نمونه',
+                        totalMillions: 5200,
+                        area: 80,
+                        hasElevator: false,
+                        floor: '1',
+                        parking: 'standard',
+                        storage: 'yes',
+                        balcony: 'standard',
+                        year: 1392,
+                        renovated: true,
+                        location: 'good'
+                    }
+                ];
+
+                try {
+                    await addBatchPropertiesToStore(demos);
+                    loadStateIntoForm(demos[1]);
+                    showToast('۳ خانه نمونه به لیست مقایسه اضافه شد! پایین صفحه را ببینید.');
+                } catch (err) {
+                    console.error('خطا در افزودن مثال‌ها:', err);
+                    showToast('خطا در افزودن خانه‌های نمونه.', 'error');
+                }
+            });
+
+            // پاک کردن کل لیست (با تایید دومرحله‌ای بدون confirm)
+            const clearBtn = document.getElementById('btn-clear-compare');
+            clearBtn.addEventListener('click', async () => {
+                if (!clearConfirmArmed) {
+                    clearConfirmArmed = true;
+                    clearBtn.textContent = 'مطمئنید؟ دوباره کلیک کنید';
+                    clearBtn.classList.add('bg-rose-600', 'text-white');
+                    clearBtn.classList.remove('bg-rose-50', 'text-rose-600');
+                    clearTimeout(clearConfirmTimer);
+                    clearConfirmTimer = setTimeout(() => {
+                        clearConfirmArmed = false;
+                        clearBtn.textContent = 'پاک کردن کل لیست';
+                        clearBtn.classList.remove('bg-rose-600', 'text-white');
+                        clearBtn.classList.add('bg-rose-50', 'text-rose-600');
+                    }, 4000);
+                    return;
+                }
+
+                clearConfirmArmed = false;
+                clearTimeout(clearConfirmTimer);
+                clearBtn.textContent = 'پاک کردن کل لیست';
+                clearBtn.classList.remove('bg-rose-600', 'text-white');
+                clearBtn.classList.add('bg-rose-50', 'text-rose-600');
+
+                try {
+                    await clearAllPropertiesFromStore();
+                    showToast('کل لیست مقایسه پاک شد.', 'info');
+                } catch (err) {
+                    showToast('خطا در پاک کردن لیست.', 'error');
+                }
+            });
+
+            // بروزرسانی دستی از گوگل شیت
+            document.getElementById('btn-refresh-list').addEventListener('click', async () => {
+                if (!isSheetConnected || !activeSheetUrl) return;
+                try {
+                    updateSyncBadge('connecting', 'در حال بروزرسانی از گوگل شیت...');
+                    await fetchFromGoogleSheet(activeSheetUrl);
+                    showToast('لیست از گوگل شیت بروزرسانی شد.', 'info');
+                } catch (err) {
+                    updateSyncBadge('offline', 'خطا در دریافت از گوگل شیت');
+                    showToast('خطا در دریافت اطلاعات از گوگل شیت.', 'error');
+                }
+            });
+
+            // رویدادهای مودال تنظیمات ضرایب
+            document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
+            document.getElementById('btn-close-settings').addEventListener('click', closeSettingsModal);
+            document.getElementById('btn-cancel-settings').addEventListener('click', closeSettingsModal);
+            document.getElementById('settings-modal').addEventListener('click', e => {
+                if (e.target.id === 'settings-modal') closeSettingsModal();
+            });
+
+            document.getElementById('btn-reset-weights').addEventListener('click', () => {
+                weights = deepClone(DEFAULT_WEIGHTS);
+                buildSettingsForm();
+                showToast('ضرایب به حالت پیش‌فرض ایران بازنشانی شد (برای اعمال، ذخیره را بزنید).', 'info');
+            });
+
+            document.getElementById('btn-save-settings').addEventListener('click', async () => {
+                const updated = deepClone(weights);
+                document.querySelectorAll('#settings-body input[data-w-group]').forEach(inp => {
+                    const g = inp.dataset.wGroup;
+                    const k = inp.dataset.wKey;
+                    const val = parseFloat(inp.value);
+                    if (Number.isFinite(val) && updated[g] && k in updated[g]) {
+                        updated[g][k] = val;
+                    }
+                });
+
+                try {
+                    await saveWeightsToStore(updated);
+                    updateUI();
+                    renderCompareList();
+                    closeSettingsModal();
+                    showToast('ضرایب بازار ذخیره و روی تمام محاسبات اعمال شد.');
+                } catch (err) {
+                    showToast('خطا در ذخیره ضرایب.', 'error');
+                }
+            });
+
+            // رویدادهای مودال اتصال به گوگل شیت
+            document.getElementById('btn-open-cloud').addEventListener('click', openCloudModal);
+            document.getElementById('btn-close-cloud').addEventListener('click', closeCloudModal);
+            document.getElementById('cloud-modal').addEventListener('click', e => {
+                if (e.target.id === 'cloud-modal') closeCloudModal();
+            });
+
+            document.getElementById('btn-copy-apps-script').addEventListener('click', () => {
+                const textarea = document.getElementById('apps-script-code');
+                if (!textarea) return;
+                textarea.focus();
+                textarea.select();
+                textarea.setSelectionRange(0, textarea.value.length);
+                try {
+                    document.execCommand('copy');
+                    showToast('کد اسکریپت گوگل شیت کپی شد!');
+                } catch (err) {
+                    showToast('لطفاً کد را به‌صورت دستی انتخاب و کپی کنید.', 'error');
+                }
+            });
+
+            document.getElementById('btn-connect-sheet').addEventListener('click', async () => {
+                const inputEl = document.getElementById('input-sheet-url');
+                const btn = document.getElementById('btn-connect-sheet');
+                const url = (inputEl?.value || '').trim();
+                if (!url) {
+                    showToast('لطفاً ابتدا لینک Web App گوگل شیت را وارد کنید.', 'error');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.textContent = 'در حال بررسی اتصال...';
+                try {
+                    await connectGoogleSheet(url, true);
+                    try {
+                        localStorage.setItem(LOCAL_STORAGE_SHEET_URL_KEY, url);
+                    } catch (e) {}
+                    updateCloudModalState();
+                    closeCloudModal();
+                } catch (err) {
+                    console.error('خطا در اتصال به گوگل شیت:', err);
+                    showToast(`اتصال ناموفق بود: ${err.message}`, 'error');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'اتصال و تست گوگل شیت';
+                }
+            });
+
+            document.getElementById('btn-disconnect-sheet').addEventListener('click', () => {
+                if (sheetPollInterval) clearInterval(sheetPollInterval);
+                isSheetConnected = false;
+                activeSheetUrl = '';
+                try {
+                    localStorage.removeItem(LOCAL_STORAGE_SHEET_URL_KEY);
+                } catch (e) {}
+                document.getElementById('btn-refresh-list').classList.add('hidden');
+                updateSyncBadge('local', 'حالت محلی (برای عمومی‌سازی به گوگل شیت وصل شوید)');
+                updateCloudModalState();
+                loadFromLocalStorage();
+                updateUI();
+                renderCompareList();
+                showToast('اتصال گوگل شیت قطع شد.', 'info');
+            });
+
+            // بستن مودال‌ها با کلید Escape
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeSettingsModal();
+                    closeCloudModal();
+                }
+            });
+
+            // اجرای اولیه
+            initStorage();
+        });
+    </script>
+</body>
+</html>
