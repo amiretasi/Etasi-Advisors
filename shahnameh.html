@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اطلس داینامیک ۵۰ پادشاهی شاهنامهٔ فردوسی (تصحیح خالقی مطلق)</title>
+  <meta name="description" content="اطلس تعاملی و داینامیک ۵۰ پادشاهی شاهنامهٔ فردوسی از گیومرت تا یزدگرد سوم بر پایهٔ تصحیح هشت‌دفتری دکتر جلال خالقی مطلق" />
+
+  <!-- Persian Typography: Vazirmatn for UI & Amiri for Classical Titles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — ROYAL ILLUMINATED MANUSCRIPT PALETTE (LIGHT & DARK)
+       ========================================================================= */
+    :root {
+      /* Light Theme: Warm Royal Ivory, Lapis Lazuli & Burnished Gold */
+      --bg-canvas: #F8F4EB;
+      --bg-canvas-elevated: #FFFDF9;
+      --bg-glass: rgba(255, 253, 249, 0.86);
+      --bg-subtle: #EFE8D9;
+      --border-soft: rgba(138, 108, 62, 0.18);
+      --border-strong: rgba(138, 108, 62, 0.36);
+
+      --ink-primary: #1B1917;
+      --ink-secondary: #4E473F;
+      --ink-muted: #7C7265;
+
+      /* Royal Accents */
+      --gold-accent: #B8862D;
+      --gold-soft: rgba(184, 134, 45, 0.14);
+      --lapis-accent: #1B3B6F;
+
+      /* Four Eras (Distinct Persian Miniature Pigments) */
+      --era-pishdadian: #B87A14;
+      --era-pishdadian-bg: rgba(184, 122, 20, 0.08);
+      --era-pishdadian-border: rgba(184, 122, 20, 0.28);
+
+      --era-kayanian: #1B4978;
+      --era-kayanian-bg: rgba(27, 73, 120, 0.08);
+      --era-kayanian-border: rgba(27, 73, 120, 0.28);
+
+      --era-ashkanian: #7D2E57;
+      --era-ashkanian-bg: rgba(125, 46, 87, 0.08);
+      --era-ashkanian-border: rgba(125, 46, 87, 0.28);
+
+      --era-sasanian: #165B49;
+      --era-sasanian-bg: rgba(22, 91, 73, 0.08);
+      --era-sasanian-border: rgba(22, 91, 73, 0.28);
+
+      /* Crown Transitions */
+      --tr-inheritance: #0D9488;
+      --tr-usurpation: #C81E1E;
+      --tr-election: #D97706;
+      --tr-abdication: #4F46E5;
+
+      --card-shadow: 0 6px 24px -10px rgba(34, 24, 12, 0.10), 0 1px 3px rgba(34, 24, 12, 0.05);
+      --card-shadow-hover: 0 18px 36px -12px rgba(27, 59, 111, 0.18), 0 4px 12px rgba(184, 134, 45, 0.12);
+    }
+
+    [data-theme="dark"] {
+      /* Dark Theme: Midnight Lapis Lazuli & Illuminated Gold */
+      --bg-canvas: #0E131F;
+      --bg-canvas-elevated: #161E2E;
+      --bg-glass: rgba(16, 23, 38, 0.86);
+      --bg-subtle: #1D273B;
+      --border-soft: rgba(212, 175, 106, 0.16);
+      --border-strong: rgba(212, 175, 106, 0.34);
+
+      --ink-primary: #F5EFE4;
+      --ink-secondary: #C6BEAF;
+      --ink-muted: #8E877B;
+
+      --gold-accent: #DFB15B;
+      --gold-soft: rgba(223, 177, 91, 0.14);
+      --lapis-accent: #5C8CE0;
+
+      --era-pishdadian: #E5A93C;
+      --era-pishdadian-bg: rgba(229, 169, 60, 0.09);
+      --era-pishdadian-border: rgba(229, 169, 60, 0.30);
+
+      --era-kayanian: #5A9CE0;
+      --era-kayanian-bg: rgba(90, 156, 224, 0.09);
+      --era-kayanian-border: rgba(90, 156, 224, 0.30);
+
+      --era-ashkanian: #D46A9F;
+      --era-ashkanian-bg: rgba(212, 106, 159, 0.09);
+      --era-ashkanian-border: rgba(212, 106, 159, 0.30);
+
+      --era-sasanian: #3EB489;
+      --era-sasanian-bg: rgba(62, 180, 137, 0.09);
+      --era-sasanian-border: rgba(62, 180, 137, 0.30);
+
+      --tr-inheritance: #2DD4BF;
+      --tr-usurpation: #F87171;
+      --tr-election: #FBBF24;
+      --tr-abdication: #818CF8;
+
+      --card-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.55);
+      --card-shadow-hover: 0 20px 42px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(223, 177, 91, 0.35);
+    }
+
+    /* =========================================================================
+       2. BASE & PAGE CANVAS (OPEN, UNBOXED FLOW)
+       ========================================================================= */
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image:
+        radial-gradient(circle at 85% 6%, rgba(184, 134, 45, 0.08), transparent 38%),
+        radial-gradient(circle at 12% 28%, rgba(27, 73, 120, 0.07), transparent 42%);
+    }
+
+    .font-classical {
+      font-family: 'Amiri', 'Vazirmatn', serif;
+    }
+
+    .persian-nums {
+      font-feature-settings: "ss01", "tnum";
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: var(--bg-canvas); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-accent); }
+
+    /* =========================================================================
+       3. STICKY GLASS COMMAND BAR (SLIM & UNOBTRUSIVE)
+       ========================================================================= */
+    .command-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .pill-btn {
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-canvas-elevated);
+      color: var(--ink-secondary);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--gold-accent);
+      color: var(--ink-primary);
+    }
+
+    .pill-btn.selected {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      border-color: var(--ink-primary);
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* =========================================================================
+       4. OPEN ATLAS STAGE & SERPENTINE FLOW ROWS
+       ========================================================================= */
+    #atlas-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    #connectors-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .connector-path {
+      fill: none;
+      transition: opacity 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+    }
+
+    .connector-path.dimmed {
+      opacity: 0.14;
+    }
+
+    .connector-path.highlighted {
+      opacity: 1 !important;
+      stroke-width: 3.4px !important;
+      filter: drop-shadow(0 0 6px var(--gold-accent));
+      animation: flowDash 1.2s linear infinite;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -22; }
+    }
+
+    .era-section {
+      position: relative;
+      z-index: 2;
+    }
+
+    .era-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .era-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to left, var(--border-strong), transparent);
+    }
+
+    /* Serpentine Row System:
+       Even rows in RTL flow Right -> Left (flex-direction: row)
+       Odd rows in RTL flow Left -> Right (flex-direction: row-reverse) */
+    .serpentine-row {
+      display: flex;
+      gap: 36px;
+      margin-bottom: 44px;
+      align-items: stretch;
+    }
+
+    .serpentine-row.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .serpentine-slot {
+      flex: 0 0 calc((100% - (var(--cols) - 1) * 36px) / var(--cols));
+      min-width: 0;
+    }
+
+    @media (max-width: 767px) {
+      .serpentine-row {
+        gap: 20px;
+        margin-bottom: 32px;
+      }
+      .serpentine-slot {
+        flex: 0 0 calc((100% - (var(--cols) - 1) * 20px) / var(--cols));
+      }
+    }
+
+    /* =========================================================================
+       5. ROYAL KING CARDS (CLEAN, CRISP, NO TRUNCATION CLUTTER)
+       ========================================================================= */
+    .king-card {
+      position: relative;
+      height: 100%;
+      background: var(--bg-canvas-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 15px 16px 14px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease,
+                  opacity 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .king-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: var(--card-era-color);
+      opacity: 0.92;
+    }
+
+    .king-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--card-era-color);
+    }
+
+    .king-card.dimmed {
+      opacity: 0.24;
+      filter: saturate(0.4);
+    }
+
+    .king-card.active {
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 2px var(--gold-accent), var(--card-shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .king-card.active::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 17px;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px var(--gold-accent);
+      animation: activeGlow 2s infinite ease-in-out;
+    }
+
+    @keyframes activeGlow {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    /* Compact Density Mode */
+    body.compact-mode .king-card {
+      padding: 11px 13px;
+      gap: 6px;
+      border-radius: 14px;
+    }
+    body.compact-mode .king-card .card-rise-line {
+      display: none;
+    }
+
+    /* =========================================================================
+       6. FLOATING CINEMA PLAYBACK DOCK (BOTTOM FLOATING)
+       ========================================================================= */
+    .playback-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, calc(100vw - 24px));
+      z-index: 45;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 20px 44px -12px rgba(14, 19, 31, 0.32);
+      transition: transform 0.28s ease, opacity 0.25s ease;
+    }
+
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      outline: none;
+      direction: rtl;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold-accent);
+      border: 2.5px solid var(--bg-canvas-elevated);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+    }
+
+    input[type="range"].scrubber::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold-accent);
+      border: 2.5px solid var(--bg-canvas-elevated);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       7. TOOLTIP & SLIDE-OVER DOSSIER DRAWER
+       ========================================================================= */
+    #hover-tooltip {
+      position: fixed;
+      z-index: 60;
+      pointer-events: none;
+      max-width: 320px;
+      background: var(--bg-canvas-elevated);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      transform: translateY(6px) scale(0.97);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    #hover-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 24, 0.48);
+      backdrop-filter: blur(3px);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    #drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #detail-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(490px, 100vw);
+      background: var(--bg-canvas-elevated);
+      border-right: 1px solid var(--border-soft);
+      box-shadow: 20px 0 56px -12px rgba(0, 0, 0, 0.38);
+      z-index: 80;
+      transform: translateX(-105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #detail-drawer.open {
+      transform: translateX(0);
+    }
+
+    @media (max-width: 640px) {
+      #detail-drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 86vh;
+        border-right: none;
+        border-top: 1px solid var(--border-strong);
+        border-radius: 24px 24px 0 0;
+        transform: translateY(105%);
+      }
+      #detail-drawer.open { transform: translateY(0); }
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Table styling */
+    .atlas-table-wrap {
+      background: var(--bg-canvas-elevated);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+
+    .atlas-table thead tr {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .atlas-table tbody tr {
+      border-bottom: 1px solid var(--border-soft);
+      transition: background-color 0.15s ease;
+    }
+
+    .atlas-table tbody tr:hover {
+      background: var(--gold-soft);
+    }
+  </style>
+</head>
+<body class="pb-32">
+
+  <!-- =======================================================================
+       EDITORIAL HERO HEADER (NON-STICKY, GRAND & BREATHABLE)
+       ======================================================================= -->
+  <header class="relative overflow-hidden border-b border-[var(--border-soft)]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-7 pb-6">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+        <!-- Royal Title -->
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold tracking-wide px-3 py-1 rounded-full border border-[var(--border-strong)] bg-[var(--gold-soft)] text-[var(--gold-accent)]">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7L12 2z"/>
+            </svg>
+            <span>بر پایهٔ تصحیح انتقادی هشت‌دفتری دکتر جلال خالقی مطلق</span>
+          </div>
+
+          <h1 class="font-classical text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-[var(--ink-primary)]">
+            اطلس داینامیک ۵۰ پادشاهی شاهنامهٔ فردوسی
+          </h1>
+
+          <p class="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
+            پیوستار حماسی و تاریخی شهریاران ایران از نخستین گاهِ <strong>گیومرت</strong> تا فرجامِ <strong>یزدگرد سوم</strong>؛
+            با نمایش زندهٔ شیوهٔ انتقال تاج، نبردهای سرنوشت‌ساز و عامل سقوط هر شهریار.
+          </p>
+        </div>
+
+        <!-- Live Editorial Stats Strip -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 shrink-0 persian-nums">
+          <div class="px-3 py-2.5 rounded-2xl bg-[var(--bg-canvas-elevated)] border border-[var(--border-soft)] text-center">
+            <div id="stat-visible" class="text-lg sm:text-xl font-black text-[var(--gold-accent)]">۵۰</div>
+            <div class="text-[10.5px] text-[var(--ink-muted)]">پادشاهی</div>
+          </div>
+          <div class="px-3 py-2.5 rounded-2xl bg-[var(--bg-canvas-elevated)] border border-[var(--border-soft)] text-center">
+            <div id="stat-war" class="text-lg sm:text-xl font-black text-[#C81E1E]">۵</div>
+            <div class="text-[10.5px] text-[var(--ink-muted)]">کشته در جنگ</div>
+          </div>
+          <div class="px-3 py-2.5 rounded-2xl bg-[var(--bg-canvas-elevated)] border border-[var(--border-soft)] text-center">
+            <div id="stat-assassination" class="text-lg sm:text-xl font-black text-[#D97706]">۱۱</div>
+            <div class="text-[10.5px] text-[var(--ink-muted)]">ترور و خیانت</div>
+          </div>
+          <div class="px-3 py-2.5 rounded-2xl bg-[var(--bg-canvas-elevated)] border border-[var(--border-soft)] text-center">
+            <div id="stat-natural" class="text-lg sm:text-xl font-black text-[#0D9488]">۳۲</div>
+            <div class="text-[10.5px] text-[var(--ink-muted)]">طبیعی / کناره‌گیری</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       SLIM STICKY COMMAND BAR (SEARCH, FILTERS, VIEW SWITCH & THEME)
+       ======================================================================= -->
+  <nav class="command-bar" aria-label="نوار ابزار و فیلترها">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-2.5 space-y-2.5">
+      <!-- Top Row: Search + View Switch + Utility Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Search Input -->
+        <div class="relative flex-1 min-w-[230px] max-w-md">
+          <svg class="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="جستجو در نام شاه، قاتل، پهلوان یا جنگ (افراسیاب، رستم، شغاد، ماهوی)..."
+            class="w-full pr-9 pl-8 py-2 text-xs sm:text-sm rounded-xl border border-[var(--border-soft)] bg-[var(--bg-canvas-elevated)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--gold-accent)] transition"
+          />
+          <button id="clear-search-btn" type="button" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]" title="پاک کردن">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- View Switch & Tools -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Map / Table Segmented Switch -->
+          <div class="inline-flex p-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-soft)] text-xs font-bold">
+            <button id="view-map-btn" type="button" class="px-3.5 py-1.5 rounded-lg transition">
+              جریان حماسی
+            </button>
+            <button id="view-table-btn" type="button" class="px-3.5 py-1.5 rounded-lg transition">
+              جدول تاریخی
+            </button>
+          </div>
+
+          <!-- Density Toggle -->
+          <button id="density-btn" type="button" class="h-9 px-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-canvas-elevated)] hover:border-[var(--gold-accent)] text-xs font-semibold text-[var(--ink-secondary)] transition" title="تغییر تراکم کارت‌ها">
+            نمای فشرده
+          </button>
+
+          <!-- Legend Toggle -->
+          <button id="toggle-legend-btn" type="button" class="h-9 px-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-canvas-elevated)] hover:border-[var(--gold-accent)] text-xs font-semibold text-[var(--ink-secondary)] inline-flex items-center gap-1.5 transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>راهنما</span>
+          </button>
+
+          <!-- Theme Switch (Light Parchment / Dark Royal Lapis) -->
+          <button id="theme-toggle-btn" type="button" class="h-9 w-9 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-canvas-elevated)] hover:border-[var(--gold-accent)] flex items-center justify-center text-[var(--gold-accent)] transition" title="تغییر تم (روز / شب شاهنشاهی)">
+            <svg id="theme-moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg id="theme-sun-icon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Row: Era Filter Pills + Death Cause Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+        <div id="era-filters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <button type="button" data-era="all" class="pill-btn selected text-xs font-semibold px-3 py-1 rounded-full">همهٔ دوره‌ها (۵۰)</button>
+          <button type="button" data-era="pishdadian" class="pill-btn text-xs font-semibold px-3 py-1 rounded-full">
+            <span class="inline-block w-2 h-2 rounded-full ml-1" style="background:var(--era-pishdadian)"></span>پیشدادیان (۹)
+          </button>
+          <button type="button" data-era="kayanian" class="pill-btn text-xs font-semibold px-3 py-1 rounded-full">
+            <span class="inline-block w-2 h-2 rounded-full ml-1" style="background:var(--era-kayanian)"></span>کیانیان (۹)
+          </button>
+          <button type="button" data-era="ashkanian" class="pill-btn text-xs font-semibold px-3 py-1 rounded-full">
+            <span class="inline-block w-2 h-2 rounded-full ml-1" style="background:var(--era-ashkanian)"></span>اسکندر و اشکانیان (۳)
+          </button>
+          <button type="button" data-era="sasanian" class="pill-btn text-xs font-semibold px-3 py-1 rounded-full">
+            <span class="inline-block w-2 h-2 rounded-full ml-1" style="background:var(--era-sasanian)"></span>ساسانیان (۲۹)
+          </button>
+        </div>
+
+        <div id="death-filters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <span class="text-[11px] font-medium text-[var(--ink-muted)] ml-1 shrink-0">فرجام:</span>
+          <button type="button" data-death="all" class="pill-btn selected text-[11px] font-semibold px-2.5 py-1 rounded-full">همه</button>
+          <button type="button" data-death="war" class="pill-btn text-[11px] font-semibold px-2.5 py-1 rounded-full">⚔️ جنگ</button>
+          <button type="button" data-death="assassination" class="pill-btn text-[11px] font-semibold px-2.5 py-1 rounded-full">🗡️ ترور و خیانت</button>
+          <button type="button" data-death="natural" class="pill-btn text-[11px] font-semibold px-2.5 py-1 rounded-full">🕊️ طبیعی / کناره‌گیری</button>
+          <button type="button" data-death="captivity" class="pill-btn text-[11px] font-semibold px-2.5 py-1 rounded-full">⛓️ به‌بندکشیده</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Legend Drawer (Hidden by default to keep screen open) -->
+      <div id="legend-panel" class="hidden pt-2.5 border-t border-[var(--border-soft)] grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="rounded-xl px-3.5 py-2.5 bg-[var(--bg-subtle)] border border-[var(--border-soft)] flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <span class="font-bold text-[var(--ink-primary)]">رنگ پیوندهای انتقال تاج:</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 rounded bg-[var(--tr-inheritance)]"></span>وراثت</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 border-b-2 border-dashed border-[var(--tr-usurpation)]"></span>قتل / شورش / جنگ</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 rounded bg-[var(--tr-election)]"></span>گزینش بزرگان</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 rounded bg-[var(--tr-abdication)]"></span>کناره‌گیری / عروج</span>
+        </div>
+        <div class="rounded-xl px-3.5 py-2.5 bg-[var(--bg-subtle)] border border-[var(--border-soft)] flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <span class="font-bold text-[var(--ink-primary)]">نشانه‌های فرجام:</span>
+          <span>⚔️ نبرد</span>
+          <span>🗡️ ترور و خیانت</span>
+          <span>🕊️ مرگ طبیعی</span>
+          <span>👑 واگذاری تاج</span>
+          <span>⛓️ به‌بندکشیده</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       MAIN OPEN-CANVAS WORKSPACE (NO CRAMPED BOX, FULL NATURAL FLOW)
+       ======================================================================= -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-10">
+
+    <!-- 1. Open Serpentine Flow Atlas View -->
+    <section id="map-view-section" aria-label="نقشهٔ جریان پادشاهی‌های شاهنامه">
+      <div id="atlas-stage">
+        <!-- Precision Dynamic SVG Connectors Layer -->
+        <svg id="connectors-svg" aria-hidden="true"></svg>
+        <!-- Open Era Sections & Responsive Serpentine Cards -->
+        <div id="eras-container" class="space-y-12"></div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-state" class="hidden py-20 text-center space-y-3">
+        <div class="text-4xl">📜</div>
+        <h2 class="text-base font-bold text-[var(--ink-primary)]">هیچ پادشاهی با این فیلتر یا عبارت پیدا نشد</h2>
+        <p class="text-xs text-[var(--ink-muted)]">فیلترها یا کلیدواژهٔ جستجو را تغییر دهید یا بازنشانی کنید.</p>
+        <button id="reset-filters-btn" type="button" class="px-5 py-2.5 rounded-xl bg-[var(--gold-accent)] text-white text-xs font-bold shadow-sm hover:opacity-90 transition">
+          نمایش همهٔ ۵۰ پادشاهی
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Enhanced Historical Table View -->
+    <section id="table-view-section" class="hidden" aria-label="جدول تاریخی پادشاهی‌های شاهنامه">
+      <div class="atlas-table-wrap">
+        <div class="overflow-x-auto">
+          <table class="atlas-table w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="text-[var(--ink-secondary)]">
+                <th class="py-3.5 px-4 font-bold w-14">ردیف</th>
+                <th class="py-3.5 px-4 font-bold">پادشاه / فرمانروا</th>
+                <th class="py-3.5 px-4 font-bold">دودمان</th>
+                <th class="py-3.5 px-4 font-bold">دفتر خالقی مطلق</th>
+                <th class="py-3.5 px-4 font-bold">مدت شهریاری</th>
+                <th class="py-3.5 px-4 font-bold">نحوهٔ رسیدن به تخت</th>
+                <th class="py-3.5 px-4 font-bold">فرجام و عامل سقوط</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scholarly Colophon Footer -->
+    <footer class="mt-14 pt-6 border-t border-[var(--border-soft)] text-center text-[11.5px] text-[var(--ink-muted)] space-y-1.5 max-w-3xl mx-auto">
+      <p>
+        املای نام‌ها و تقسیم‌بندی هشت‌دفتری بر پایهٔ تصحیح انتقادی <strong class="text-[var(--ink-secondary)]">دکتر جلال خالقی مطلق</strong> تنظیم شده است.
+        ابیات الحاقیِ پادشاهی «گرشاسپ» (پس از زو طهماسب) که در دست‌نویس فلورانس ۶۱۴ و تصحیح خالقی مطلق نیامده، به‌عنوان پادشاهی مستقل شمرده نشده است.
+      </p>
+      <p>
+        دورهٔ اشکانیان در دفتر ششم شاهنامه به‌صورت فشرده روایت شده و در این اطلس در دو واحد «اشک و تیرهٔ اشکانیان» و «اردوان بزرگ» آمده تا جمع پادشاهی‌ها دقیقاً ۵۰ شهریار باشد.
+      </p>
+    </footer>
+  </main>
+
+  <!-- =======================================================================
+       FLOATING BOTTOM CINEMA PLAYBACK DOCK
+       ======================================================================= -->
+  <aside class="playback-dock px-3.5 py-2.5 sm:px-5 sm:py-3" aria-label="کنترل پخش تاریخ شاهنامه">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+      <!-- Transport Controls -->
+      <div class="flex items-center justify-between sm:justify-start gap-1.5 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button id="play-prev-btn" type="button" class="w-8 h-8 rounded-xl border border-[var(--border-soft)] hover:border-[var(--gold-accent)] flex items-center justify-center text-[var(--ink-primary)] transition" title="پادشاه پیشین (→)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button id="play-toggle-btn" type="button" class="h-8 px-3.5 rounded-xl bg-[var(--gold-accent)] hover:opacity-90 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition">
+            <svg id="play-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="pause-icon" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            <span id="play-label">پخش تاریخ</span>
+          </button>
+
+          <button id="play-next-btn" type="button" class="w-8 h-8 rounded-xl border border-[var(--border-soft)] hover:border-[var(--gold-accent)] flex items-center justify-center text-[var(--ink-primary)] transition" title="پادشاه بعدی (←)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+
+        <select id="speed-select" aria-label="سرعت پخش" class="h-8 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-canvas-elevated)] text-[var(--ink-secondary)] px-2 text-[11px] font-semibold focus:outline-none">
+          <option value="2600">۰.۷× آرام</option>
+          <option value="1700" selected>۱× عادی</option>
+          <option value="1000">۱.۷× تند</option>
+          <option value="550">۳× سریع</option>
+        </select>
+      </div>
+
+      <!-- Active King Scrubber HUD -->
+      <div class="flex-1 flex flex-col gap-1 min-w-0">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="hud-order" class="badge-chip bg-[var(--gold-soft)] text-[var(--gold-accent)] persian-nums shrink-0">۱ از ۵۰</span>
+            <strong id="hud-name" class="text-[var(--ink-primary)] font-extrabold truncate">گیومرت</strong>
+            <span id="hud-meta" class="hidden md:inline text-[var(--ink-muted)] truncate">• پیشدادیان • ۳۰ سال • دفتر یکم</span>
+          </div>
+          <button id="hud-open-btn" type="button" class="text-[11px] font-bold text-[var(--gold-accent)] hover:underline shrink-0">
+            پروندهٔ کامل ←
+          </button>
+        </div>
+        <input id="timeline-scrubber" type="range" min="1" max="50" value="1" class="scrubber" aria-label="خط زمان ۵۰ پادشاهی شاهنامه" />
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Hover Preview Tooltip -->
+  <div id="hover-tooltip" role="tooltip"></div>
+
+  <!-- Slide-Over Dossier Drawer -->
+  <div id="drawer-backdrop"></div>
+  <aside id="detail-drawer" aria-label="پروندهٔ کامل پادشاه">
+    <div id="drawer-content" class="flex flex-col h-full overflow-hidden"></div>
+  </aside>
+
+  <script>
+    /**
+     * =========================================================================
+     * SHAHNAMEH DYNAMIC ATLAS — MODULAR ARCHITECTURE
+     * Modules:
+     *   1. CONFIG            (Visual metadata & tokens)
+     *   2. SHAHNAMEH_DATA    (Complete 50-reign scholarly dataset)
+     *   3. Utils             (Persian digits, escaping, safe helpers)
+     *   4. Store             (Centralized state & filter engine)
+     *   5. ConnectorEngine   (Live SVG Bezier flow layer behind open cards)
+     *   6. AtlasRenderer     (Open unboxed serpentine cards per era)
+     *   7. TableRenderer     (Historical data table)
+     *   8. TooltipController (Viewport-clamped floating preview)
+     *   9. DrawerController  (Rich slide-over dossier panel)
+     *  10. PlaybackEngine    (Auto-scrolling timeline cinema)
+     *  11. App               (Bootstrap & clean event wiring)
+     * =========================================================================
+     */
+
+    /* -------------------------------------------------------------------------
+       1. CONFIG — METADATA & SEMANTIC TOKENS
+       ------------------------------------------------------------------------- */
+    const CONFIG = {
+      ERA_ORDER: ['pishdadian', 'kayanian', 'ashkanian', 'sasanian'],
+      ERAS: {
+        pishdadian: {
+          label: 'پیشدادیان',
+          subtitle: 'سپیده‌دم تمدن، آفرینش آیین و نخستین پیکار داد و بیداد',
+          colorVar: 'var(--era-pishdadian)',
+          bgVar: 'var(--era-pishdadian-bg)',
+          borderVar: 'var(--era-pishdadian-border)'
+        },
+        kayanian: {
+          label: 'کیانیان',
+          subtitle: 'عصر زرین پهلوانی، رستم و سهراب، سیاوخش، کیخسرو و اسفندیار',
+          colorVar: 'var(--era-kayanian)',
+          bgVar: 'var(--era-kayanian-bg)',
+          borderVar: 'var(--era-kayanian-border)'
+        },
+        ashkanian: {
+          label: 'اسکندر و اشکانیان',
+          subtitle: 'جهان‌گشایی اسکندر، روزگار ملوک‌الطوایف و واپسین ایستادگی اردوان',
+          colorVar: 'var(--era-ashkanian)',
+          bgVar: 'var(--era-ashkanian-bg)',
+          borderVar: 'var(--era-ashkanian-border)'
+        },
+        sasanian: {
+          label: 'ساسانیان',
+          subtitle: 'باززایی ایران‌شهر، اوج خرد و هنر تا فرجام تلخ مرو و انجام شاهنامه',
+          colorVar: 'var(--era-sasanian)',
+          bgVar: 'var(--era-sasanian-bg)',
+          borderVar: 'var(--era-sasanian-border)'
+        }
+      },
+      TRANSITIONS: {
+        inheritance: { label: 'وراثت / پدر به پسر', colorVar: 'var(--tr-inheritance)', dash: '' },
+        usurpation:  { label: 'قتل / شورش / جنگ', colorVar: 'var(--tr-usurpation)', dash: '6,5' },
+        election:    { label: 'گزینش بزرگان / پهلوانان', colorVar: 'var(--tr-election)', dash: '' },
+        abdication:  { label: 'کناره‌گیری / عروج', colorVar: 'var(--tr-abdication)', dash: '' }
+      },
+      DEATHS: {
+        war:           { label: 'کشته‌شده در جنگ', icon: '⚔️', badgeBg: 'rgba(200, 30, 30, 0.13)', badgeColor: '#C81E1E', group: 'war' },
+        assassination: { label: 'ترور و خیانت', icon: '🗡️', badgeBg: 'rgba(217, 119, 6, 0.15)', badgeColor: '#B45309', group: 'assassination' },
+        natural:       { label: 'مرگ طبیعی / کناره‌گیری', icon: '🕊️', badgeBg: 'rgba(13, 148, 136, 0.13)', badgeColor: '#0F766E', group: 'natural' },
+        abdication:    { label: 'واگذاری تاج با خرسندی', icon: '👑', badgeBg: 'rgba(79, 70, 229, 0.14)', badgeColor: '#4F46E5', group: 'natural' },
+        captivity:     { label: 'به‌بندکشیده / سقوط', icon: '⛓️', badgeBg: 'rgba(107, 114, 128, 0.18)', badgeColor: '#4B5563', group: 'captivity' }
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       2. SHAHNAMEH_DATA — 50 REIGNS (DR. JALAL KHALEGHI-MOTLAGH EDITION)
+       ------------------------------------------------------------------------- */
+    const SHAHNAMEH_DATA = [
+      // ----------------- پیشدادیان (۱ تا ۹) -----------------
+      {
+        id: 1, order: 1, name: 'گیومرت', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۳۰ سال', father: 'نخستین شهریار جهان',
+        riseType: 'election', riseLabel: 'آغاز شهریاری در کوهستان',
+        riseDesc: 'نخستین انسانی که به گاه و آیینِ سروری نشست، پوست پلنگ پوشید و خورش و پوشش را به مردمان آموخت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از گرفتن کینِ پسرش سیامک به دست نوهٔ خود هوشنگ، به مرگ طبیعی درگذشت و تاج به هوشنگ رسید.',
+        lineageBadge: 'سیامک ← دیو سیاه',
+        wars: [
+          { title: 'نبرد با دیو سیاه (فرزند اهریمن)', opponent: 'اهریمن و دیو سیاه', outcome: 'شهادت سیامک؛ سپس پیروزی نهایی سپاه پریان و ددان به سرداری هوشنگ' }
+        ],
+        heroes: ['سیامک', 'هوشنگ', 'سروش'],
+        note: 'با رفتن سیامک، جهان بر گیومرت تیره شد؛ فردوسی نخستین سوگِ تاریخ بشر را در آستانهٔ شاهنامه می‌سراید.'
+      },
+      {
+        id: 2, order: 2, name: 'هوشنگ', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۴۰ سال', father: 'سیامک (نوهٔ گیومرت)',
+        riseType: 'inheritance', riseLabel: 'جانشینی نیا (گیومرت)',
+        riseDesc: 'فرزند سیامک که پیش از رسیدن به تخت، سپاه پریان و مرغان و ددان را آراست و دیو سیاه را هلاک کرد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از چهل سال دادگری و کشف آتش، جهان را بدرود گفت و تخت به پسرش طهمورث سپرد.',
+        wars: [
+          { title: 'انتقام خون سیامک', opponent: 'دیو سیاه و سپاه اهریمن', outcome: 'پیروزی کامل و بریدن سر دیو سیاه' }
+        ],
+        heroes: ['گیومرت'],
+        note: 'پدیدآورندهٔ جشن سده (کشف آتش از سنگ)، آهنگری، آبیاری و کشاورزی؛ پادشاهیِ تمدن‌ساز.'
+      },
+      {
+        id: 3, order: 3, name: 'طهمورث', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۳۰ سال', father: 'هوشنگ',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'پسر هوشنگ؛ با لقب «دیوبند» بر تخت نشست و با فرّ کیانی بر دیوان و جادوان چیره شد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'چون زمانه‌اش سرآمد، جهان را سپرد و پسرش جمشید بر گاه نشست.',
+        wars: [
+          { title: 'نبرد با دیوان جادو', opponent: 'لشکر دیوان', outcome: 'بستن دیوان با کمند؛ دیوان در برابر جانِ خود خط و دبیری را به او آموختند' }
+        ],
+        heroes: ['شیدسپ (وزیر)'],
+        note: 'در روزگار او نزدیک به سی گونه خط (از رومی و تازی تا پارسی و پهلوی و سغدی) به مردمان آموخته شد.'
+      },
+      {
+        id: 4, order: 4, name: 'جمشید', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۷۰۰ سال', father: 'طهمورث',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'پس از طهمورث تاج بر سر نهاد؛ ساخت سلاح، ریسندگی، چهار طبقهٔ اجتماعی و جشن نوروز را بنیاد گذاشت.',
+        deathType: 'war', killer: 'ضحاک',
+        deathDetail: 'پس از آن‌که دچار خودپسندی شد و فرّ ایزدی از او گسست، صد سال در نهان زیست تا سرانجام به چنگ ضحاک افتاد و به دو نیم شد.',
+        wars: [
+          { title: 'لشکرکشی ضحاک به ایران', opponent: 'ضحاک تازی و سپاه ناراضیان ایران', outcome: 'شکست و گریز جمشید، سپس کشته‌شدن او کنار دریای چین' }
+        ],
+        heroes: ['—'],
+        note: '«چو خودکامه شد شاه با فر و زیب / ز شاهی درآمد به روز نهیب». بزرگ‌ترین سقوطِ ناشی از غرور در شاهنامه.'
+      },
+      {
+        id: 5, order: 5, name: 'ضحاک', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۱۰۰۰ سال', father: 'مرداس تازی',
+        riseType: 'usurpation', riseLabel: 'غصب تاج پس از سقوط جمشید',
+        riseDesc: 'به فریب ابلیس، پدر خود مرداس را کشت و سپس با یاری گروهی از بزرگانِ ناراضیِ ایران بر جمشید تاخت و تخت را غصب کرد.',
+        deathType: 'captivity', killer: 'آفریدون و کاوه',
+        deathDetail: 'پس از قیام کاوهٔ آهنگر و گرزِ گاوسر آفریدون، به فرمان سروش کشته نشد بلکه به بند کشیده و در غارِ دماوندکوه میخکوب شد.',
+        wars: [
+          { title: 'قیام کاوه و لشکرکشی آفریدون', opponent: 'آفریدون، کاوهٔ آهنگر و مردم ایران', outcome: 'فتح بیت‌المقدس/اروند، اسارت ضحاک و زندانی‌شدن در دماوندکوه' }
+        ],
+        heroes: ['کاوهٔ آهنگر', 'آفریدون', 'سروش'],
+        note: 'درفش کاویانی از دل خیزش ضد بیدادِ او زاده شد؛ نماد استبداد هزارساله در حافظهٔ ایرانیان.'
+      },
+      {
+        id: 6, order: 6, name: 'آفریدون', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۵۰۰ سال', father: 'آبتین و فرانک',
+        riseType: 'usurpation', riseLabel: 'براندازی ضحاک با یاری کاوه',
+        riseDesc: 'از نژاد جمشید؛ در پناه گاو برمایه و کوه البرز بالید و با پیش‌بندِ چرمینِ کاوه جهان را از ستم ضحاک رها کرد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'جهان را میان سلم، تور و ایرج بخش کرد؛ پس از قتل ایرج به دست برادرانش، تاج را به نوهٔ ایرج (منوچهر) سپرد و پس از انتقام، درگذشت.',
+        lineageBadge: 'ایرج ← سلم و تور',
+        wars: [
+          { title: 'نبرد با ضحاک', opponent: 'ضحاک', outcome: 'پیروزی و به بند کشیدن ضحاک در دماوندکوه' },
+          { title: 'نبرد کین‌خواهی ایرج', opponent: 'سلم و تور', outcome: 'پیروزی سپاه منوچهر و کشتن سلم و تور' }
+        ],
+        heroes: ['کاوهٔ آهنگر', 'منوچهر', 'قارن کاوگان', 'سام نریمان', 'گرشاسپ'],
+        note: 'ضبط دقیق خالقی مطلق «آفریدون» است. بخش کردن جهان به سلم (روم)، تور (توران) و ایرج (ایران) گرهِ اصلی تراژدی‌های شاهنامه را می‌گشاید.'
+      },
+      {
+        id: 7, order: 7, name: 'منوچهر', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۱۲۰ سال', father: 'پشنگ (داماد ایرج و ماه‌آفرید)',
+        riseType: 'inheritance', riseLabel: 'انتصاب از سوی نیا (آفریدون)',
+        riseDesc: 'نوهٔ ایرج که در جوانی کینِ جدّ خود را از سلم و تور ستاند و در زندگانی آفریدون تاج بر سر نهاد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از صد و بیست سال پادشاهی و پند و اندرزهای مفصل به پسرش نوذر، آرام درگذشت.',
+        wars: [
+          { title: 'جنگ با سلم و تور (دژ آلانان)', opponent: 'سلم و تور', outcome: 'پیروزی و بریدن سر تور و سلم' },
+          { title: 'نخستین تنش مرزی با توران', opponent: 'پشنگ و افراسیاب (آغاز تهدید)', outcome: 'ثبات نسبی با پشتوانهٔ سام نریمان و زال' }
+        ],
+        heroes: ['سام نریمان', 'زال زر', 'قارن کاوگان', 'کشواد', 'گرشاسپ'],
+        note: 'در این پادشاهی داستان پرکشش «زاده شدن زال، پرورش نزد سیمرغ و دلدادگی زال و رودابه» شکل می‌گیرد.'
+      },
+      {
+        id: 8, order: 8, name: 'نوذر', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۷ سال', father: 'منوچهر',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'پسر منوچهر؛ چون بر تخت نشست، از راه پدر برگشت و با بزرگان ستم کرد و تنها با میانجی‌گری سام آرامش بازگشت.',
+        deathType: 'captivity', killer: 'افراسیاب',
+        deathDetail: 'پس از مرگ سام و تاختن افراسیاب به ایران، در نبردی سخت اسیر شد و افراسیاب سر او را با تیغ برید.',
+        wars: [
+          { title: 'سه نبرد بزرگ با افراسیاب (دهستان)', opponent: 'افراسیاب، بارمان و شماساس', outcome: 'شکست سنگین ایران، اسارت نوذر و کشتن او' },
+          { title: 'آرش و کشیدن مرز (در یادداشت‌ها)', opponent: 'تورانیان', outcome: 'از دست رفتن پایتخت و آشوب در ایران' }
+        ],
+        heroes: ['قارن کاوگان', 'قباد پسر کاوه', 'طوس', 'گستهم', 'ویسه'],
+        note: 'کشته‌شدن نوذر به دست افراسیاب آتش کینه‌ای دیرپا را میان ایران و توران شعله‌ور می‌کند.'
+      },
+      {
+        id: 9, order: 9, name: 'زو طهماسب', era: 'pishdadian', volume: 'دفتر یکم',
+        reign: '۵ سال', father: 'طهماسب (از نژاد فریدون)',
+        riseType: 'election', riseLabel: 'انتخاب بزرگان و زال',
+        riseDesc: 'پس از کشته‌شدن نوذر، ایرانیان با هم‌رایی زالِ زر، زوِ سالخورده و دادگر را از تبار فریدون به پادشاهی برداشتند.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پنج سال پادشاهی کرد، آب و آبادانی به کشور بازگرداند و سپس در سالخوردگی درگذشت. (تصحیح خالقی مطلق بخش گرشاسپ را الحاقی می‌داند و از متن می‌زداید.)',
+        wars: [
+          { title: 'رویارویی و صلح خشکسالی با افراسیاب', opponent: 'افراسیاب', outcome: 'بستن پیمان آشتی و بخش‌بندی مرز ایران و توران پس از قحطی بزرگ' }
+        ],
+        heroes: ['زال زر', 'قارن کاوگان', 'طوس', 'گستهم'],
+        note: 'در تصحیح خالقی مطلق، پس از درگذشت زو، پادشاهی «گرشاسپ» اصیل شناخته نشده و کشور بی‌شاه می‌ماند تا کیقباد بر تخت می‌نشیند.'
+      },
+
+      // ----------------- کیانیان (۱۰ تا ۱۸) -----------------
+      {
+        id: 10, order: 10, name: 'کیقباد', era: 'kayanian', volume: 'دفتر یکم',
+        reign: '۱۰۰ سال', father: 'از تبار فریدون',
+        riseType: 'election', riseLabel: 'آوردن از البرزکوه توسط رستم',
+        riseDesc: 'چون ایران پس از زو بی‌سر شد و افراسیاب دوباره تاخت، زال رستمِ نوجوان را به البرزکوه فرستاد تا کیقبادِ گمنام را به استخرِ پارس آورد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از یک سده دادگری و پیمان صلح با پشنگ، جهان را به پسر بزرگش کیکاوس سپرد.',
+        wars: [
+          { title: 'نبرد نخست رستم و افراسیاب', opponent: 'افراسیاب و پشنگ', outcome: 'کمر افراسیاب در چنگ رستم ماند؛ پشنگ ناچار به صلح با مرزِ جیحون شد' }
+        ],
+        heroes: ['رستم', 'زال زر', 'قارن', 'کشواد', 'مهراب'],
+        note: 'نخستین شهریارِ دودمان کیانیان؛ شکوه پیوندِ تاج‌وتخت کیانی با پهلوانان سیستان در روزگار او پایه‌گذاری می‌شود.'
+      },
+      {
+        id: 11, order: 11, name: 'کیکاوس', era: 'kayanian', volume: 'دفتر دوم',
+        reign: '۱۵۰ سال', father: 'کیقباد',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'پسر کیقباد؛ پادشاهی بلندپرواز، زودخشم و گاه بی‌خرد که بارها با جاه‌طلبی‌های خود ایران را به لبهٔ پرتگاه برد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'در اواخر عمر تاج را به نوهٔ خود کیخسرو سپرد و سرانجام در پیری درگذشت.',
+        lineageBadge: 'سیاوخش ← افراسیاب و گرسیوز',
+        wars: [
+          { title: 'لشکرکشی مازندران و هفت‌خوان رستم', opponent: 'دیو سپید و شاه مازندران', outcome: 'رهایی کیکاوس از بند دیوان به دست رستم' },
+          { title: 'جنگ هاماوران', opponent: 'شاه هاماوران', outcome: 'اسارت کیکاوس و نجات دوباره توسط رستم' },
+          { title: 'نبرد سهراب و رستم', opponent: 'افراسیاب و سهراب', outcome: 'پیروزی تراژیک ایران؛ مرگ سهراب به دست پدرش' },
+          { title: 'جنگ سیاوخش و سودابه (فتنهٔ دربار)', opponent: 'تورانیان / درون دربار', outcome: 'بی‌وفایی کیکاوس و پناه بردن سیاوخش به توران و کشته‌شدنش به فرمان افراسیاب' },
+          { title: 'کین‌خواهی سیاوخش (یورش رستم به توران)', opponent: 'افراسیاب', outcome: 'فتح توران و هفت سال شهریاری رستم بر توران' }
+        ],
+        heroes: ['رستم', 'سهراب', 'سیاوخش', 'گودرز', 'گیو', 'طوس', 'بیژن', 'فریبرز'],
+        note: 'دفتر دوم خالقی مطلق سراسر در روزگار پرآشوب کیکاوس می‌گذرد؛ جایی که کینِ سیاوخش محور اصلی تمام حماسه‌های بعدی می‌شود.'
+      },
+      {
+        id: 12, order: 12, name: 'کیخسرو', era: 'kayanian', volume: 'دفتر سوم و چهارم',
+        reign: '۶۰ سال', father: 'سیاوخش و فریگیس (نوهٔ کیکاوس)',
+        riseType: 'election', riseLabel: 'یافتن در توران توسط گیو و سپردن تاج',
+        riseDesc: 'پسر سیاوخش و فریگیس؛ گیو پس از هفت سال جستجو او را از توران به ایران آورد و کیکاوس، با تأیید پهلوانان و آزمونِ دژ بهمن، تاج را به او داد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'چون کینِ پدر را از افراسیاب ستاند، از ترس غرورِ ضحاکی و جمشیدی، تاج را به لهراسپ سپرد و در کوهستانی برفی ناپدید شد (عروج).',
+        wars: [
+          { title: 'داستان فرود سیاوخش (رزم کلات)', opponent: 'سپاه طوس (اشتباه داخلی)', outcome: 'شهادت تلخ فرود، برادر ناتنی کیخسرو' },
+          { title: 'جنگ کاموس کشانی و خاقان چین', opponent: 'پیران ویسه، کاموس کشانی، خاقان چین', outcome: 'پیروزی درخشان رستم و سپاه ایران' },
+          { title: 'داستان بیژن و منیژه', opponent: 'افراسیاب و توران', outcome: 'نجات بیژن از چاه به دست رستم' },
+          { title: 'رزم یازده رخ (دوازده رخ)', opponent: 'پیران ویسه و سرداران توران', outcome: 'پیروزی سرنوشت‌ساز ایران و کشته‌شدن پیران به دست گودرز' },
+          { title: 'جنگ بزرگ کیخسرو با افراسیاب', opponent: 'افراسیاب و گرسیوز', outcome: 'اسارت و اعدام افراسیاب و گرسیوز کنار دریاچهٔ چیچست' }
+        ],
+        heroes: ['رستم', 'گودرز', 'گیو', 'بیژن', 'طوس', 'فریبرز', 'رهام', 'گستهم', 'هوم عابد'],
+        note: 'اوجِ آرمان‌شهرِ شاهنامه: پادشاهی که درست در قلهٔ پیروزی و اقتدار، تاج را وا می‌گذارد تا گرفتار وسوسهٔ خودکامگی نشود.'
+      },
+      {
+        id: 13, order: 13, name: 'لهراسپ', era: 'kayanian', volume: 'دفتر پنجم',
+        reign: '۱۲۰ سال', father: 'اورند (از تبار کی‌پشین)',
+        riseType: 'abdication', riseLabel: 'انتخاب کیخسرو هنگام کناره‌گیری',
+        riseDesc: 'با وجود اعتراض زال، کیخسرو او را برای فرمانروایی برگزید؛ لهراسپ آذر برزین‌مهر را در بلخ برافروخت و سرکشی‌های گشتاسپ را به صلح پایان‌ داد.',
+        deathType: 'war', killer: 'سپاه ارجاسپ (تورانیان)',
+        deathDetail: 'چون از تاج کناره گرفت و در نوبهارِ بلخ به پرستش نشست، ارجاسپ به بلخ تاخت و لهراسپ با جامهٔ سپید در نبرد کشته شد.',
+        wars: [
+          { title: 'ماجرای گشتاسپ در روم', opponent: 'الیاس خزر و روم', outcome: 'بازگشت گشتاسپ و واگذاری تاج به او' },
+          { title: 'یورش دوم ارجاسپ به بلخ', opponent: 'ارجاسپ تورانی و کهرم', outcome: 'سقوط موقت بلخ و کشته‌شدن لهراسپ' }
+        ],
+        heroes: ['گشتاسپ', 'زریر', 'اسفندیار', 'پشوتن', 'جاماسپ'],
+        note: 'پادشاهی آرام و عبادت‌گرا که با پایان غمبارش در بلخ، جهان کیانی را وارد دورهٔ جنگ‌های دینی با ارجاسپ می‌کند.'
+      },
+      {
+        id: 14, order: 14, name: 'گشتاسپ', era: 'kayanian', volume: 'دفتر پنجم',
+        reign: '۱۲۰ سال', father: 'لهراسپ',
+        riseType: 'abdication', riseLabel: 'واگذاری تخت از سوی پدر',
+        riseDesc: 'پس از بازگشت پیروزمند از روم با کتایون، پدرش لهراسپ تاج به او سپرد. در روزگار او آیین زرتشت در دربار پذیرفته شد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از به کشتن دادنِ پسر خود اسفندیار در نبرد سیستان، تاج را به نوهٔ خود بهمن سپرد و درگذشت.',
+        lineageBadge: 'اسفندیار ← رستم • رستم ← شغاد',
+        wars: [
+          { title: 'نخستین جنگ با ارجاسپ', opponent: 'ارجاسپ تورانی و بیدرفش', outcome: 'شهادت زریر و پیروزی با پایمردی اسفندیار' },
+          { title: 'هفت‌خوان اسفندیار و فتح رویین‌دژ', opponent: 'ارجاسپ و کهرم', outcome: 'کشتن ارجاسپ و رهایی خواهران اسفندیار' },
+          { title: 'نبرد رستم و اسفندیار', opponent: 'رستم زابلی (به اجبار گشتاسپ)', outcome: 'مرگ اسفندیار با تیر گزِ دوشاخه و پروردن بهمن نزد رستم' }
+        ],
+        heroes: ['اسفندیار', 'رستم', 'زریر', 'جاماسپ', 'پشوتن', 'زرتشت', 'شغاد'],
+        note: 'سیاست‌مداریِ بدگمان که برای حفظ تاج، پسر خود را به سوی مرگ می‌فرستد. در اواخر همین پادشاهی رستم نیز به نیرنگ شغاد در چاه می‌افتد.'
+      },
+      {
+        id: 15, order: 15, name: 'بهمن', era: 'kayanian', volume: 'دفتر پنجم',
+        reign: '۶۰ / ۱۱۲ سال', father: 'اسفندیار (نوهٔ گشتاسپ)',
+        riseType: 'inheritance', riseLabel: 'جانشینی نیا (گشتاسپ)',
+        riseDesc: 'در سیستان نزد رستم پرورش یافته بود؛ پس از گشتاسپ بر تخت نشست و به خون‌خواهی پدر به زابلستان لشکر کشید.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پیش از مرگ، تاج را به دختر/همسرش همای چهرزاد سپرد و فرزند نوزادش ساسان دل‌شکسته از تخت روی برتافت.',
+        wars: [
+          { title: 'لشکرکشی به سیستان (کین اسفندیار)', opponent: 'زال، فرامرز و بانوگشسب', outcome: 'به‌بندکشیدن زال، کشتن فرامرز و پایان دوران پهلوانی زابلستان' }
+        ],
+        heroes: ['پشوتن', 'فرامرز', 'زال زر', 'ساسان (نیای ساسانیان)'],
+        note: 'بهمن نقطهٔ گسست بزرگ میان عصر پهلوانیِ سیستان و عصر سیاسیِ متأخر کیانیان است.'
+      },
+      {
+        id: 16, order: 16, name: 'همای چهرزاد', era: 'kayanian', volume: 'دفتر پنجم',
+        reign: '۳۲ سال', father: 'بهمن',
+        riseType: 'inheritance', riseLabel: 'وصیت و گزینش بهمن',
+        riseDesc: 'پادشاهی دادگر که پس از زادن پسرش داراب، به سبب ترس از پیشگوییِ ستاره‌شناسان او را در صندوقی بر آب رها کرد.',
+        deathType: 'abdication', killer: '—',
+        deathDetail: 'چون پس از سال‌ها داراب را در سپاه ایران شناخت، خود تاج از سر برگرفت و با شادی به پسرش سپرد.',
+        wars: [
+          { title: 'لشکرکشی به مرز روم (رشنواد)', opponent: 'سپاه روم', outcome: 'پیروزی ایران با دلاوریِ ناشناختهٔ داراب' }
+        ],
+        heroes: ['رشنواد', 'داراب', 'گازُر (پرورندهٔ داراب)'],
+        note: 'از نخستین زنان فرمانروای شاهنامه که به دادگری و بخشندگی در یاد فردوسی ستوده شده است.'
+      },
+      {
+        id: 17, order: 17, name: 'داراب', era: 'kayanian', volume: 'دفتر پنجم',
+        reign: '۱۲ سال', father: 'بهمن و همای چهرزاد',
+        riseType: 'abdication', riseLabel: 'واگذاری تخت از مادر (همای)',
+        riseDesc: 'در خانهٔ گازری بالید و چون گوهَرش آشکار شد، مادرش همای تاج به او داد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از شکست دادن فیلقوس رومی و گرفتن دخترش ناهید، با دلبستگی به پسر کوچکش دارا جهان را بدرود گفت.',
+        wars: [
+          { title: 'جنگ با فیلقوس رومی', opponent: 'فیلقوس (پدر اسکندر در روایت شاهنامه)', outcome: 'پیروزی داراب، باج‌گیری از روم و ازدواج با ناهید' },
+          { title: 'جنگ با شعیب تازی', opponent: 'تازیان', outcome: 'پیروزی داراب' }
+        ],
+        heroes: ['رشنواد'],
+        note: 'از پیوند ناپایدار داراب و ناهید (دختر فیلقوس)، اسکندر در روم زاده می‌شود؛ پیوندِ افسانه‌ای که فردوسی برای مشروعیت‌دادن به اسکندر می‌آورد.'
+      },
+      {
+        id: 18, order: 18, name: 'دارا', era: 'kayanian', volume: 'دفتر پنجم',
+        reign: '۱۴ سال', father: 'داراب',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'برادر ناتنیِ اسکندر که پس از داراب بر تخت نشست و با تندی و بی‌مدارایی از اسکندر باج خواست.',
+        deathType: 'assassination', killer: 'ماهیار و جانوسیار',
+        deathDetail: 'پس از سه شکست پیاپی از اسکندر، دو وزیرش ماهیار و جانوسیار در گریز به او خیانت کردند و خنجر به سینه‌اش زدند.',
+        wars: [
+          { title: 'سه نبرد بزرگ با اسکندر', opponent: 'اسکندر رومی', outcome: 'شکست سنگین سپاه ایران و کشته‌شدن دارا به دست نزدیکانش' }
+        ],
+        heroes: ['ماهیار', 'جانوسیار', 'روشنک (دختر دارا)'],
+        note: 'تراژدیِ تکان‌دهندهٔ مرگ دارا در آغوش اسکندر و اعدام خائنان (ماهیار و جانوسیار) پایان دودمان کیانیان است.'
+      },
+
+      // ----------------- اسکندر و اشکانیان (۱۹ تا ۲۱) -----------------
+      {
+        id: 19, order: 19, name: 'اسکندر', era: 'ashkanian', volume: 'دفتر ششم',
+        reign: '۱۴ سال', father: 'داراب (در روایت شاهنامه) / فیلقوس',
+        riseType: 'usurpation', riseLabel: 'فتح ایران و وصیتِ دارا در دم مرگ',
+        riseDesc: 'با شکست دادن دارا و ازدواج با روشنک (دختر دارا)، بر تخت ایران نشست و چهارده سال جهان‌گشایی کرد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از سفر به هند، چین، آب زندگی و دیدار درخت سخنگو، در بابل به بیماری درگذشت و نامه‌ای اندرزآمیز به مادرش نوشت.',
+        wars: [
+          { title: 'فتح ایران و سقوط دارا', opponent: 'دارا', outcome: 'پیروزی کامل و تصرف پایتخت' },
+          { title: 'نبرد با فورِ هندی', opponent: 'فور (پادشاه هند)', outcome: 'پیروزی اسکندر و کشته‌شدن فور در تن‌به‌تن' },
+          { title: 'لشکرکشی به اندلس، حبشه، چین و سد یاجوج', opponent: 'قیدافه (ملکه اندلس)، خاقان چین، یاجوج و ماجوج', outcome: 'فتح، دیپلماسی و ساختن سد یاجوج' }
+        ],
+        heroes: ['ارسطاطالیس', 'قیدافه', 'روشنک', 'فور هندی'],
+        note: 'فردوسی برای شکستن تلخی شکست ایران، اسکندر را برادرِ ناتنیِ دارا و شاهی جویای دانش و حکمت می‌نمایاند.'
+      },
+      {
+        id: 20, order: 20, name: 'اشک و تیرهٔ اشکانیان', era: 'ashkanian', volume: 'دفتر ششم',
+        reign: 'حدود ۲۰۰ سال (فشرده)', father: 'از نژاد قباد و آرش',
+        riseType: 'election', riseLabel: 'ملوک‌الطوایف پس از اسکندر',
+        riseDesc: 'اسکندر برای آن‌که روم ایمن بماند، ایران را به ملوک‌الطوایف سپرد. فردوسی این روزگار دویست‌ساله را تنها در چند بیت گزارش می‌کند.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'فردوسی از اشک، شاپور، گودرز، بیژن، نرسی، اورمزد، آرش و بهرام نام می‌برد و می‌افزاید: «ازیشان جز از نام نشنیده‌ام».',
+        wars: [
+          { title: 'روزگار ملوک‌الطوایف', opponent: 'رقابت‌های منطقه‌ای (بدون روایت حماسی)', outcome: 'تکه‌تکه شدن قلمرو ایران تا برآمدن اردوان بزرگ' }
+        ],
+        heroes: ['اشک', 'شاپور', 'گودرز', 'بیژن', 'نرسی', 'اورمزد', 'آرش', 'بهرام'],
+        note: 'یکی از جالب‌ترین نقاط تاریخ‌نگاری شاهنامه: به‌سبب نابودی یا دوری منابع ساسانی از اشکانیان، فردوسی صادقانه می‌گوید جز نامی از آنان نمانده است.'
+      },
+      {
+        id: 21, order: 21, name: 'اردوان بزرگ', era: 'ashkanian', volume: 'دفتر ششم',
+        reign: 'واپسین اشکانیان', father: 'تیرهٔ اشکانیان',
+        riseType: 'inheritance', riseLabel: 'سروری از ری و اصفهان تا شیراز',
+        riseDesc: 'واپسین و مقتدرترین فرمانروای اشکانی در شاهنامه که بر پارس و ری و اصفهان فرمان می‌راند.',
+        deathType: 'war', killer: 'اردشیر بابکان',
+        deathDetail: 'پس از گریختن اردشیر و کنیزکِ گنجور (گلنار) از دربارش، در نبردی بزرگ با سپاه اردشیر بابکان شکست خورد، اسیر شد و سرانجام کشته شد.',
+        wars: [
+          { title: 'جنگ سرنوشت‌ساز با اردشیر بابکان', opponent: 'اردشیر بابکان و شهرگیر', outcome: 'شکست کامل اشکانیان، اسارت و مرگ اردوان' }
+        ],
+        heroes: ['بابک', 'بهمن (پسر اردوان)', 'گلنار'],
+        note: 'با شکست اردوان بزرگ، دوران ملوک‌الطوایف به پایان می‌رسد و شاهنشاهی متمرکز ساسانی بنیاد نهاده می‌شود.'
+      },
+
+      // ----------------- ساسانیان (۲۲ تا ۵۰) -----------------
+      {
+        id: 22, order: 22, name: 'اردشیر بابکان', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۴۰ سال', father: 'ساسان (پروردهٔ بابک)',
+        riseType: 'usurpation', riseLabel: 'قیام و براندازی اردوان بزرگ',
+        riseDesc: 'از نژاد دارا و ساسان؛ پس از گریز از دربار اردوان با کمک پارس‌مردمان و شکست اردوان و کرم هفتواد، شاهنشاهی ساسانی را بنیاد گذاشت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از پایه‌گذاری آیین کشورداری و اندرزنامهٔ معروف خود، در پیری تاج به پسرش شاپور سپرد.',
+        wars: [
+          { title: 'نبرد با اردوان بزرگ', opponent: 'اردوان اشکانی', outcome: 'پیروزی و بنیان‌گذاری ساسانیان' },
+          { title: 'جنگ با اکراد و کرم هفتواد (کجاران)', opponent: 'هفتواد و فرزندانش', outcome: 'ریختن رویِ گداخته به کام کرم هفتواد و فتح کجاران' }
+        ],
+        heroes: ['بابک', 'شاپور', 'شهرگیر', 'ابر سام', 'مهرک نوشزاد'],
+        note: 'تأسیس دولت متمرکز ساسانی و پیوند «دین و دولت» در اندرزنامهٔ اردشیر، شالودهٔ تمام دفترهای ششم تا هشتم است.'
+      },
+      {
+        id: 23, order: 23, name: 'شاپور اردشیر', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۳۱ سال', father: 'اردشیر بابکان',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'فرزند اردشیر و دختر مهرک نوشزاد؛ در کودکی و جوانی با هوش و پیکار به فرمانروایی رسید.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از سی و یک سال شهریاری و آبادانی، جهان را بدرود گفت و تاج به پسرش اورمزد داد.',
+        wars: [
+          { title: 'جنگ با قیصر روم (والرین)', opponent: 'سپاه روم به سرداری قیصر', outcome: 'اسارت قیصر روم و ساختن شهر جندی‌شاپور و بند شاپور (شادروان)' }
+        ],
+        heroes: ['برانوش (مهندس رومی)', 'گورزاد'],
+        note: 'فردوسی پیروزی بزرگ او بر روم و به‌کارگیری مهندسان رومی در ساخت پل‌وبند شوشتر را با ستایش روایت می‌کند.'
+      },
+      {
+        id: 24, order: 24, name: 'اورمزد شاپور', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۱ سال و چند ماه', father: 'شاپور اردشیر',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'نوهٔ دختری مهرک نوشزاد؛ شاهی دلیر و خردمند که در روزگار کوتاه خود با دادگری فرمان راند.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'به گفتهٔ شاهنامه تنها یک سال پادشاهی کرد و آرام درگذشت.',
+        wars: [],
+        heroes: ['—'],
+        note: 'نمونهٔ شهریاری کوتاه اما با نام نیک؛ در ضبط خالقی مطلق نام او «اورمزد» آمده است.'
+      },
+      {
+        id: 25, order: 25, name: 'بهرام اورمزد', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۳ سال و ۳ ماه', father: 'اورمزد شاپور (در تاریخ: پسر شاپور)',
+        riseType: 'inheritance', riseLabel: 'وراثت از خاندان ساسانی',
+        riseDesc: 'پادشاهی دادگر و آیین‌دوست که بر پایهٔ سنت اردشیر و شاپور کشور را آرام نگاه داشت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'در بستر بیماری، پس از اندرز به پسرش بهرام (دوم)، درگذشت.',
+        wars: [],
+        heroes: ['—'],
+        note: 'فردوسی در پادشاهی‌های کوتاه میانهٔ ساسانیان بر «پندنامه‌ها و دادگری» تکیه می‌کند.'
+      },
+      {
+        id: 26, order: 26, name: 'بهرام بهرام', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۱۹ سال', father: 'بهرام اورمزد',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'با لقب «شهنشاه»، در آغاز تندخویی کرد ولی با هشدار موبد موبدان به راه داد بازگشت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'نوزده سال پادشاهی کرد و تاج به پسرش بهرام سوم سپرد.',
+        wars: [],
+        heroes: ['موبد موبدان'],
+        note: 'درس مهم او در شاهنامه، شنیدن سخن تلخِ موبدان و بازگشت از خودکامگی است.'
+      },
+      {
+        id: 27, order: 27, name: 'بهرام بهرامیان', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۴ ماه', father: 'بهرام بهرام',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'فرمانروایی بسیار کوتاه که فرصت نبرد یا ساماندهی بزرگ نیافت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از چهار ماه جهان را بدرود گفت و بزرگان روی به نرسی آوردند.',
+        wars: [],
+        heroes: ['—'],
+        note: 'فردوسی دربارهٔ او تنها به کوتاهی روزگار و ناپایداری تخت بسنده می‌کند.'
+      },
+      {
+        id: 28, order: 28, name: 'نرسی شاپور', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۹ سال', father: 'بهرام / شاپور اردشیر',
+        riseType: 'election', riseLabel: 'بازگشت شاخهٔ شاپور با رأی بزرگان',
+        riseDesc: 'چون از بهرام بهرامیان جانشینی نماند، نرسی با خرد و بخشش بر تخت نشست.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'نه سال به آرامش و داد شهریاری کرد و سپس درگذشت.',
+        wars: [],
+        heroes: ['—'],
+        note: 'شهریار دوران آرامش و بازآراییِ مالیات و دیوان‌سالاری در روایت شاهنامه.'
+      },
+      {
+        id: 29, order: 29, name: 'اورمزد نرسی', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۹ سال', father: 'نرسی شاپور',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'در آغاز خشمگین و سخت‌گیر بود اما با پند بزرگان به داد و آبادانی گرایش یافت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'هنگام مرگ، پسر خردسال او شاپور هنوز در شکم مادر بود و بزرگان تاج را بر فراز شکم مادرش آویختند.',
+        wars: [],
+        heroes: ['—'],
+        note: 'ماجرای «تاج نهادن بر نوزادِ نازاده» مقدمهٔ یکی از مشهورترین پادشاهی‌های ساسانی است.'
+      },
+      {
+        id: 30, order: 30, name: 'شاپور ذوالاکتاف', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۷۲ سال', father: 'اورمزد نرسی',
+        riseType: 'inheritance', riseLabel: 'تاج‌گذاری پیش از تولد',
+        riseDesc: 'چون از کودکی بر تخت بود، طایر غسانی به تیسپون تاخت؛ شاپور در جوانی انتقام گرفت و با یورش به تازیان لقب ذوالاکتاف یافت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'در پیری، با توجه به خردسالی پسرش، تاج را به برادرش اردشیر نکوکار سپرد.',
+        wars: [
+          { title: 'نبرد با طایر غسانی', opponent: 'طایر و قبایل تازی', outcome: 'فتح دژ طایر با یاری مالکه (دختر طایر) و برقراری امنیت مرزها' },
+          { title: 'جنگ بزرگ با قیصر روم', opponent: 'قیصر روم', outcome: 'اسارت قیصر، سوراخ‌کردن گوش و بازگرداندن او به روم پس از جبران خرابی‌ها' }
+        ],
+        heroes: ['مالکه (دختر طایر)', 'موبد موبدان'],
+        note: 'ماجرای رفتن شاپورِ جوان با جامهٔ بازرگان به دربار قیصر و به دام افتادنش از پرکشش‌ترین داستان‌های تاریخی شاهنامه است.'
+      },
+      {
+        id: 31, order: 31, name: 'اردشیر نکوکار', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۱۲ سال', father: 'اورمزد نرسی (برادر شاپور دوم)',
+        riseType: 'abdication', riseLabel: 'وصیت شاپور ذوالاکتاف',
+        riseDesc: 'به امانت‌داریِ تاج برای پسر خردسال شاپور نشست و به نیک‌خویی شهره شد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از دوازده سال با خوش‌نامی از جهان رفت.',
+        wars: [],
+        heroes: ['—'],
+        note: 'فردوسی او را نمونهٔ پیمان‌داری و خویشتن‌داری در برابر وسوسهٔ قدرت می‌ستاید.'
+      },
+      {
+        id: 32, order: 32, name: 'شاپور شاپور', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۵ سال و ۴ ماه', father: 'شاپور ذوالاکتاف',
+        riseType: 'inheritance', riseLabel: 'بازگشت تاج به پسر شاپور دوم',
+        riseDesc: 'پس از عمویش اردشیر نکوکار بر تخت نشست و راه دادگری پیش گرفت.',
+        deathType: 'assassination', killer: 'بزرگان توطئه‌گر (افتادن خیمه)',
+        deathDetail: 'گروهی از بدخواهان و بزرگان دربار، طناب‌های سراپرده‌اش را در نیمه‌شب بریدند و خیمهٔ سنگین بر سرش فرود آمد.',
+        wars: [],
+        heroes: ['—'],
+        note: 'یکی از مرگ‌های مرموز و خیانت‌بار در دربار ساسانی که فردوسی آن را نشانهٔ نیرنگِ نزدیکان می‌داند.'
+      },
+      {
+        id: 33, order: 33, name: 'بهرام شاپور (کرمانشاه)', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۱۱ سال', father: 'شاپور شاپور',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'با لقب «کرمانشاه» یازده سال با آرامش و داد شهریاری کرد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از یازده سال فرمانروایی درگذشت.',
+        wars: [],
+        heroes: ['—'],
+        note: 'نام شهر کرمانشاه در روایت شاهنامه با او پیوند دارد.'
+      },
+      {
+        id: 34, order: 34, name: 'یزدگرد بزه‌گر', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۲۱ سال', father: 'شاپور / بهرام',
+        riseType: 'inheritance', riseLabel: 'وراثت از خاندان',
+        riseDesc: 'شهریاری تندخو، بدگمان و سخت‌گیر که به سبب ستم بر بزرگان و موبدان لقب «بزه‌گر» گرفت.',
+        deathType: 'assassination', killer: 'اسبِ آبی (چشمهٔ سو)',
+        deathDetail: 'چون از خون‌ریزی دماغ رهایی می‌جست، در کنار چشمهٔ سو اسبی سپید و عجیب پدیدار شد و با لگدی مرگبار او را کشت.',
+        wars: [],
+        heroes: ['منذر (شاه حیره)', 'نعمان'],
+        note: 'فردوسی مرگ او با لگد اسبِ سپید را کیفر غیبیِ ستمگری می‌بیند؛ پسرش بهرام را از کودکی به یمن (حیره) فرستاد.'
+      },
+      {
+        id: 35, order: 35, name: 'بهرام گور', era: 'sasanian', volume: 'دفتر ششم',
+        reign: '۶۳ سال', father: 'یزدگرد بزه‌گر',
+        riseType: 'election', riseLabel: 'ربودن تاج از میان دو شیر',
+        riseDesc: 'پس از آن‌که بزرگان از ترس خوی پدرش خسروِ پیر را برگزیدند، بهرام با سپاه منذر آمد و با کشتن دو شیر گرسنه تاج را برداشت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از ۶۳ سال پادشاهیِ پرشکوه، شکار و شادی، سرانجام آرام در خواب درگذشت.',
+        wars: [
+          { title: 'نبرد با خاقان چین (مرو)', opponent: 'خاقان چین', outcome: 'پیروزی غافلگیرکننده، کشتن خاقان و تعیین مرز جیحون' },
+          { title: 'لشکرکشی به هند (سفر پنهانی)', opponent: 'گرگ و اژدها، شنگل شاه هند', outcome: 'پیوند با دختر شنگل (سپینود) و آوردن لوریانِ رامشگر به ایران' }
+        ],
+        heroes: ['منذر', 'نعمان', 'آزاده', 'شنگل', 'برزمهر'],
+        note: 'دفتر ششم خالقی مطلق با داستان‌های شاد و پرشور بهرام گور پایان می‌یابد؛ محبوب‌ترین شاهِ عیش و داد در شاهنامه.'
+      },
+      {
+        id: 36, order: 36, name: 'یزدگرد بهرام گور', era: 'sasanian', volume: 'دفتر هفتم',
+        reign: '۱۸ سال', father: 'بهرام گور',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'با خرد و آرامش بر تخت نشست و راه پدر در آبادانی و داد را ادامه داد.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پیش از مرگ، تاج را به پسر کوچکترش هرمز سپرد که زمینه‌ساز جنگ دو برادر شد.',
+        wars: [],
+        heroes: ['—'],
+        note: 'آغاز دفتر هفتم تصحیح خالقی مطلق.'
+      },
+      {
+        id: 37, order: 37, name: 'هرمز بهرام گور', era: 'sasanian', volume: 'دفتر هفتم',
+        reign: '۱ سال', father: 'یزدگرد دوم',
+        riseType: 'inheritance', riseLabel: 'انتصاب از سوی پدر',
+        riseDesc: 'پسر کوچکتر یزدگرد که پدر به رغم داشتن پیروز، او را به جانشینی برگزید.',
+        deathType: 'war', killer: 'پیروز (برادرش)',
+        deathDetail: 'برادر بزرگش پیروز با یاری سپاه هپتالیان (هیاطله) بر او تاخت، هرمز در جنگ شکست خورد و اسیر و کشته شد.',
+        wars: [
+          { title: 'جنگ داخلی با پیروز', opponent: 'پیروز و شاه هیاطله', outcome: 'شکست و مرگ هرمز' }
+        ],
+        heroes: ['پیروز'],
+        note: 'شکاف برادرکشی در دربار ساسانی که ایران را به دامنِ مداخلهٔ هیاطله انداخت.'
+      },
+      {
+        id: 38, order: 38, name: 'پیروز یزدگرد', era: 'sasanian', volume: 'دفتر هفتم',
+        reign: '۱۱ سال (۲۵ تاریخی)', father: 'یزدگرد دوم',
+        riseType: 'usurpation', riseLabel: 'جنگ و برکناری برادرش هرمز',
+        riseDesc: 'با پشتوانهٔ خوشنواز (شاه هیاطله) بر برادرش هرمز چیره شد و بر تخت نشست.',
+        deathType: 'war', killer: 'خوشنواز (شاه هیاطله)',
+        deathDetail: 'با پیمان‌شکنی به خوشنواز لشکر کشید؛ سپاه ایران در خندقِ پنهان خوشنواز فرو افتاد و پیروز کشته شد.',
+        wars: [
+          { title: 'نبرد با خوشنواز (تلهٔ خندق)', opponent: 'خوشنواز (هیاطله)', outcome: 'فاجعهٔ بزرگ، مرگ پیروز و باج‌گذاری ایران به هیاطله' }
+        ],
+        heroes: ['سوفرای (سوخرا)', 'خوشنواز', 'بلاش'],
+        note: 'نخستین بار پس از سده‌ها، ایران در اثر پیمان‌شکنی شاه خود اسیر خندقِ دشمن می‌شود.'
+      },
+      {
+        id: 39, order: 39, name: 'بلاش پیروز', era: 'sasanian', volume: 'دفتر هفتم',
+        reign: '۵ سال', father: 'یزدگرد دوم / برادر پیروز',
+        riseType: 'election', riseLabel: 'گزینش سوفرای و بزرگان',
+        riseDesc: 'پس از آن‌که سوفرای کین پیروز را از خوشنواز ستاند و اسیران را آزاد کرد، بلاش به تخت نشست.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از پنج سال کوتاه، با ناتوانی در برابر قدرتِ قباد و بزرگان درگذشت.',
+        wars: [
+          { title: 'انتقام سوفرای از خوشنواز', opponent: 'خوشنواز', outcome: 'بازگرداندن اسیران و گنج‌های ایران' }
+        ],
+        heroes: ['سوفرای (سوخرا)'],
+        note: 'در این دوران، وزنِ واقعیِ قدرت در دست پهلوانِ سیستانی، سوفرای است.'
+      },
+      {
+        id: 40, order: 40, name: 'قباد پیروز', era: 'sasanian', volume: 'دفتر هفتم',
+        reign: '۴۳ سال', father: 'پیروز یزدگرد',
+        riseType: 'usurpation', riseLabel: 'بازگشت با یاری هیاطله',
+        riseDesc: 'به یاری موبدان سوفرای را کشت، به مزدک گرایش یافت؛ سپس در پی شورش بزرگان به بند افتاد و پس از گریز به هیاطله با کمک جاماسپ و زره‌داران بازگشت.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'با پذیرش پنهانِ جانشینیِ انوشیروان، تاج را به کسری نوشین‌روان سپرد.',
+        wars: [
+          { title: 'فتنهٔ مزدک و شورش دربار', opponent: 'مزدک / بزرگان ناراضی', outcome: 'زندانی‌شدن موقت، گریز و سپس بازگشت به تخت' },
+          { title: 'نبرد با روم', opponent: 'قیصر روم', outcome: 'پیروزی و بازپس‌گیری برخی شهرها' }
+        ],
+        heroes: ['سوفرای', 'زرمهر', 'مزدک', 'جاماسپ (شاه موقت)', 'نوشین‌روان'],
+        note: 'داستان مزدک و قحطی بزرگ، زمینه‌سازِ برآمدن مقتدرترین شاه ساسانی یعنی کسری نوشین‌روان می‌شود.'
+      },
+      {
+        id: 41, order: 41, name: 'کسری نوشین‌روان', era: 'sasanian', volume: 'دفتر هفتم',
+        reign: '۴۸ سال', father: 'قباد پیروز',
+        riseType: 'inheritance', riseLabel: 'وصیت پدر (قباد)',
+        riseDesc: 'در اواخر روزگار پدر، با سرکوب خونین مزدکیان راه را برای تاج‌گذاری خود هموار کرد و ۴۸ سال به داد و سیاست راند.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از ۴۸ سال، در پیری با وصیت‌نامه‌ای دقیق تاج را به پسرش هرمزد سپرد.',
+        wars: [
+          { title: 'نبرد با قیصر روم (ژوستی‌نین)', opponent: 'قیصر روم', outcome: 'فتح انطاکیه و ساختن شهر زیب‌خسرو (رومیه)' },
+          { title: 'نبرد با خاقان چین و هیاطله', opponent: 'غطفَر و هیاطله', outcome: 'پیروزی ایران با اتحاد موقت با خاقان' },
+          { title: 'لشکرکشی به یمن (وهرز)', opponent: 'حبشه', outcome: 'آزادسازی یمن به دست سردار پیر ایرانی، وهرز' }
+        ],
+        heroes: ['بوزرجمهر (بزرگمهر)', 'مهران ستاد', 'برزوی پزشک', 'وهرز', 'زروان'],
+        note: 'ستونِ طلاییِ بخش تاریخی شاهنامه: آوردن کلیله و دمنه (برزوی)، بازی شطرنج، دادگری، اصلاح مالیات و حکمت بوزرجمهر.'
+      },
+      {
+        id: 42, order: 42, name: 'هرمزد نوشین‌روان', era: 'sasanian', volume: 'دفتر هفتم',
+        reign: '۱۲ سال', father: 'کسری نوشین‌روان',
+        riseType: 'inheritance', riseLabel: 'وراثت از پدر',
+        riseDesc: 'در آغاز سخت‌گیر با بزرگان و حامی فرودستان بود؛ اما در پی کینه‌ورزی با بهرام چوبین دربار را علیه خود شوراند.',
+        deathType: 'assassination', killer: 'بندوی و گستهم',
+        deathDetail: 'بندوی و گستهم چشمانش را میل کشیدند و سرانجام در جریان آشوب تاج‌گذاری خسرو پرویز، او را خفه کردند.',
+        wars: [
+          { title: 'جنگ بزرگ ساوه‌شاه (پیروزی بهرام چوبین)', opponent: 'ساوه‌شاه ترک و پرموده', outcome: 'پیروزی خیره‌کنندهٔ بهرام چوبین؛ سپس تحقیر او از سوی هرمزد با فرستادن دوک و جامهٔ زنان' }
+        ],
+        heroes: ['بهرام چوبین', 'بندوی', 'گستهم', 'نستوه', 'مهران ستاد'],
+        note: 'با پایان دفتر هفتم خالقی مطلق، تحقیرِ سردارِ پیروز (بهرام چوبین) آغازگر سقوط تدریجی شاهنشاهی ساسانی است.'
+      },
+      {
+        id: 43, order: 43, name: 'خسرو پرویز', era: 'sasanian', volume: 'دفتر هشتم',
+        reign: '۳۸ سال', father: 'هرمزد چهارم',
+        riseType: 'usurpation', riseLabel: 'کودتای بندوی و گستهم و نبرد چوبین',
+        riseDesc: 'پس از کور شدن پدر، درگیر شورش بهرام چوبین شد؛ به روم گریخت، با مریم (دختر قیصر) پیوند بست و با سپاه روم تاج را بازستاند.',
+        deathType: 'assassination', killer: 'مهرهرمز (به تحریک شیرویه)',
+        deathDetail: 'در اواخر عمر بیدادگر شد؛ پسرش شیرویه او را زندانی کرد و مهرهرمز پسر مردانشاه در زندان به سینه‌اش خنجر زد.',
+        wars: [
+          { title: 'نبرد با بهرام چوبین', opponent: 'بهرام چوبین', outcome: 'شکست نخست، گریز به روم، سپس پیروزی نهایی و فرار بهرام به ترکستان' },
+          { title: 'شورش گستهم (دایی خسرو)', opponent: 'گستهم', outcome: 'کشته‌شدن گستهم به نیرنگ گردیه (خواهر بهرام چوبین)' },
+          { title: 'جنگ طولانی با روم', opponent: 'امپراتوری روم شرقی', outcome: 'فتح‌های اولیه، سپس فرسایش هولناک سپاه ایران' }
+        ],
+        heroes: ['بهرام چوبین', 'گردیه', 'بندوی', 'گستهم', 'باربد', 'شیرین', 'مریم', 'فرخ‌زاد'],
+        note: 'آغاز دفتر هشتم خالقی مطلق؛ درخشان‌ترین دربارِ هنر و موسیقی (باربد، شبدیز، شیرین) در کنار فرسایش سیاسی که به سقوط ساسانیان انجامید.'
+      },
+      {
+        id: 44, order: 44, name: 'شیرویه (قباد دوم)', era: 'sasanian', volume: 'دفتر هشتم',
+        reign: '۷ ماه', father: 'خسرو پرویز و مریم',
+        riseType: 'usurpation', riseLabel: 'کودتا و کشتن پدر (خسرو پرویز)',
+        riseDesc: 'بزرگان ناراضی او را از زندان رها کردند تا جایگزین خسرو پرویز شود؛ پدر و برادرانش را کشت.',
+        deathType: 'assassination', killer: 'زهر / طاعون',
+        deathDetail: 'در روایت شاهنامه تنها هفت ماه زیست و با زهر (یا مرگ زودهنگام پس از پشیمانی) درگذشت.',
+        wars: [
+          { title: 'توافق صلح ویرانگر با روم', opponent: 'قیصر روم', outcome: 'واگذاری سرزمین‌های فتح‌شده در غرب' }
+        ],
+        heroes: ['پیران‌خسرو', 'شیرین (خودکشی بر آرامگاه خسرو)'],
+        note: 'با خودکشیِ شیرین بر دخمهٔ خسرو و مرگ زودهنگام شیرویه، خاندان ساسانی وارد هرج‌ومرجِ پی‌درپی می‌شود.'
+      },
+      {
+        id: 45, order: 45, name: 'اردشیر شیروی', era: 'sasanian', volume: 'دفتر هشتم',
+        reign: '۶ ماه', father: 'شیرویه',
+        riseType: 'inheritance', riseLabel: 'جانشینی کودکِ خردسال',
+        riseDesc: 'کودکی هفت‌ساله که پس از مرگ شیرویه با ناچاری بزرگان بر تخت نشانده شد.',
+        deathType: 'assassination', killer: 'توطئهٔ فرآیین (گراز)',
+        deathDetail: 'فرآیین (گراز) به وسوسهٔ تاج، او را به دست همدستان خود خفه کرد.',
+        wars: [],
+        heroes: ['—'],
+        note: 'نماد از هم گسیختن حرمتِ تاج‌وتخت در واپسین سال‌های ساسانیان.'
+      },
+      {
+        id: 46, order: 46, name: 'فرآیین (گراز / شهربراز)', era: 'sasanian', volume: 'دفتر هشتم',
+        reign: '۵۰ روز', father: 'خاندان مهران (خارج از ساسانیان)',
+        riseType: 'usurpation', riseLabel: 'غصب تاج با قتل اردشیر شیروی',
+        riseDesc: 'نخستین فرماندهِ غیرساسانی که با خونریزی و خودکامگی پنجاه روز بر تیسپون نشست.',
+        deathType: 'assassination', killer: 'شهران‌گراز',
+        deathDetail: 'بسیاری از بزرگان از بیداد او به تنگ آمدند و شهران‌گراز هنگام شکار (یا در دربار) او را با تیر از پای درآورد.',
+        wars: [],
+        heroes: ['شهران‌گراز'],
+        note: 'کوتاه‌ترین و بی‌ثبات‌ترین غصب تخت در بخش ساسانی شاهنامه.'
+      },
+      {
+        id: 47, order: 47, name: 'پوران‌دخت', era: 'sasanian', volume: 'دفتر هشتم',
+        reign: '۶ ماه', father: 'خسرو پرویز',
+        riseType: 'election', riseLabel: 'گزینش بزرگان پس از قتل فرآیین',
+        riseDesc: 'دختر خسرو پرویز؛ پس از فروپاشی غصب فرآیین، با هوش و نرم‌خویی برای بازگرداندن آرامش بر تخت نشست.',
+        deathType: 'natural', killer: '—',
+        deathDetail: 'پس از شش ماه کوشش در اصلاح ویرانی‌ها و آرام کردن سپاه، درگذشت.',
+        wars: [],
+        heroes: ['—'],
+        note: 'فردوسی از او با احترام یاد می‌کند؛ شاه‌بانونی که در میانهٔ توفانِ ساسانی کوشید کینه‌ها را بخشکاند.'
+      },
+      {
+        id: 48, order: 48, name: 'آزرم‌دخت', era: 'sasanian', volume: 'دفتر هشتم',
+        reign: '۴ ماه', father: 'خسرو پرویز',
+        riseType: 'inheritance', riseLabel: 'جانشینی خواهرش پوران‌دخت',
+        riseDesc: 'دیگر دختر خسرو پرویز که پس از پوران‌دخت با صلابت تاج بر سر نهاد.',
+        deathType: 'assassination', killer: 'سپاه فرخزاد / رستم فرخزاد',
+        deathDetail: 'در روایت شاهنامه پس از چهار ماه در میانهٔ کینه‌توزی‌های درباری از پای درآمد.',
+        wars: [
+          { title: 'درگیری دربار با سپهبد خراسان', opponent: 'فرخ‌هرمز و فرخزاد', outcome: 'به‌هم‌ریختن کامل اتحاد پارس و خراسان' }
+        ],
+        heroes: ['فرخ‌هرمز'],
+        note: 'تکرار سریع مرگ فرمانروایان، نشانهٔ تهی‌شدن کاخ تیسپون از پشتوانهٔ نظامی و اخلاقی بود.'
+      },
+      {
+        id: 49, order: 49, name: 'فرخزاد خسرو', era: 'sasanian', volume: 'دفتر هشتم',
+        reign: '۱ ماه', father: 'از تبار خسرو پرویز',
+        riseType: 'election', riseLabel: 'آوردن از جهرم / دژ فراموشی',
+        riseDesc: 'پس از مرگ آزرم‌دخت، تنها بازمانده‌ای بود که بزرگان توانستند بر تخت بنشانند.',
+        deathType: 'assassination', killer: 'زهر بنده‌ای در دربار',
+        deathDetail: 'کمتر از یک ماه زیست؛ غلامی با زهر او را از میان برداشت تا دربار کاملاً بی‌سر شود.',
+        wars: [],
+        heroes: ['—'],
+        note: 'پادشاهیِ یک‌ماهه که آخرین پردهٔ پیش از آمدن یزدگرد سوم است.'
+      },
+      {
+        id: 50, order: 50, name: 'یزدگرد شهریار (یزدگرد سوم)', era: 'sasanian', volume: 'دفتر هشتم',
+        reign: '۲۰ سال', father: 'شهریار (پسر خسرو پرویز و شیرین)',
+        riseType: 'election', riseLabel: 'یافتن در استخر و برتخت‌نشاندن',
+        riseDesc: 'واپسین پادشاه شاهنامه؛ در جوانی به تخت نشست و در آغاز پیروزی‌هایی در نظر داشت، اما زمانهٔ ساسانیان سر آمده بود.',
+        deathType: 'assassination', killer: 'ماهوی سوری و خسرو آسیابان',
+        deathDetail: 'پس از گریز به خراسان و پناه بردن به مرو، به نیرنگ ماهوی سوری در آسیابی به دست آسیابان (خسرو) کشته شد و پیکرش به آب انداخته شد.',
+        wars: [
+          { title: 'نبرد قادسیه', opponent: 'سعد وقاص و سپاه عرب', outcome: 'شهادت رستم فرخ‌هرمز، شکست بزرگ ایران و سقوط تیسپون' },
+          { title: 'نبرد نهاوند (واپسین مقاومت)', opponent: 'سپاه عرب', outcome: 'فروپاشی نهایی ارتش ساسانی' },
+          { title: 'خیانت ماهوی سوری در مرو', opponent: 'ماهوی سوری و بیژن ترک', outcome: 'کشته‌شدن یزدگرد سوم در آسیاب و پایان شاهنامه' }
+        ],
+        heroes: ['رستم فرخ‌هرمز (فرخزاد)', 'ماهوی سوری', 'خسرو آسیابان', 'سعد وقاص'],
+        note: 'نامهٔ تلخ و پیشگویانهٔ رستم فرخ‌هرمز پیش از قادسیه، واپسین مرثیهٔ فردوسی بر سقوط ایران باستان است. با پایان این فصل، شاهنامه در سال ۴۰۰ هجری انجام می‌پذیرد.'
+      }
+    ];
+
+    /* -------------------------------------------------------------------------
+       3. UTILS — PURE HELPER FUNCTIONS
+       ------------------------------------------------------------------------- */
+    const Utils = {
+      toFaDigits: (v) => String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]),
+
+      escapeHtml: (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;'),
+
+      getDeathMeta: (type) => CONFIG.DEATHS[type] || CONFIG.DEATHS.natural,
+
+      getTransitionMeta: (type) => CONFIG.TRANSITIONS[type] || CONFIG.TRANSITIONS.inheritance,
+
+      getResponsiveCols: () => {
+        const w = window.innerWidth;
+        if (w < 640) return 1;
+        if (w < 960) return 2;
+        if (w < 1260) return 3;
+        return 4;
+      },
+
+      chunk: (arr, size) => {
+        const result = [];
+        for (let i = 0; i < arr.length; i += size) {
+          result.push(arr.slice(i, i + size));
+        }
+        return result;
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       4. STORE — CENTRALIZED APPLICATION STATE & FILTERING
+       ------------------------------------------------------------------------- */
+    const Store = {
+      state: {
+        search: '',
+        era: 'all',
+        death: 'all',
+        view: 'map',       // 'map' | 'table'
+        compact: false,
+        showLegend: false,
+        theme: 'light',    // 'light' | 'dark'
+        selectedId: null,
+        activePlaybackId: 1,
+        isPlaying: false,
+        speedMs: 1700
+      },
+
+      matches(king) {
+        if (this.state.era !== 'all' && king.era !== this.state.era) return false;
+
+        if (this.state.death !== 'all') {
+          const deathMeta = Utils.getDeathMeta(king.deathType);
+          if (deathMeta.group !== this.state.death) return false;
+        }
+
+        const q = this.state.search.trim().toLowerCase();
+        if (q) {
+          const haystack = [
+            king.name, king.father, king.killer, king.volume, king.reign,
+            king.riseLabel, king.riseDesc, king.deathDetail, king.note,
+            king.lineageBadge || '',
+            CONFIG.ERAS[king.era].label,
+            ...(king.heroes || []),
+            ...(king.wars || []).map(w => `${w.title} ${w.opponent} ${w.outcome}`)
+          ].join(' ').toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+
+        return true;
+      },
+
+      getFiltered() {
+        return SHAHNAMEH_DATA.filter(k => this.matches(k));
+      },
+
+      getKingById(id) {
+        return SHAHNAMEH_DATA.find(k => k.id === id);
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       5. CONNECTOR ENGINE — PRECISION LIVE SVG BEZIER FLOW BEHIND OPEN CARDS
+       ------------------------------------------------------------------------- */
+    const ConnectorEngine = {
+      rafId: null,
+
+      scheduleRedraw() {
+        if (this.rafId) cancelAnimationFrame(this.rafId);
+        this.rafId = requestAnimationFrame(() => this.draw());
+      },
+
+      draw() {
+        const stage = document.getElementById('atlas-stage');
+        const svg = document.getElementById('connectors-svg');
+        if (!stage || !svg || Store.state.view !== 'map') return;
+
+        const stageRect = stage.getBoundingClientRect();
+        const width = stage.scrollWidth;
+        const height = stage.scrollHeight;
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.setAttribute('width', width);
+        svg.setAttribute('height', height);
+
+        // Read resolved CSS variables for arrow markers
+        const cs = getComputedStyle(document.documentElement);
+        let defs = '<defs>';
+        Object.entries(CONFIG.TRANSITIONS).forEach(([key, meta]) => {
+          const varName = meta.colorVar.replace(/^var\(|\)$/g, '');
+          const resolvedColor = cs.getPropertyValue(varName).trim() || '#0D9488';
+          defs += `
+            <marker id="arrow-${key}" viewBox="0 0 10 10" refX="8" refY="5"
+                    markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.8 5 L 1 8.5 z" fill="${resolvedColor}" />
+            </marker>
+          `;
+        });
+        defs += '</defs>';
+
+        const matchedIds = new Set(Store.getFiltered().map(k => k.id));
+        let paths = '<g id="connector-paths-group">';
+
+        for (let i = 0; i < SHAHNAMEH_DATA.length - 1; i++) {
+          const fromK = SHAHNAMEH_DATA[i];
+          const toK = SHAHNAMEH_DATA[i + 1];
+
+          const el1 = stage.querySelector(`.king-card[data-id="${fromK.id}"]`);
+          const el2 = stage.querySelector(`.king-card[data-id="${toK.id}"]`);
+          if (!el1 || !el2) continue;
+
+          const r1 = el1.getBoundingClientRect();
+          const r2 = el2.getBoundingClientRect();
+
+          const b1 = {
+            left: r1.left - stageRect.left,
+            right: r1.right - stageRect.left,
+            top: r1.top - stageRect.top,
+            bottom: r1.bottom - stageRect.top,
+            cx: (r1.left + r1.right) / 2 - stageRect.left,
+            cy: (r1.top + r1.bottom) / 2 - stageRect.top
+          };
+          const b2 = {
+            left: r2.left - stageRect.left,
+            right: r2.right - stageRect.left,
+            top: r2.top - stageRect.top,
+            bottom: r2.bottom - stageRect.top,
+            cx: (r2.left + r2.right) / 2 - stageRect.left,
+            cy: (r2.top + r2.bottom) / 2 - stageRect.top
+          };
+
+          let d = '';
+          const sameRow = Math.abs(b1.cy - b2.cy) < 40;
+
+          if (sameRow) {
+            // Horizontal flow (RTL Right->Left or reversed Left->Right)
+            if (b1.cx > b2.cx) {
+              d = `M ${b1.left} ${b1.cy} L ${b2.right + 5} ${b2.cy}`;
+            } else {
+              d = `M ${b1.right} ${b1.cy} L ${b2.left - 5} ${b2.cy}`;
+            }
+          } else {
+            // Row turn or Cross-era graceful cubic Bezier drop
+            const x1 = b1.cx;
+            const y1 = b1.bottom;
+            const x2 = b2.cx;
+            const y2 = b2.top - 5;
+
+            if (Math.abs(x1 - x2) < 16) {
+              d = `M ${x1} ${y1} L ${x2} ${y2}`;
+            } else {
+              const midY = y1 + (y2 - y1) * 0.52;
+              d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+            }
+          }
+
+          const trKey = toK.riseType in CONFIG.TRANSITIONS ? toK.riseType : 'inheritance';
+          const trMeta = CONFIG.TRANSITIONS[trKey];
+          const isVisible = matchedIds.has(fromK.id) && matchedIds.has(toK.id);
+          const dashAttr = trMeta.dash ? `stroke-dasharray="${trMeta.dash}"` : '';
+
+          paths += `
+            <path class="connector-path ${isVisible ? '' : 'dimmed'}"
+                  data-from="${fromK.id}" data-to="${toK.id}"
+                  d="${d}"
+                  stroke="${trMeta.colorVar}"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  ${dashAttr}
+                  marker-end="url(#arrow-${trKey})" />
+          `;
+        }
+
+        paths += '</g>';
+        svg.innerHTML = defs + paths;
+      },
+
+      highlightAround(id) {
+        const neighbors = new Set([id, id - 1, id + 1]);
+        document.querySelectorAll('.king-card').forEach(card => {
+          const cid = Number(card.dataset.id);
+          card.classList.toggle('dimmed', !neighbors.has(cid));
+        });
+        document.querySelectorAll('.connector-path').forEach(path => {
+          const f = Number(path.dataset.from);
+          const t = Number(path.dataset.to);
+          const isNeighborEdge = (f === id || t === id);
+          path.classList.toggle('highlighted', isNeighborEdge);
+          path.classList.toggle('dimmed', !isNeighborEdge);
+        });
+      },
+
+      clearHighlight() {
+        const matchedIds = new Set(Store.getFiltered().map(k => k.id));
+        document.querySelectorAll('.king-card').forEach(card => {
+          const cid = Number(card.dataset.id);
+          card.classList.toggle('dimmed', !matchedIds.has(cid));
+        });
+        document.querySelectorAll('.connector-path').forEach(path => {
+          const f = Number(path.dataset.from);
+          const t = Number(path.dataset.to);
+          path.classList.remove('highlighted');
+          path.classList.toggle('dimmed', !(matchedIds.has(f) && matchedIds.has(t)));
+        });
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       6. ATLAS RENDERER — OPEN UNBOXED SERPENTINE FLOW CARDS
+       ------------------------------------------------------------------------- */
+    const AtlasRenderer = {
+      render() {
+        const container = document.getElementById('eras-container');
+        const emptyState = document.getElementById('empty-state');
+        const filtered = Store.getFiltered();
+        const matchedIds = new Set(filtered.map(k => k.id));
+
+        this.updateStats(filtered);
+
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          document.getElementById('connectors-svg').innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        const cols = Utils.getResponsiveCols();
+        let html = '';
+
+        CONFIG.ERA_ORDER.forEach(eraKey => {
+          // If a specific era is selected, skip others completely
+          if (Store.state.era !== 'all' && Store.state.era !== eraKey) return;
+
+          const eraKings = SHAHNAMEH_DATA.filter(k => k.era === eraKey);
+          const eraMatches = eraKings.filter(k => matchedIds.has(k.id));
+
+          // Hide era sections with zero matching kings when searching/filtering
+          if (eraMatches.length === 0) return;
+
+          const eraMeta = CONFIG.ERAS[eraKey];
+          const rows = Utils.chunk(eraKings, cols);
+
+          html += `
+            <section class="era-section" data-era="${eraKey}">
+              <div class="era-divider">
+                <div class="flex items-center gap-3">
+                  <span class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-white shadow-sm"
+                        style="background:${eraMeta.colorVar}">
+                    ${Utils.escapeHtml(eraMeta.label)}
+                  </span>
+                  <div class="hidden sm:block">
+                    <div class="text-xs font-semibold text-[var(--ink-secondary)]">${Utils.escapeHtml(eraMeta.subtitle)}</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border border-[var(--border-soft)] bg-[var(--bg-canvas-elevated)] text-[var(--ink-muted)] persian-nums shrink-0">
+                  ${Utils.toFaDigits(eraMatches.length)} از ${Utils.toFaDigits(eraKings.length)}
+                </span>
+              </div>
+
+              <div class="era-rows" style="--cols:${cols}">
+                ${rows.map((rowKings, rowIdx) => {
+                  const isReverse = (cols > 1 && rowIdx % 2 === 1);
+                  return `
+                    <div class="serpentine-row ${isReverse ? 'reverse' : ''}">
+                      ${rowKings.map(k => this.renderCardSlot(k, matchedIds.has(k.id))).join('')}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+          `;
+        });
+
+        container.innerHTML = html;
+        this.bindCardEvents();
+        ConnectorEngine.scheduleRedraw();
+      },
+
+      renderCardSlot(k, isMatched) {
+        const eraMeta = CONFIG.ERAS[k.era];
+        const deathMeta = Utils.getDeathMeta(k.deathType);
+        const trMeta = Utils.getTransitionMeta(k.riseType);
+        const isActive = (Store.state.selectedId === k.id || Store.state.activePlaybackId === k.id);
+
+        const hasKiller = Boolean(k.killer && k.killer !== '—');
+        const footerBadge = hasKiller
+          ? `<div class="text-[11px] font-bold px-2.5 py-1 rounded-lg truncate" style="background:rgba(200,30,30,0.12);color:#C81E1E;">
+               ← ${Utils.escapeHtml(k.killer)}
+             </div>`
+          : (k.lineageBadge
+              ? `<div class="text-[11px] font-bold px-2.5 py-1 rounded-lg truncate" style="background:var(--gold-soft);color:var(--gold-accent);">
+                   ✦ ${Utils.escapeHtml(k.lineageBadge)}
+                 </div>`
+              : `<div class="text-[11px] font-semibold px-2.5 py-1 rounded-lg truncate" style="background:${deathMeta.badgeBg};color:${deathMeta.badgeColor};">
+                   ${deathMeta.icon} ${Utils.escapeHtml(deathMeta.label)}
+                 </div>`);
+
+        return `
+          <div class="serpentine-slot">
+            <article class="king-card ${isMatched ? '' : 'dimmed'} ${isActive ? 'active' : ''}"
+                     data-id="${k.id}"
+                     tabindex="0"
+                     role="button"
+                     aria-label="پادشاهی ${Utils.toFaDigits(k.order)}: ${Utils.escapeHtml(k.name)}"
+                     style="--card-era-color:${eraMeta.colorVar}">
+              <!-- Card Header: Order + Name + Death Icon -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black shrink-0 persian-nums"
+                        style="background:${eraMeta.bgVar};color:${eraMeta.colorVar};border:1px solid ${eraMeta.borderVar}">
+                    ${Utils.toFaDigits(k.order)}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm sm:text-[15px] font-extrabold text-[var(--ink-primary)] leading-snug truncate">
+                      ${Utils.escapeHtml(k.name)}
+                    </h3>
+                    <div class="text-[11px] text-[var(--ink-muted)] truncate">
+                      ${Utils.escapeHtml(k.volume)} • ${Utils.escapeHtml(k.reign)}
+                    </div>
+                  </div>
+                </div>
+                <span class="text-base leading-none shrink-0" title="${Utils.escapeHtml(deathMeta.label)}">
+                  ${deathMeta.icon}
+                </span>
+              </div>
+
+              <!-- Transition / Rise Line -->
+              <div class="card-rise-line text-[11.5px] font-medium flex items-center gap-1.5 truncate" style="color:${trMeta.colorVar}">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${trMeta.colorVar}"></span>
+                <span class="truncate">${Utils.escapeHtml(k.riseLabel)}</span>
+              </div>
+
+              <!-- Footer Status / Killer Chip -->
+              <div>${footerBadge}</div>
+            </article>
+          </div>
+        `;
+      },
+
+      bindCardEvents() {
+        document.querySelectorAll('.king-card').forEach(card => {
+          const id = Number(card.dataset.id);
+
+          card.addEventListener('mouseenter', (e) => {
+            if (!Store.state.isPlaying) ConnectorEngine.highlightAround(id);
+            TooltipController.show(id, e);
+          });
+
+          card.addEventListener('mousemove', (e) => {
+            TooltipController.move(e);
+          });
+
+          card.addEventListener('mouseleave', () => {
+            if (!Store.state.isPlaying) ConnectorEngine.clearHighlight();
+            TooltipController.hide();
+          });
+
+          card.addEventListener('click', () => {
+            PlaybackEngine.stop();
+            App.selectKing(id, true);
+          });
+
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              PlaybackEngine.stop();
+              App.selectKing(id, true);
+            }
+          });
+        });
+      },
+
+      updateStats(filtered) {
+        const warCount = filtered.filter(k => Utils.getDeathMeta(k.deathType).group === 'war').length;
+        const assasCount = filtered.filter(k => Utils.getDeathMeta(k.deathType).group === 'assassination').length;
+        const natCount = filtered.filter(k => Utils.getDeathMeta(k.deathType).group === 'natural').length;
+
+        document.getElementById('stat-visible').textContent = Utils.toFaDigits(filtered.length);
+        document.getElementById('stat-war').textContent = Utils.toFaDigits(warCount);
+        document.getElementById('stat-assassination').textContent = Utils.toFaDigits(assasCount);
+        document.getElementById('stat-natural').textContent = Utils.toFaDigits(natCount);
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       7. TABLE RENDERER — ENHANCED HISTORICAL DATA TABLE
+       ------------------------------------------------------------------------- */
+    const TableRenderer = {
+      render() {
+        const filtered = Store.getFiltered();
+        const tbody = document.getElementById('table-body');
+        AtlasRenderer.updateStats(filtered);
+
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="7" class="py-14 text-center text-[var(--ink-muted)]">پادشاهی با این شرایط پیدا نشد.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(k => {
+          const era = CONFIG.ERAS[k.era];
+          const death = Utils.getDeathMeta(k.deathType);
+          const tr = Utils.getTransitionMeta(k.riseType);
+
+          return `
+            <tr data-id="${k.id}" class="cursor-pointer">
+              <td class="py-3 px-4 font-extrabold text-[var(--ink-muted)] persian-nums">${Utils.toFaDigits(k.order)}</td>
+              <td class="py-3 px-4 font-extrabold text-[var(--ink-primary)] whitespace-nowrap">${Utils.escapeHtml(k.name)}</td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class="badge-chip" style="background:${era.bgVar};color:${era.colorVar};border:1px solid ${era.borderVar}">
+                  ${Utils.escapeHtml(era.label)}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-[var(--ink-secondary)] whitespace-nowrap">${Utils.escapeHtml(k.volume)}</td>
+              <td class="py-3 px-4 text-[var(--ink-secondary)] whitespace-nowrap">${Utils.escapeHtml(k.reign)}</td>
+              <td class="py-3 px-4 text-xs text-[var(--ink-secondary)]">
+                <span class="inline-block w-2 h-2 rounded-full ml-1.5" style="background:${tr.colorVar}"></span>
+                ${Utils.escapeHtml(k.riseLabel)}
+              </td>
+              <td class="py-3 px-4 text-xs">
+                <span class="badge-chip" style="background:${death.badgeBg};color:${death.badgeColor}">
+                  ${death.icon} ${Utils.escapeHtml(death.label)}
+                </span>
+                ${k.killer && k.killer !== '—' ? `<span class="font-bold text-[#C81E1E] mr-1.5">${Utils.escapeHtml(k.killer)}</span>` : ''}
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-id]').forEach(row => {
+          row.addEventListener('click', () => DrawerController.open(Number(row.dataset.id)));
+        });
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       8. TOOLTIP CONTROLLER — SMART VIEWPORT-CLAMPED PREVIEW
+       ------------------------------------------------------------------------- */
+    const TooltipController = {
+      el: null,
+
+      init() {
+        this.el = document.getElementById('hover-tooltip');
+      },
+
+      show(id, event) {
+        if (window.innerWidth < 768) return; // Avoid sticky tooltip on touch phones
+        const k = Store.getKingById(id);
+        if (!k || !this.el) return;
+
+        const era = CONFIG.ERAS[k.era];
+        const death = Utils.getDeathMeta(k.deathType);
+        const tr = Utils.getTransitionMeta(k.riseType);
+
+        this.el.innerHTML = `
+          <div class="p-3.5 text-right space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-sm font-extrabold text-[var(--ink-primary)]">${Utils.toFaDigits(k.order)}. ${Utils.escapeHtml(k.name)}</strong>
+              <span class="badge-chip" style="background:${era.bgVar};color:${era.colorVar};border:1px solid ${era.borderVar}">${Utils.escapeHtml(era.label)}</span>
+            </div>
+            <div class="text-[11px] text-[var(--ink-muted)]">${Utils.escapeHtml(k.volume)} • مدت شهریاری: <strong class="text-[var(--ink-secondary)]">${Utils.escapeHtml(k.reign)}</strong></div>
+            <div class="text-[11.5px] pt-1.5 border-t border-[var(--border-soft)]">
+              <span class="font-bold" style="color:${tr.colorVar}">رسیدن به تخت:</span> ${Utils.escapeHtml(k.riseLabel)}
+            </div>
+            <div class="text-[11.5px]">
+              <span class="font-bold" style="color:${death.badgeColor}">فرجام:</span> ${death.icon} ${Utils.escapeHtml(death.label)}
+              ${k.killer && k.killer !== '—' ? `<span class="text-[#C81E1E] font-bold"> (${Utils.escapeHtml(k.killer)})</span>` : ''}
+            </div>
+            <div class="text-[10.5px] text-[var(--gold-accent)] font-semibold pt-0.5">برای گشودن پروندهٔ کامل کلیک کنید ←</div>
+          </div>
+        `;
+        this.el.classList.add('visible');
+        this.move(event);
+      },
+
+      move(e) {
+        if (!this.el || !this.el.classList.contains('visible')) return;
+        const margin = 16;
+        const tw = this.el.offsetWidth || 300;
+        const th = this.el.offsetHeight || 160;
+        let left = e.clientX - tw - margin;
+        if (left < 12) left = e.clientX + margin;
+        if (left + tw > window.innerWidth - 12) left = window.innerWidth - tw - 12;
+        let top = e.clientY + 14;
+        if (top + th > window.innerHeight - 12) top = e.clientY - th - 14;
+        if (top < 12) top = 12;
+
+        this.el.style.left = left + 'px';
+        this.el.style.top = top + 'px';
+      },
+
+      hide() {
+        if (this.el) this.el.classList.remove('visible');
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       9. DRAWER CONTROLLER — FULL SCHOLARLY DOSSIER
+       ------------------------------------------------------------------------- */
+    const DrawerController = {
+      open(id) {
+        const k = Store.getKingById(id);
+        if (!k) return;
+
+        Store.state.selectedId = id;
+        Store.state.activePlaybackId = id;
+        App.updateHud(id);
+        App.syncActiveCardStyles();
+
+        const era = CONFIG.ERAS[k.era];
+        const death = Utils.getDeathMeta(k.deathType);
+        const tr = Utils.getTransitionMeta(k.riseType);
+        const prevK = Store.getKingById(id - 1);
+        const nextK = Store.getKingById(id + 1);
+
+        const warsHtml = (k.wars && k.wars.length)
+          ? k.wars.map(w => `
+              <div class="p-3.5 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-soft)] space-y-1">
+                <div class="text-xs sm:text-sm font-bold text-[var(--ink-primary)]">⚔️ ${Utils.escapeHtml(w.title)}</div>
+                <div class="text-[11.5px] text-[var(--ink-secondary)]"><strong>روی‌دررو با:</strong> ${Utils.escapeHtml(w.opponent)}</div>
+                <div class="text-[11.5px] text-[var(--ink-primary)]"><strong>سرانجام:</strong> ${Utils.escapeHtml(w.outcome)}</div>
+              </div>
+            `).join('')
+          : `<p class="text-xs text-[var(--ink-muted)] bg-[var(--bg-subtle)] border border-[var(--border-soft)] rounded-2xl p-3.5">در روایت شاهنامه برای این پادشاه نبرد بزرگ مستقلی گزارش نشده است.</p>`;
+
+        const heroesHtml = (k.heroes && k.heroes.length && k.heroes[0] !== '—')
+          ? k.heroes.map(h => `<span class="badge-chip bg-[var(--bg-subtle)] text-[var(--ink-primary)] border border-[var(--border-soft)]">${Utils.escapeHtml(h)}</span>`).join('')
+          : `<span class="text-xs text-[var(--ink-muted)]">—</span>`;
+
+        document.getElementById('drawer-content').innerHTML = `
+          <!-- Drawer Top Banner -->
+          <div class="p-5 border-b border-[var(--border-soft)]" style="background:${era.bgVar}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="badge-chip bg-[var(--bg-canvas-elevated)] text-[var(--ink-primary)] border border-[var(--border-soft)] persian-nums">
+                    پادشاهی ${Utils.toFaDigits(k.order)} از ۵۰
+                  </span>
+                  <span class="badge-chip text-white" style="background:${era.colorVar}">${Utils.escapeHtml(era.label)}</span>
+                </div>
+                <h2 class="font-classical text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] leading-snug">
+                  ${Utils.escapeHtml(k.name)}
+                </h2>
+                <p class="text-xs text-[var(--ink-secondary)] font-medium">
+                  ${Utils.escapeHtml(k.volume)} • مدت شهریاری: <strong>${Utils.escapeHtml(k.reign)}</strong>
+                </p>
+              </div>
+
+              <button id="close-drawer-btn" type="button" class="w-9 h-9 rounded-full bg-[var(--bg-canvas-elevated)] border border-[var(--border-soft)] flex items-center justify-center text-[var(--ink-primary)] hover:border-[var(--gold-accent)] shrink-0 transition" title="بستن">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Drawer Body -->
+          <div class="flex-1 overflow-y-auto p-5 space-y-5 text-sm">
+            <!-- Lineage & Ascension -->
+            <section class="space-y-2">
+              <h3 class="text-xs font-bold text-[var(--ink-muted)] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full" style="background:${tr.colorVar}"></span>
+                تبار و چگونگی رسیدن به تخت
+              </h3>
+              <div class="bg-[var(--bg-subtle)] border border-[var(--border-soft)] rounded-2xl p-4 space-y-1.5">
+                <div class="text-xs text-[var(--ink-secondary)]"><strong>تبار / پدر:</strong> ${Utils.escapeHtml(k.father)}</div>
+                <div class="text-xs"><strong style="color:${tr.colorVar}">${Utils.escapeHtml(tr.label)}:</strong> ${Utils.escapeHtml(k.riseLabel)}</div>
+                <p class="text-xs sm:text-[13px] text-[var(--ink-primary)] leading-relaxed pt-1">${Utils.escapeHtml(k.riseDesc)}</p>
+                ${k.lineageBadge ? `<div class="pt-1.5"><span class="badge-chip bg-[var(--gold-soft)] text-[var(--gold-accent)] border border-[var(--border-strong)]">رویداد سرنوشت‌ساز تبار: ${Utils.escapeHtml(k.lineageBadge)}</span></div>` : ''}
+              </div>
+            </section>
+
+            <!-- Major Wars -->
+            <section class="space-y-2">
+              <h3 class="text-xs font-bold text-[var(--ink-muted)] flex items-center justify-between">
+                <span>نبردها و رویدادهای بزرگ</span>
+                <span class="text-[11px] font-normal persian-nums">${Utils.toFaDigits(k.wars.length)} مورد</span>
+              </h3>
+              <div class="space-y-2">${warsHtml}</div>
+            </section>
+
+            <!-- Key Heroes -->
+            <section class="space-y-2">
+              <h3 class="text-xs font-bold text-[var(--ink-muted)]">چهره‌ها و پهلوانان کلیدی</h3>
+              <div class="flex flex-wrap gap-1.5">${heroesHtml}</div>
+            </section>
+
+            <!-- Death / End -->
+            <section class="space-y-2">
+              <h3 class="text-xs font-bold text-[var(--ink-muted)]">فرجام کار و قاتل / عامل سقوط</h3>
+              <div class="rounded-2xl p-4 border border-[var(--border-soft)] space-y-1.5" style="background:${death.badgeBg}">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-extrabold" style="color:${death.badgeColor}">${death.icon} ${Utils.escapeHtml(death.label)}</span>
+                  ${k.killer && k.killer !== '—' ? `<span class="badge-chip bg-[#C81E1E] text-white">قاتل / عامل: ${Utils.escapeHtml(k.killer)}</span>` : ''}
+                </div>
+                <p class="text-xs sm:text-[13px] text-[var(--ink-primary)] leading-relaxed">${Utils.escapeHtml(k.deathDetail)}</p>
+              </div>
+            </section>
+
+            <!-- Ferdowsi Editorial Note -->
+            <section class="space-y-1.5">
+              <h3 class="text-xs font-bold text-[var(--ink-muted)]">نکتهٔ کلیدی فردوسی / یادداشت تصحیح</h3>
+              <blockquote class="border-r-4 border-[var(--gold-accent)] bg-[var(--gold-soft)] rounded-l-2xl p-4 text-xs sm:text-[13px] text-[var(--ink-primary)] leading-relaxed">
+                ${Utils.escapeHtml(k.note)}
+              </blockquote>
+            </section>
+          </div>
+
+          <!-- Drawer Footer Navigation -->
+          <div class="p-3.5 border-t border-[var(--border-soft)] bg-[var(--bg-subtle)] flex items-center justify-between gap-2">
+            <button id="drawer-prev-btn" type="button" ${prevK ? '' : 'disabled'}
+                    class="flex-1 py-2.5 px-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-canvas-elevated)] text-[var(--ink-primary)] text-xs font-bold hover:border-[var(--gold-accent)] disabled:opacity-35 disabled:pointer-events-none truncate transition">
+              ${prevK ? `→ پیشین: ${Utils.escapeHtml(prevK.name)}` : 'آغاز شاهنامه'}
+            </button>
+            <button id="drawer-next-btn" type="button" ${nextK ? '' : 'disabled'}
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[var(--gold-accent)] text-white text-xs font-bold hover:opacity-90 disabled:opacity-35 disabled:pointer-events-none truncate transition">
+              ${nextK ? `بعدی: ${Utils.escapeHtml(nextK.name)} ←` : 'انجام شاهنامه'}
+            </button>
+          </div>
+        `;
+
+        document.getElementById('detail-drawer').classList.add('open');
+        document.getElementById('drawer-backdrop').classList.add('open');
+
+        document.getElementById('close-drawer-btn').addEventListener('click', () => this.close());
+        if (prevK) document.getElementById('drawer-prev-btn').addEventListener('click', () => App.selectKing(prevK.id, true));
+        if (nextK) document.getElementById('drawer-next-btn').addEventListener('click', () => App.selectKing(nextK.id, true));
+      },
+
+      close() {
+        document.getElementById('detail-drawer').classList.remove('open');
+        document.getElementById('drawer-backdrop').classList.remove('open');
+        Store.state.selectedId = null;
+        App.syncActiveCardStyles();
+      },
+
+      isOpen() {
+        return document.getElementById('detail-drawer').classList.contains('open');
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       10. PLAYBACK ENGINE — AUTO-SCROLLING CINEMA TIMELINE
+       ------------------------------------------------------------------------- */
+    const PlaybackEngine = {
+      timer: null,
+
+      start() {
+        this.stop();
+        Store.state.isPlaying = true;
+        document.getElementById('play-icon').classList.add('hidden');
+        document.getElementById('pause-icon').classList.remove('hidden');
+        document.getElementById('play-label').textContent = 'توقف';
+
+        if (Store.state.view !== 'map') {
+          App.switchView('map');
+        }
+
+        const step = () => {
+          if (!Store.state.isPlaying) return;
+          const currentId = Store.state.activePlaybackId;
+          App.selectKing(currentId, false);
+          ConnectorEngine.highlightAround(currentId);
+
+          Store.state.activePlaybackId = currentId < SHAHNAMEH_DATA.length ? currentId + 1 : 1;
+          this.timer = setTimeout(step, Store.state.speedMs);
+        };
+        step();
+      },
+
+      stop() {
+        Store.state.isPlaying = false;
+        if (this.timer) {
+          clearTimeout(this.timer);
+          this.timer = null;
+        }
+        document.getElementById('play-icon').classList.remove('hidden');
+        document.getElementById('pause-icon').classList.add('hidden');
+        document.getElementById('play-label').textContent = 'پخش تاریخ';
+        ConnectorEngine.clearHighlight();
+      }
+    };
+
+    /* -------------------------------------------------------------------------
+       11. APP CONTROLLER — BOOTSTRAP, THEME & GLOBAL EVENTS
+       ------------------------------------------------------------------------- */
+    const App = {
+      init() {
+        TooltipController.init();
+        this.bindEvents();
+        this.applyTheme(Store.state.theme);
+        this.switchView('map');
+        this.updateHud(1);
+
+        // Redraw SVG connectors smoothly whenever page layout or fonts settle
+        const stage = document.getElementById('atlas-stage');
+        if ('ResizeObserver' in window && stage) {
+          new ResizeObserver(() => ConnectorEngine.scheduleRedraw()).observe(stage);
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => ConnectorEngine.scheduleRedraw());
+        }
+      },
+
+      renderCurrentView() {
+        if (Store.state.view === 'map') {
+          document.getElementById('map-view-section').classList.remove('hidden');
+          document.getElementById('table-view-section').classList.add('hidden');
+          AtlasRenderer.render();
+        } else {
+          document.getElementById('map-view-section').classList.add('hidden');
+          document.getElementById('table-view-section').classList.remove('hidden');
+          TableRenderer.render();
+        }
+      },
+
+      switchView(view) {
+        Store.state.view = view;
+        const mapBtn = document.getElementById('view-map-btn');
+        const tblBtn = document.getElementById('view-table-btn');
+        const activeCls = 'px-3.5 py-1.5 rounded-lg bg-[var(--bg-canvas-elevated)] text-[var(--ink-primary)] shadow-sm transition';
+        const idleCls = 'px-3.5 py-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition';
+
+        mapBtn.className = view === 'map' ? activeCls : idleCls;
+        tblBtn.className = view === 'table' ? activeCls : idleCls;
+
+        if (view === 'table') PlaybackEngine.stop();
+        this.renderCurrentView();
+      },
+
+      applyTheme(theme) {
+        Store.state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('theme-moon-icon').classList.toggle('hidden', theme === 'dark');
+        document.getElementById('theme-sun-icon').classList.toggle('hidden', theme === 'light');
+        ConnectorEngine.scheduleRedraw();
+      },
+
+      selectKing(id, openDrawerPanel = false) {
+        Store.state.activePlaybackId = id;
+        this.updateHud(id);
+        this.syncActiveCardStyles();
+
+        if (Store.state.view === 'map') {
+          const card = document.querySelector(`.king-card[data-id="${id}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+
+        if (openDrawerPanel || DrawerController.isOpen()) {
+          DrawerController.open(id);
+        }
+      },
+
+      syncActiveCardStyles() {
+        document.querySelectorAll('.king-card').forEach(card => {
+          const cid = Number(card.dataset.id);
+          const isActive = (cid === Store.state.selectedId || cid === Store.state.activePlaybackId);
+          card.classList.toggle('active', isActive);
+        });
+      },
+
+      updateHud(id) {
+        const k = Store.getKingById(id);
+        if (!k) return;
+        document.getElementById('timeline-scrubber').value = k.id;
+        document.getElementById('hud-order').textContent = `${Utils.toFaDigits(k.order)} از ۵۰`;
+        document.getElementById('hud-name').textContent = k.name;
+        document.getElementById('hud-meta').textContent = `• ${CONFIG.ERAS[k.era].label} • ${k.reign} • ${k.volume}`;
+      },
+
+      bindEvents() {
+        // Search
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('clear-search-btn');
+        searchInput.addEventListener('input', () => {
+          Store.state.search = searchInput.value;
+          clearBtn.classList.toggle('hidden', !Store.state.search);
+          this.renderCurrentView();
+        });
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          Store.state.search = '';
+          clearBtn.classList.add('hidden');
+          this.renderCurrentView();
+        });
+
+        // Era filter pills
+        document.querySelectorAll('#era-filters button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            Store.state.era = btn.dataset.era;
+            document.querySelectorAll('#era-filters button').forEach(b => b.classList.toggle('selected', b === btn));
+            this.renderCurrentView();
+          });
+        });
+
+        // Death filter pills
+        document.querySelectorAll('#death-filters button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            Store.state.death = btn.dataset.death;
+            document.querySelectorAll('#death-filters button').forEach(b => b.classList.toggle('selected', b === btn));
+            this.renderCurrentView();
+          });
+        });
+
+        // Reset all filters
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+          Store.state.search = '';
+          Store.state.era = 'all';
+          Store.state.death = 'all';
+          searchInput.value = '';
+          clearBtn.classList.add('hidden');
+          document.querySelectorAll('#era-filters button').forEach(b => b.classList.toggle('selected', b.dataset.era === 'all'));
+          document.querySelectorAll('#death-filters button').forEach(b => b.classList.toggle('selected', b.dataset.death === 'all'));
+          this.renderCurrentView();
+        });
+
+        // View toggles
+        document.getElementById('view-map-btn').addEventListener('click', () => this.switchView('map'));
+        document.getElementById('view-table-btn').addEventListener('click', () => this.switchView('table'));
+
+        // Compact density toggle
+        const densityBtn = document.getElementById('density-btn');
+        densityBtn.addEventListener('click', () => {
+          Store.state.compact = !Store.state.compact;
+          document.body.classList.toggle('compact-mode', Store.state.compact);
+          densityBtn.textContent = Store.state.compact ? 'نمای گسترده' : 'نمای فشرده';
+          ConnectorEngine.scheduleRedraw();
+        });
+
+        // Legend toggle
+        document.getElementById('toggle-legend-btn').addEventListener('click', () => {
+          Store.state.showLegend = !Store.state.showLegend;
+          document.getElementById('legend-panel').classList.toggle('hidden', !Store.state.showLegend);
+        });
+
+        // Theme toggle
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+          this.applyTheme(Store.state.theme === 'light' ? 'dark' : 'light');
+        });
+
+        // Playback controls
+        document.getElementById('play-toggle-btn').addEventListener('click', () => {
+          if (Store.state.isPlaying) PlaybackEngine.stop();
+          else PlaybackEngine.start();
+        });
+        document.getElementById('play-prev-btn').addEventListener('click', () => {
+          PlaybackEngine.stop();
+          const prev = Math.max(1, Store.state.activePlaybackId - 1);
+          this.selectKing(prev, false);
+          ConnectorEngine.highlightAround(prev);
+        });
+        document.getElementById('play-next-btn').addEventListener('click', () => {
+          PlaybackEngine.stop();
+          const next = Math.min(50, Store.state.activePlaybackId + 1);
+          this.selectKing(next, false);
+          ConnectorEngine.highlightAround(next);
+        });
+        document.getElementById('speed-select').addEventListener('change', (e) => {
+          Store.state.speedMs = Number(e.target.value);
+        });
+        document.getElementById('timeline-scrubber').addEventListener('input', (e) => {
+          PlaybackEngine.stop();
+          const id = Number(e.target.value);
+          this.selectKing(id, false);
+          ConnectorEngine.highlightAround(id);
+        });
+        document.getElementById('hud-open-btn').addEventListener('click', () => {
+          DrawerController.open(Store.state.activePlaybackId);
+        });
+
+        // Drawer backdrop close
+        document.getElementById('drawer-backdrop').addEventListener('click', () => DrawerController.close());
+
+        // Keyboard navigation (RTL aware: ArrowLeft = Next, ArrowRight = Prev)
+        document.addEventListener('keydown', (e) => {
+          if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+          if (e.key === 'Escape') {
+            DrawerController.close();
+            PlaybackEngine.stop();
+          }
+          if (e.key === 'ArrowLeft') {
+            PlaybackEngine.stop();
+            const next = Math.min(50, Store.state.activePlaybackId + 1);
+            this.selectKing(next, DrawerController.isOpen());
+          }
+          if (e.key === 'ArrowRight') {
+            PlaybackEngine.stop();
+            const prev = Math.max(1, Store.state.activePlaybackId - 1);
+            this.selectKing(prev, DrawerController.isOpen());
+          }
+        });
+
+        // Responsive column recalculation
+        let lastCols = Utils.getResponsiveCols();
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            const newCols = Utils.getResponsiveCols();
+            if (newCols !== lastCols) {
+              lastCols = newCols;
+              if (Store.state.view === 'map') AtlasRenderer.render();
+            } else {
+              ConnectorEngine.scheduleRedraw();
+            }
+          }, 120);
+        });
+      }
+    };
+
+    // Launch Application
+    window.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
